@@ -44,6 +44,7 @@ jobs:
         env:
           USER: website
           HOST: ${{ secrets.VPS_HOST }}
+          PORT: 5090
           KEY: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
           TARGET: "/home/website/thenewoil/"
           ARGS: "-z -r -v -l -t --delete-after --exclude node_modules --exclude .git --exclude .astro"
