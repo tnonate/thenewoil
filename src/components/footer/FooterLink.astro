@@ -10,6 +10,10 @@ let { href } = Astro.props;
 if (lang) {
   href = `/${lang}${href}`;
 }
+
+if (href.startsWith("/") && !href.endsWith("/")) {
+  href = `${href}/`;
+}
 ---
 
 <a href={href} hreflang={lang} class="text-center transition-all hover:opacity-75 active:opacity-60 sm:text-start">

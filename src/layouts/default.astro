@@ -23,9 +23,13 @@ const language = getLanguageFromUrl(Astro.url);
   </head>
 
   <body>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:bg-secondary focus:px-4 focus:py-2 focus:text-primary-dark-contrast focus:shadow-md">
+      Skip to main content
+    </a>
     <Header title={frontmatter.title} />
     <div class="flex flex-1 flex-col items-center overflow-auto">
       <main
+        id="main-content"
         class={`flex flex-1 flex-col gap-8 w-full max-w-(--breakpoint-2xl) px-6 md:px-20 ${
           frontmatter.center_content && "items-center"
         }`}

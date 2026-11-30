@@ -16,22 +16,6 @@
       "No desktop app"
     ]
   },
-  "google voice": {
-    "name": "Google Voice",
-    "logo": "/images/logos/google_voice.png",
-    "logo_alt": "Google Voice logo",
-    "link": "https://voice.google.com/about",
-    "use_cases": [],
-    "pros": [
-      "One free number (unlimited numbers with Workspace subscription)",
-      "Desktop client available",
-      "No phone app required (forwards calls and texts to your SIM number)"
-    ],
-    "cons": [
-      "US and Canada only",
-      "Requires a Google account (which requires a SIM number)"
-    ]
-  },
   "mysudo": {
     "name": "MySudo",
     "logo": "/images/logos/mysudo.png",
@@ -66,23 +50,6 @@
       "No desktop app",
       "International calls are billed per minute",
       "SMS only supported on US and Canada Numbers"
-    ]
-  },
-  "viber": {
-    "name": "Viber",
-    "logo": "/images/logos/viber.png",
-    "logo_alt": "Viber logo",
-    "link": "https://www.viber.com/",
-    "use_cases": [],
-    "pros": [
-      "Desktop client",
-      "Available in 59 countries",
-      "International calling",
-      "Does not require your SIM number"
-    ],
-    "cons": [
-      "Calls are billed by the minute",
-      "Only offers one number per user"
     ]
   }
 }

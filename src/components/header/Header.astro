@@ -56,22 +56,34 @@ const headerTexts: HeaderTexts = (await import(`../../assets/data/layout/${langu
   </div>
 
   <details class="group/mobile-menu flex flex-col lg:hidden">
-    <summary class="bg-white/00 rounded-full p-2 transition-all group-open/mobile-menu:bg-white/15 hover:bg-white/5">
+    <summary
+      aria-expanded="false"
+      class="bg-white/00 cursor-pointer select-none rounded-full p-2 transition-all group-open/mobile-menu:bg-white/15 hover:bg-white/5"
+    >
       <div class="relative flex size-7 items-center justify-center">
         <Icon
           name="mdi:menu"
           class="absolute transition-all group-open/mobile-menu:-rotate-90 group-open/mobile-menu:opacity-0"
           role="img"
-          aria-label="Menu icon"
+          aria-label="Open navigation menu"
         />
         <Icon
           name="mdi:chevron-up"
           class="absolute size-7 rotate-90 opacity-0 transition-all group-open/mobile-menu:rotate-0 group-open/mobile-menu:opacity-100"
           role="img"
-          aria-label="Menu icon"
+          aria-label="Close navigation menu"
         />
       </div>
     </summary>
+    <script>
+      const details = document.currentScript?.closest(".group\\/mobile-menu") as HTMLDetailsElement | null;
+      if (details) {
+        const summary = details.querySelector("summary");
+        details.addEventListener("toggle", () => {
+          summary?.setAttribute("aria-expanded", String(details.open));
+        });
+      }
+    </script>
     <div
       class="bg-secondary text-primary-dark-contrast absolute right-0 z-50 flex w-full flex-col gap-2 p-4 shadow-md lg:hidden"
     >

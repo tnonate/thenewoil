@@ -26,11 +26,14 @@ const language = getLanguageFromUrl(Astro.url);
   </head>
 
   <body>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:bg-secondary focus:px-4 focus:py-2 focus:text-primary-dark-contrast focus:shadow-md">
+      Skip to main content
+    </a>
     <Header title={frontmatter.title} />
     <div class="flex flex-col overflow-hidden lg:flex-row">
       <TableOfContents headings={headings} />
       <div class="flex w-full flex-col items-center justify-between overflow-auto">
-        <main class="flex w-full max-w-(--breakpoint-2xl) flex-col gap-8">
+        <main id="main-content" class="flex w-full max-w-(--breakpoint-2xl) flex-col gap-8">
           <slot />
         </main>
         <Footer transparent={true} />

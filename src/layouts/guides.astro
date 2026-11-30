@@ -25,6 +25,9 @@ const language = getLanguageFromUrl(Astro.url);
   </head>
 
   <body>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:bg-secondary focus:px-4 focus:py-2 focus:text-primary-dark-contrast focus:shadow-md">
+      Skip to main content
+    </a>
     <Header />
     <div class="flex flex-1 flex-col overflow-auto lg:flex-row">
       <details

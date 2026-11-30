@@ -6,6 +6,7 @@ weight: 2
 draft: false
 ---
 
+import Highlighting from "@components/common/Highlighting.astro";
 import ProsAndCons from "@components/charts/ProsAndCons.astro";
 import data from "@assets/data/pages/en/guides/less-important/Backups.json";
 
@@ -52,31 +53,26 @@ zero-knowledge at this time. Make sure you trust the provider or use Cryptomator
 (discussed below) for added protection.) If this option doesn't meet your needs,
 I have selected several suggestions below.
 
-_Listed in alphabetical order, not order of recommendation_
+## Listed in order of recommendation
+
+<Highlighting>
+Proton Drive is our top pick because it verifies your files at every step: every piece of your file is checked for tampering when you download it, and a cryptographic signature proves who uploaded the content. Even a compromised Proton server couldn't secretly swap your files without the app raising the alarm. Filen and Mega can't make that same guarantee today. Both are listed because they're genuinely good zero-knowledge services for everyday privacy, but Proton's design offers stronger protection for the same job, has been independently reviewed by academics, and comes from a company with a long track record of third-party audits.
+</Highlighting>
 
 <ProsAndCons data={data} headingLevel={4} />
 
 **[Click here to see my criteria for selecting these services](/criteria#backup--cloud-storage)**
 
-### Mainstream Cloud Providers
+## Honorable Mention
+
+### Cryptomator
 
 <img
   src="/images/logos/cryptomator.png"
   alt="Cryptomator logo"
   class="float-left mx-6 w-24"
 />
-**If none of these options work for you - or if you would like to add an
-additional layer of security to one of the options suggested above - then I
-recommend using [Cryptomator](https://cryptomator.org/).** Cryptomator is an
-open source tool that allows you to easily create an encrypted vault in your
-cloud storage folder to be synced to other devices. Cryptomator is free to use
-on desktop, but requires a one-time license key to use on iOS or Android (the
-license is not transferrable between operating systems, so if you moved from iOS
-to Android, for example, you would need to purchase a new license). Despite the
-cost and the fact that other methods exist of acheiving the same result,
-Cryptomator is my main recommendation for this particular use-case (creating an
-encrypted vault within your cloud storage to be synced across devices) because
-of the ease of use and Cryptomator's longstanding reputation.
+**If none of these options work for you - or if you would like to add an additional layer of security to one of the options suggested above - then I recommend using [Cryptomator](https://cryptomator.org/).** Cryptomator is an open source tool that allows you to easily create an encrypted vault in your cloud storage folder to be synced to other devices. Cryptomator is free to use on desktop, but requires a one-time license key to use on iOS or Android (the license is not transferrable between operating systems, so if you moved from iOS to Android, for example, you would need to purchase a new license). Despite the cost and the fact that other methods exist of acheiving the same result, Cryptomator is my main recommendation for this particular use-case (creating an encrypted vault within your cloud storage to be synced across devices) because of the ease of use and Cryptomator's longstanding reputation.
 
 ### iCloud's Advanced Data Protection Program
 

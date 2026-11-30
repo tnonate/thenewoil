@@ -4,14 +4,18 @@ title: Criteria
 draft: false
 ---
 
+# Criteria
+
 ### Table of Contents
 
 - [Definitions](#definitions)
 - [Universal Requirements](#universal-requirements)
+- [Artificial Intelligence (AI)](#artificial-intelligence-ai)
 - [Backup & Cloud Storage](#backup--cloud-storage)
 - [Books & Documentaries](#books--documentaries)
 - [Browser Extensions](#browser-extensions)
 - [Desktop Settings & Apps](#desktop-settings--apps)
+- [Data Removal Services](#data-removal-services)
 - [Email Aliasing](#email-aliasing)
 - [Encrypted Messaging](#encrypted-messaging)
 - [Links & Resources](#links--resources)
@@ -20,23 +24,20 @@ draft: false
 - [Password Managers](#password-managers)
 - [Payment Masking](#payment-masking)
 - [Podcasts & Videos](#podcasts--videos)
+- [Search Engines](#search-engines)
+- [Social Media & Front Ends](#social-media--front-ends)
 - [Voice-over-IP (VoIP)](#voice-over-ip-voip)
 - [Virtual Private Networks (VPNs)](#virtual-private-networks-vpns)
 - [Web Browsers](#web-browsers)
-
-# Criteria
-
-Every service we recommend must meet at least the following criteria.
-
+---
 ## Definitions
+_Because many words and phrases can be subjective, we have clarified some of our usage here to avoid confusion._
 
-Because many words and phrases can be subjective, we have clarified some of our usage here to avoid confusion.
-
-- **Actively maintained** - A developer (or development team) who is regularly updating and improving the project, and who engages with user feedback such as bug reports, feature requsts, etc. We do not impose specific timelines on this definition as different projects require different update frequencies, and different development teams have different resources available in terms of time and expertise. However it should be easy to prove that the project is still being maintained to qualify.
+- **Actively maintained** - A developer (or development team) who is regularly updating and improving the project, and who engages with user feedback such as bug reports, feature requests, etc. We do not impose specific timelines on this definition as different projects require different update frequencies, and different development teams have different resources available in terms of time and expertise. However it should be easy to prove that the project is still being maintained to qualify.
 
 - **All operating systems** - Debian, Fedora, Mac, Windows, Android, and iOS.
 
-- **Anonymous sign up** - Sign up does not require possibly identifying information such as a SIM phone number, real name, or credit card. VoIP numbers, masked email address, and cryptocurrency are acceptable forms of verification.
+- **Anonymous sign up** - Sign up does not require possibly identifying information such as a SIM phone number, real name, or credit card. VoIP numbers, masked email address, and cryptocurrency are acceptable for this purpose.
 
 - **Big Tech** - Large technology companies that engage in privacy-averse practices, such as collecting more data than necessary, selling targeting ads, and more. Companies include but are not limited to Google, Amazon, Facebook, Apple, Microsoft, Discord, Snapchat, TikTok, etc.
 
@@ -44,11 +45,13 @@ Because many words and phrases can be subjective, we have clarified some of our 
 
 - **Metadata resistant** - The service has taken significant steps to reduce the amount of metadata can be collected by an inside actor, legal order, or adversary who intercepts traffic in a default state (that is, without exploiting any additional zero days, vulnerabilities, or other significant efforts outside the typical operation of the service). This could include (but is not limited to) things like using multi-hop architecture to hide the sender's IP address or not logging message history. _IMPORTANT NOTE:_ This is a broad criteria. Exactly what metadata is obfuscated and how varies from service to service. Readers should never assume that all metadata is protected or even that all services obfuscate the same metadata. Please consult the service in question for more details about what metadata they protect and how.
 
-- **Recently audited** - code was examined by a qualified, independent, third-party auditor within the last 5 years and results were publicly released in a complete, comprehensible form
+- **Recently audited** - code was examined by a qualified, independent, third-party auditor within the last 5 years and results were publicly released in a complete, comprehensible form.
 
 - **Source available** - the overwhelming majority of the source code is available for review by anyone to audit, suggest improvements, or report vulnerabilities. Any proprietary bits should be kept to a minimum and should have a valid reason for keeping them proprietary, such as licensing requirements of the code being used or for security reasons (ex, Signal keeping their anti-spam features hidden to slow down spammers finding workarounds).
+---
 
 ## Universal Requirements
+_Every service we recommend must meet at least the following criteria:_
 
 - Must be actively maintained
 - Must be available on all operating systems (where applicable). Web apps acceptable for desktop, though not preferred.
@@ -56,12 +59,29 @@ Because many words and phrases can be subjective, we have clarified some of our 
 - Recommendations must be source available (at least on the client side) unless few or no such alternatives exist.
 - Proprietary recommendations must have an established history or assurance of respecting user privacy and data sovereignty, or must offer significant features not found in their source available counterparts that would be beneficial for a typical threat model
 - Services should be accessible to individual end-users. Services like realtime messaging, password managers, or email often have a B2B component. This is fine, but they must also have a consumer-facing arm for individual end users to easily join and use the service.
+- A service's primary business model must not be advertising
+- The privacy policy must not authorize sharing user data with advertising or profiling partners
+---
+
+_The following are specific criteria (and exceptions) for specific categories._
+
+## Artificial Intelligence (AI)
+
+### Online (cloud) tools:
+
+- Must not train on user conversations without explicit, opt-in consent (burying consent in the terms of service does not count)
+- Must allow the user to delete their conversation history and account
+- Must not share conversations with advertising or profiling partners
+
+### Local (offline) tools:
+
+- Must function with no internet connection
 
 ## Backup & Cloud Storage
 
+- Must be zero knowledge: encryption and decryption must occur entirely client-side; the provider never possesses plaintext keys or content
+- Must encrypt file contents, metadata, and filenames
 - Must offer a free plan
-- Must be zero knowledge
-- Must target consumers (ex, there should not be an abundance of talk on the main pages of the website about APIs, compliance, and other topics that would not be of interest to an average consumer)
 
 ## Books & Documentaries
 
@@ -78,13 +98,22 @@ Because many words and phrases can be subjective, we have clarified some of our 
 - Recommended settings changes must reduce the amount of data submitted to the developers or must improve device security against common threats
 - Recommended settings changes must not break functionality
 
+## Data Removal Services
+
+- Must perform scans and opt-outs at least quarterly
+- Must have at least 50% removal efficacy (as measured by Consumer Reports' methodology or equivalent independent research)
+- Must remove at minimum: full name, phone number, home address, and email address
+- Must disclose which data broker categories they cover (people search sites, marketing brokers, etc.) so users can compare coverage
+- The service's own privacy policy must not authorize selling or sharing user data with advertising or profiling partners
+- Exempt from the "source available" criteria
+
 ## Email Aliasing
 
 - Email aliasing is not the same as temporary or burner emails. Email aliases must offer persistent email addresses that forward to an existing inbox for long-term use and easy management
 - Must allow users to initiate a new email conversation from an alias
 - Must allow users to create a realistically large number of aliases (at least hundreds)
 - Must at least offer a web portal to manage the account and aliases
-- Must support PGP encryption
+- Support for PGP encryption preferred but not required.
 
 ## Encrypted Messaging
 
@@ -102,10 +131,12 @@ Because many words and phrases can be subjective, we have clarified some of our 
 
 - Recommended settings changes must reduce the amount of data submitted to the device manufacturer, cell carrier, and/or app developers and/or must improve device security against common threats
 - Recommended settings changes must not break functionality
+- Replacement apps must collect no more data than required for function
+- Replacement apps should be available outside proprietary app stores where possible
 
 ## Multifactor Authentication
 
-- Hardware keys are excempt from the "must be actively maintained" rule due to the fact that many obtain security by not pushing updates
+- Hardware keys are exempt from the "must be actively maintained" rule due to the fact that many obtain security by not pushing updates
 - Must offer the ability to export seeds
 
 ## Password Managers
@@ -118,6 +149,7 @@ Because many words and phrases can be subjective, we have clarified some of our 
 ## Payment Masking
 
 - Must allow the creation of at least one credit or debit card that allows the user's real banking information to be protected against card skimming or theft
+- Exempt from "source available" requirement
 
 ## Podcasts & Videos
 
@@ -125,12 +157,40 @@ Because many words and phrases can be subjective, we have clarified some of our 
 - Educational focus on content
 - Non-fiction content only
 
+## Search Engines
+
+- Must not build behavioral profiles or personalize results based on inferred characteristics; personalization must be user-directed (explicit settings such as lenses or domain preferences) and strictly opt-in
+- Must not use ads that track or profile users
+- Services that do not operate their own index must publicly disclose which upstream provider(s) supply their results
+- Exempt from the source availability requirement; however, any source-available components should be noted in the recommendation
+- A documented history of questionable behavior (refusing to answer basic transparency questions or not disclosing potentially privacy-invasive practices) is disqualifying
+- Account-based search is acceptable provided that (1) accounts can be created without personally identifying information, (2) queries are not retained associated with the account by default
+
+## Social Media & Front Ends
+
+### Social media platforms:
+
+- Must be decentralized or self-hostable so users can migrate to a different operator/instance without losing their social graph
+- Must not require a real name, phone number, or government ID to sign up (in countries where this is legally permissible)
+- Must be source available (server software)
+- Recommendations apply to the software/platform, not to any specific instance; users are responsible for evaluating individual instance operators
+
+### Front ends (viewer-only proxies for mainstream platforms):
+
+- Must render content without requiring a login to the underlying platform
+- Must strip trackers, ads, and ad-verification requests from the underlying platform by default
+- Because front ends frequently break when platforms change their APIs or add anti-scraping measures, they are held to a stricter "actively maintained" standard: no functioning, maintained public instances means disqualified
+- Exempt from the "all operating systems" requirement (so long as they provide a web-based solution)
+
+
 ## Voice-over-IP (VoIP)
 
-- Must be capable of making and receiving calls, SMS, and MMS to "regular" phone numbers
+- The service must not retain or process data about non-users beyond what transmission requires
+- Must be capable of making and receiving calls, SMS, and MMS to non-VoIP phone numbers
 - Must have a first-party mobile app
 - Must target consumers (ex, there should not be an abundance of talk on the main pages of the website about APIs, compliance, and other topics that would not be of interest to an average consumer)
-- Excempt from "all operating systems" requirement, only required to be available for mobile devices (desktop apps preferred)
+- Exempt from "all operating systems" requirement, only required to be available for mobile devices (desktop apps preferred)
+- Exempt from "source available" requirement
 
 ## Virtual Private Networks (VPNs)
 
@@ -143,4 +203,5 @@ Because many words and phrases can be subjective, we have clarified some of our 
 ## Web Browsers
 
 - Must be capable of auto-update
+- Must have default settings that attempt to protect user privacy
 - Recommended settings changes must improve user privacy and/or security while causing little or no breakage on commonly used sites

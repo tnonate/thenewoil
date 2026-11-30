@@ -1,31 +1,4 @@
 {
-  "filen": {
-    "name": "Filen",
-    "logo": "/images/logos/filen.png",
-    "logo_alt": "Filen logo",
-    "link": "https://filen.io/r/834a3bd235bca0caa53141f2ebc30438",
-    "use_cases": [],
-    "pros": ["Includes text chat feature with other users", "Includes notes"],
-    "cons": [
-      "Not audited",
-      "Not available in F-Droid",
-      "Public file sharing links are a paid feature"
-    ]
-  },
-  "mega": {
-    "name": "Mega",
-    "logo": "/images/logos/mega.png",
-    "logo_alt": "MEGA Logo",
-    "link": "https://mega.nz/aff=UBJLjO7sxZU",
-    "use_cases": [],
-    "pros": ["Includes text, audio, and video chat feature with other users"],
-    "cons": [
-      "Not audited",
-      "Not available in F-Droid",
-      "[Research](https://arstechnica.com/information-technology/2022/06/mega-says-it-cant-decrypt-your-files-new-poc-exploit-shows-otherwise/) suggests that Mega's code is very sloppy and convoluted, raising the risk of vulnerabilities",
-      "Mega is [alleged](https://gitlab.com/thenewoil/website/-/issues/79) to have been involved in drafting anti-privacy legislation in the EU (unproven)"
-    ]
-  },
   "protondrive": {
     "name": "ProtonDrive",
     "logo": "/images/logos/protondrive.png",
@@ -34,12 +7,40 @@
     "use_cases": [],
     "pros": [
       "Includes ecosystem (VPN, Mail, calendar, password manager)",
-      "Recently [audited](https://proton.me/blog/security-audit-all-proton-apps)"
+      "Recently [audited](https://proton.me/blog/security-audit-all-proton-apps)",
+      "Available directly as an APK"
     ],
     "cons": [
-      "Apps only for Android, iOS, Mac, & Windows. Web-only on Linux",
+      "Apps only for Android, iOS, Mac, & Windows. CLI & web on Linux",
       "Storage is shared with your email account",
       "Not available in F-Droid"
+    ]
+  },
+  "mega": {
+    "name": "Mega",
+    "logo": "/images/logos/mega.png",
+    "logo_alt": "MEGA Logo",
+    "link": "https://mega.nz/aff=UBJLjO7sxZU",
+    "use_cases": [],
+    "pros": ["Includes text, audio, and video chat feature with other users", "Direct APK available on GitHub"],
+    "cons": [
+      "Not audited",
+      "Not available in F-Droid",
+      "Mega is [alleged](https://gitlab.com/thenewoil/website/-/issues/79) to have been involved in drafting anti-privacy legislation in the EU (unproven)"
+    ]
+  },
+  "filen": {
+    "name": "Filen",
+    "logo": "/images/logos/filen.png",
+    "logo_alt": "Filen logo",
+    "link": "https://filen.io/r/834a3bd235bca0caa53141f2ebc30438",
+    "use_cases": [],
+    "pros": ["Includes text chat feature with other users", "Includes notes", "Direct APK available on GitHub"],
+    "cons": [
+      "Not audited",
+      "Not available in F-Droid",
+      "Public file sharing links are a paid feature",
+      "Filen is currently exposed to a [number of security vulnerabilities](https://schaerli.org/weblog/7-filen/disclosure/). They are flagged to be fixed in v4, which is not yet released."
     ]
   }
 }

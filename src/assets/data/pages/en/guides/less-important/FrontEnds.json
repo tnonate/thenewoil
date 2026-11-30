@@ -20,7 +20,6 @@
       "name": "Twitter",
       "values": {
         "Alternatives": [
-          "[Nitter](https://github.com/zedeus/nitter/wiki/Instances)",
           "[FxEmbed](https://github.com/FxEmbed/FxEmbed)",
           "[vxTwitter/fixvx](https://github.com/dylanpdx/BetterTwitFix)"
         ]

@@ -16,13 +16,28 @@
       "Limits on replies/sends on all plans"
     ]
   },
+  "cloaked": {
+    "name": "Cloaked",
+    "logo": "/images/logos/cloaked.png",
+    "logo_alt": "Cloaked Logo",
+    "link": "https://www.cloaked.com/features/identities?vid=01a22933-1351-735c-913e-be81d2e967d8",
+    "use_cases": [
+      "Best for people who want an all-in-one app (alias phone number, data removal service, and more)"
+    ],
+    "pros": [
+      "Includes a full suite of products like alias phone number, data removal service, and more"
+    ],
+    "cons": [
+      "Not source available"
+    ]
+  },
   "mailx": {
     "name": "MailX",
     "logo": "/images/logos/mailx.png",
     "logo_alt": "MailX Logo",
-    "link": "https://www.ivpn.net/en/services/",
+    "link": "https://mailx.net/",
     "use_cases": [
-      "Best for people who use [IVPN](/guides/less-important/vpns) or [SPN](/guides/less-important/vpns/#honorable-mention-safing-private-network)",
+      "Best for people who use [IVPN](/guides/less-important/vpns) or [SPN](/guides/less-important/vpns/#safing-private-network)",
       "Best for people who want granular control over their DNS filter"
     ],
     "pros": [

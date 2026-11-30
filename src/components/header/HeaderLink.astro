@@ -15,6 +15,10 @@ if (lang) {
   href = `/${lang}${href}`;
 }
 
+if (href.startsWith("/") && !href.endsWith("/")) {
+  href = `${href}/`;
+}
+
 if (active === undefined) {
   active = fuzzyCompareUrl(Astro.url.pathname, href);
 }

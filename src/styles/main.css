@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --color-gradient-primary-start: #bb86fc;
+  --color-gradient-primary-start: #7f3dff;
   --color-gradient-primary-center: #8a43fe;
   --color-gradient-primary-end: #5800ff;
 
@@ -12,7 +12,6 @@
   --color-gradient-warning-start: #ed3b13;
   --color-gradient-warning-center: #f6620a;
   --color-gradient-warning-end: #ff8800;
-
   --color-primary: var(--color-zinc-100);
   --color-primary-contrast: var(--color-zinc-900);
   --color-primary-dark: var(--color-zinc-900);
@@ -34,6 +33,14 @@
   --font-roboto: Roboto;
   --font-robotomono: "Roboto Mono";
   --breakpoint-xs: 320px;
+}
+
+/* Light mode needs a darker gradient start for WCAG AA contrast on light
+   backgrounds, but dark mode reads better with the original brighter start. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gradient-primary-start: #bb86fc;
+  }
 }
 
 @layer base {
