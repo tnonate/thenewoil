@@ -12,17 +12,13 @@
     "link": "https://www.youtube.com/@NaomiBrockwellTV"
   },
   {
-    "name": "Privacy Guides**",
-    "link": "https://www.youtube.com/@privacyguides"
-  },
-  {
-    "name": "*Switched to Linux (Weekly News Roundup only)",
-    "link": "https://www.youtube.com/watch?v=K-BGMdErsME&list=PLjwSYc73nX6YvZ1P7JYheYNcRbjXE1x_o",
-    "custom_title": "Right-leaning bias"
+    "name": "Switched to Linux (Weekly News Roundup only)",
+    "link": "https://youtube.com/playlist?list=PLAUlqgkMM7xA&si=2L3wOo7wO01ZBdiS",
+    "bias": "Right-leaning"
   },
   {
     "name": "Techlore",
-    "link": "https://www.youtube.com/@techlore"
+    "link": "https://techlore.tv/"
   },
   {
     "name": "Technology Pill",

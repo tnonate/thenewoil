@@ -26,11 +26,10 @@ const { items } = Astro.props;
       const PossibleLink = (!hasSubLink ? "div" : "a") as any;
 
       return (
-        <li class="flex list-none" title={item.not_encouraged ? "Not encouraged" : ""}>
+        <li class="flex list-none">
           <Container
             class={twMerge(
-              `flex flex-1 items-center gap-4 rounded-lg border-4 p-4 decoration-blue-400`,
-              item.not_encouraged && "decoration-blue-400",
+              `flex flex-1 items-center gap-4 rounded-lg border-4 p-4`,
               borderGradient(undefined, {
                 variant: item.not_encouraged ? "warning" : "primary",
                 bgColor: "primary"
@@ -49,13 +48,20 @@ const { items } = Astro.props;
                 class="aspect-square h-auto w-full object-contain"
               />
             </PossibleLink>
-            <div class="flex w-fit flex-col justify-center decoration-inherit">
+            <div class="flex w-fit flex-col justify-center">
+              <span class="flex flex-wrap items-center gap-x-2">
               <PossibleLink
                 href={hasSubLink && item.link}
-                class="xs:text-lg border-none text-base font-medium decoration-inherit motion-safe:transition-all sm:text-xl sm:break-normal"
+                class="xs:text-lg border-none text-base font-medium motion-safe:transition-all sm:text-xl sm:break-normal"
               >
                 {item.name}
               </PossibleLink>
+              {item.not_encouraged && (
+                <span class="ml-1 inline-block rounded-full border-2 border-black/10 px-2 py-0.5 align-middle font-robotomono text-xs bg-secondary text-secondary-contrast dark:bg-secondary-dark dark:text-secondary-dark-contrast">
+                  Not encouraged
+                </span>
+              )}
+              </span>
               {item.sublink && item.subtext && (
                 <a
                   href={item.sublink}

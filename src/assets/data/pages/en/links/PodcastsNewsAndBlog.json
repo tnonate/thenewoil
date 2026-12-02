@@ -1,10 +1,5 @@
 [
   {
-    "name": "Podcast",
-    "link": "https://www.thisweekinprivacy.net",
-    "img": "/images/logos/twip.jpg"
-  },
-  {
     "name": "Blog",
     "link": "https://ghost.thenewoil.org/tag/blog/",
     "img": "/images/logos/ghost.png"

@@ -6,6 +6,7 @@ interface ResourceItem {
   name: string;
   link: string;
   custom_title?: string;
+  bias?: string;
   author?: string;
 }
 
@@ -36,7 +37,7 @@ const headingId = await textToHeadingId({
           name="mdi:chevron-up"
           class="size-7 group-open:rotate-180 motion-safe:transition-all motion-safe:duration-200 motion-safe:ease-out"
           role="img"
-          aria-label="Dropbown button icon"
+          aria-label="Dropdown button icon"
         />
       </span>
     </summary>
@@ -44,10 +45,15 @@ const headingId = await textToHeadingId({
       {
         items.map((item) => {
           return (
-            <li class="list-none" title={item.custom_title}>
+            <li class="list-none">
               <a href={item.link} class="text-lg font-medium">
                 {item.name}
               </a>
+              {item.bias && (
+                <span class="ml-2 inline-block rounded-full border-2 border-black/10 px-2 py-0.5 align-middle font-robotomono text-xs bg-secondary text-secondary-contrast dark:bg-secondary-dark dark:text-secondary-dark-contrast">
+                  {item.bias}
+                </span>
+              )}
               {item.author && (
                 <p aria-label="Author" class="opacity-70">
                   {item.author}

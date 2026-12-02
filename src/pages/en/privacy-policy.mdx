@@ -4,145 +4,224 @@ title: Privacy Policy
 draft: false
 ---
 
-# Privacy Policy
+# The New Oil — Privacy Policy
 
-**Modification Date: M03/D23/Y24 (March 23, 2024)**
+_Last updated: December 2, 2026_
 
-This privacy policy will explain what information is collected when you access and make use of this website. This privacy policy will explain the following: the uses of the information, the way we secure and protect such information, who has access to this information, the location where this information is stored, and when the information is collected. This policy applies only to self-hosted services: the main website (thenewoil.org), Lemmy, Matrix, Mastodon, and PeerTube. It does not include external platforms such as (but not limited to) YouTube, Proton, Tuta, Bluesky, and others. Please see those services for their privacy policy. Please note that our blog and shop are not self-hosted. The blog is hosted on Write.As and the shop uses BigCartel & Printful.
+The New Oil is an independent educational project about data privacy and digital security. This policy describes what data we collect, where it lives, and how long we keep it. Our infrastructure is small, largely self-hosted, and auditable by us at any time.
 
-## What data is collected, when, and why
+**Contact:** legal@thenewoil.org
 
-### Data auomatically collected
+---
 
-From thenewoil.org
+## 1. Who We Are
 
-- The geographical location of the user/visitor (based on IP address).
-- The visit duration of how long the user/visitor has stayed on the website.
-- Which pages were visited
-- The OS (operating system) of the user/visitor.
-- The browser (Chrome, Firefox, Safari) of the user/visitor.
-- The referrer URL (the website the user came from) of the user/visitor.
+The New Oil ("we", "us") is a United States–based independent content project operated by The New Oil Media, LLC. We publish articles, long-form videos, and short-form content at thenewoil.org and ghost.thenewoil.org, and operate the social platforms mastodon.thenewoil.org and thenewoil.tv, the file-sharing service nextcloud.thenewoil.org, and public broadcast channels on Signal and SimpleX.
 
-From mastodon.thenewoil.org, peertube.thenewoil.org, and nextcloud.thenewoil.org:
+We are not a large company with a data-mining backend. Every service named in this policy runs on servers that we administer ourselves, with the limited exceptions described in section 2.
 
-- We do not collect any analytics by default from visitors who are not signed in except for view count on PeerTube videos.
-- If you sign up for an account, we are able to see all content you post (including DMs with other users) and your email address.
-- In the case of Mastodon only, we can also see your IP address. This is retained for 12 months. We would like to shorten this in the future.
+## 2. Infrastructure and Third Parties
 
-### Other data collected
+| Service | Address | Hosting |
+|---|---|---|
+| Main website (thenewoil.org) | 203.161.43.240 | VPS rented from Namecheap |
+| Mastodon (mastodon.thenewoil.org) | 49.13.227.184 | Hetzner (Germany) |
+| PeerTube (thenewoil.tv) | 46.224.219.115 | Hetzner (Germany) |
+| Nextcloud (nextcloud.thenewoil.org) | 162.55.185.224 | Hetzner (Germany) |
+| Analytics (stats.thenewoil.org) | 49.13.58.53 | Hetzner (Germany) |
 
-- If you contact us directly - such as emailing us or interacting with our Mastodon or PeerTube instances - we will see some limited information about you such as the content of the message and your email address/Fediverse handle, etc. Please see the privacy policy of the platform you've chosen to contact us on for more information on how they handle your data.
+Some data additionally resides with the following third parties, described where relevant below:
 
-### How we use this data
+- **Namecheap** — domain registration and DNS; hosting of the main website
+- **Hetzner** — server hosting and object storage (video files, Nuremberg & Falkenstein, Germany)
+- **Let's Encrypt** — TLS certificates for our domains
+- **PikaPods** — managed hosting for our Ghost blog
+- **Mailgun** — delivery of our newsletter, with open- and click-tracking (see section 4)
+- **jsDelivr and Unsplash** — CDNs serving some static assets on the blog
+- **SimpleLogin (operated by Proton)** — email aliasing and forwarding for
+  @thenewoil.org addresses
+- **Proton Mail and Tuta** — our email mailboxes
+- **Donation and commerce platforms** — Liberapay, Open Collective, Patreon, PayPal, and blockchain networks for cryptocurrency donations
+- **Merchant affiliate programs** — the third-party companies we link to via referral links (see section 6)
 
-- To understand how visitors access the site to better optimize the website and services of the hosting provider. (For example, do we have a lot of mobile visitors? What browser engine are people using?)
-- To understand how the site is performing (if we are seeing more or less visitors on average, which pages are the most popular, etc).
-- To diagnose and debug technical problems and errors.
-- To defend & protect the website and services from abuse.
+## 3. What We Collect and Why
 
-### Who has access to your data
+### 3.1 Main Website (thenewoil.org)
 
-We use 1984 Hosting (1984 ehf) for our hosting service. Therefore both 1984 Hosting and The New Oil Media have access to user data.
+The main website serves **static files**. There is no login, no comment section, no newsletter signup form, and **no server-side access log retention**: the web server (Caddy) is configured to serve files without recording visitor requests.
 
-The New Oil Media LLC operates on the "Principle of Least Privelege." Moderators on a specific service may have limited access to some of your data depending on what the service allows, but will not have access to other services they don't need access to (such as server logs).
+When you load a page, our self-hosted analytics (see section 3.5) receives a small event. Beyond that, we keep nothing about your visit.
 
-### When is your data shared
+We also operate a Tor onion service (oay6vd7e7grvmxsh7dbokxiabwhvtohsq4cftfcfqxww3z7cpppepkad.onion) mirroring the main site, which works the same way: static files, no access logs.
 
-The New Oil Media LLC and its members & volunteers will never share any of the data listed above except in the following conditions:
+**Retention:** None. Static hosting only; connection metadata is not recorded or stored.
 
-1. The total unique number of visitors on the main website (thenewoil.org) each year is shared in January as part of The New Oil Media, LLC's annual transparency report.
-2. Umami Analytics are shared in realtime for the main website (thenewoil.org) [here](https://stats.thenewoil.org/share/jnR7d6tGklwToSOJ/thenewoil.org).
-3. The New Oil Media LLC is US based corporation and will comply with any legally binding orders from US law enforcement or government agencies for user data.
+### 3.2 Mastodon (mastodon.thenewoil.org)
 
-## Where is your data stored and how do we protect it
+Mastodon is a federated social network. We operate a public instance. If you create an account (registration is currently open) or interact with our users, we process:
 
-### Where is your data stored
+- **Account data:** username, email address, hashed password, profile information, uploaded media.
+- **Content:** your posts, boosts, favorites, and the standard ActivityPub federation data exchanged with other servers.
+- **Sessions:** log-in state is kept in an encrypted browser cookie (`_mastodon_session`). We do not keep server-side session records.
+- **Login security:** IP addresses from authentication events are retained briefly (approximately 2–12 months, per Mastodon defaults) for brute-force protection.
+- **IP addresses on visiting clients:** yes — like nearly all web servers, ours keeps standard nginx access logs. These are rotated and deleted automatically after **7 days**.
 
-Your data is stored with 1984 Hosting (1984 ehf) which is based in Iceland. We do not control those data centres and therefore do not have control over the physical security of your data.
+Because Mastodon is federated, your public posts are also delivered to whatever other servers your followers use, subject to those servers' policies.
 
-### How do we protect your data
+**Retention:** Account data persists until you delete your account. Server access logs: 7 days. Login-security IP records: cleared automatically within approximately 12 months.
 
-The New Oil Media LLC attemps to protect the information of its users and visitors as best as possible. We require all volunteers (such as moderators) and employees to use the most modern and up-to-date available security features (e.g. strong, unique passwords and two-step verification/authentication). All servers are hardened in accordance with recommendations from trusted technical advisors and relevant/trusted authorities including government bodies and policymakers. Servers are not encrypted.
+### 3.3 PeerTube (thenewoil.tv)
 
-## GDPR (The General Data Protection Regulation) Compliance
+PeerTube is a federated video platform. Registration is open. The New Oil's long-form videos are published here and mirrored to other platforms (such as YouTube) for reach; those platforms operate under their own privacy policies, and viewing there is governed by them, not us.
 
-### European's rights under the GDPR
+For anonymous viewers, we process:
 
-- The Right to Access. (_Article 15 of the GDPR, [link](https://gdpr.eu/article-15-right-of-access/)_)
-- The Right to Rectification. (_Article 16 of the GDPR, [link](https://gdpr.eu/article-16-right-to-rectification/)_)
-- The Right to Erasure. (_Article 17 of the GDPR. [link](https://gdpr.eu/article-17-right-to-be-forgotten/)_)
-- The Right to Restrict Processing. (_Article 18 of the GDPR, [link](https://gdpr.eu/article-18-right-to-restriction-of-processing/)_)
-- The Right to Data Portability. (_Article 20 of the GDPR, [link](https://gdpr.eu/article-20-right-to-data-portability/)_)
-- The Right to Object. (_Article 21 of the GDPR, [link](https://gdpr.eu/article-21-right-to-object/)_)
-- The Right to Lodge a Complaint with a Supervisory Authority. (_Article 77 of the GDPR, [link](https://gdpr.eu/article-77-data-subjects-right-to-lodge-a-complaint/)_)
+- **View counts and watch-duration telemetry** ("is watching" pings sent every 5 seconds during playback) to calculate view statistics. Sessions are identified by a short-lived player-generated session ID (deleted after 1 hour of inactivity), not by tracking profiles.
+- **An approximate geographic location (country, region, city)** derived from your IP address for viewing statistics. We do not store raw IPs in analytics records; the GeoIP database used (DBIP) resolves location at the server and discards the address.
+- **Web server access logs**, including IP addresses, retained for **7 days**.
+- Application logs (rotated, ~20 files of 12 MB, retaining roughly 10 days of diagnostic events, with IP addresses recorded).
 
-While the rights above are only legally guaranteed for European citizens, we attempt to be as respectful of your data as possible. Unless otherwise prohibited by law, we will gladly comply with requests for data correction, erasure, etc where possible.
+For registered users, we additionally keep your account information, watch history (unless disabled in your profile settings), and video comments.
 
-### GDPR Contact
+PeerTube uses peer-to-peer (P2P) technology on its embedded player by default. This means other viewers watching the same video at the same time may exchange streaming data (and therefore IP addresses) directly with each other. You can disable P2P in the player settings for each session.
 
-European Data Protection Board
+**Retention:** Access logs: 7 days. Application logs: ~10 days (rotation). Video view statistics: aggregated indefinitely; per-viewer session records expire after 1 hour. Account data persists until account deletion.
 
-- Website: [https://edpb.europa.eu/edpb_en](https://edpb.europa.eu/edpb_en)
-- Email: [edpb@edpb.europa.eu](mailto:edpb@edpb.europa.eu)
-- Wiki: [https://en.wikipedia.org/wiki/European_Data_Protection_Board](https://en.wikipedia.org/wiki/European_Data_Protection_Board)
+### 3.4 Nextcloud (nextcloud.thenewoil.org)
 
-European Data Protection Supervisor
+Our Nextcloud server hosts three things: our **consulting appointment scheduler**, a set of **request forms**, and the **files and notes for our consulting work**. It also runs Collabora Online (office.thenewoil.org) for document collaboration. The instance itself is private — it is not open for public registration, and only we hold accounts.
 
-- Website: [https://edps.europa.eu/\_en](https://edps.europa.eu/_en)
-- Email: [edpb@edpb.europa.eu](mailto:edpb@edpb.europa.eu)
-- wiki: [https://en.wikipedia.org/wiki/European_Data_Protection_Supervisor](https://en.wikipedia.org/wiki/European_Data_Protection_Supervisor)
+What this means depending on how you interact with it:
 
-### Finding a supervisory authority
+- **Booking a consultation.** When you book through our scheduling page, you give us your name, email address, and timezone, and choose a time slot. The booking request is emailed to us (see section 3.6 for how email is handled), and the calendar invitation (ICS file) you receive is generated on our own server — no external scheduling or booking platform is involved. We may send or receive automatic email reminders around the appointment. Emails are deleted upon request.
+- **Submitting a request form.** Form submissions (consultation requests and similar) are stored in the form application's database on this server until we review and delete them manually — they are not purged automatically. We delete submissions after completion of the contract.
+- **Consulting clients.** Notes, correspondence, and contract documents relating to consulting engagements are stored as files on this server, accessible only to us. We delete them at a client's request, subject to any record-keeping obligations that apply to us.
+- **Share links.** If we send you a share link to a file or folder, standard web server log entries — including your IP address — are recorded for **7 days**.
 
-Please use the following link to find your country's supervisory authority [https://edpb.europa.eu/about-edpb/board/members_en](https://edpb.europa.eu/about-edpb/board/members_en)
+Nextcloud's own application log records only warnings and errors, not individual requests or page views, and we run no analytics on this server.
 
-## CCPA (California Consumer Privacy Act) Compliance
+**Retention:** Files and account data persist until deleted. Access logs: 7 days. Booking and form records: see the bullets above.
 
-### California Consumers's rights under the CCPA
+### 3.5 Analytics (stats.thenewoil.org)
 
-- The Right to Know. (_selection C, paragraph 1-6, [link](https://www.oag.ca.gov/privacy/ccpa#sectionc)_)
-- The Right to Delete. (_selection E, paragraph 1-8, [link](https://www.oag.ca.gov/privacy/ccpa#sectione)_)
-- The Right to Opt-Out. (_selection B, paragraph 1-8, [link](https://www.oag.ca.gov/privacy/ccpa#sectionb)_)
-- The Right to Non-Discrimination. (_selection F, paragraph 1-1, [link](https://www.oag.ca.gov/privacy/ccpa#sectionf)_)
+We use **Umami**, a self-hosted, cookieless, open-source web analytics platform, to understand which content resonates with our audience.
 
-While the rights above are only legally guaranteed for California citizens, we attempt to be as respectful of your data as possible. Unless otherwise prohibited by law, we will gladly comply with requests for data, correction, erasure, etc where possible.
+What this means concretely:
 
-### CCPA Contact
+- **No cookies.** Nothing is written to your browser by the analytics script. You are not followed across sites.
+- **No raw IP addresses.** Your IP is salted and hashed into a short-lived session identifier, and the plaintext IP is discarded immediately.
+- **No personal data storage.** The database records which URL was viewed, a coarse device/browser/OS fingerprint, screen resolution, language, and approximate country/region/city. No user accounts or cross-site profiles exist.
+- **No third-party trackers, pixels, or ad networks.** Zero. Our CSP header forbids them, and our self-hosting means analytics data physically lives on our own server, not Google's.
+- **Proxy-detection:** We ignore bot traffic via User-Agent filtering at the edge.
 
-Attorney General
+**Opting out of analytics:** Measurement happens entirely on our own servers as we serve each page — there is no script in your browser, no cookie, and no cross-site identifier to withhold, but by the same token there is no technical opt-out. The event recorded about your visit contains no IP address, no persistent identifier, and nothing that can be traced back to you, and it is deleted after 18 months. Your best option is to browse the site via Tor (the onion service generates the same minimal, untraceable event with no clearnet IP involved — the recorded data is identical either way).
 
-- Website: [https://www.oag.ca.gov/privacy/ccpa](https://www.oag.ca.gov/privacy/ccpa)
-- Form: [https://www.oag.ca.gov/contact/general-comment-question-or-complaint-form](https://www.oag.ca.gov/contact/general-comment-question-or-complaint-form)
-- wiki: [https://en.wikipedia.org/wiki/Attorney_General_of_California](https://en.wikipedia.org/wiki/Attorney_General_of_California)
+**Retention: 18 months.** A scheduled job on the analytics server automatically deletes analytics data older than 18 months, so the live database never contains anything older. We additionally record web server (nginx) access logs for 7 days for diagnostics on this host.
 
-### File a CCPA Complaint
+### 3.6 Email
 
-Please use the following link to file a CCPA (California Consumer Privacy Act) complaint with the attorney general's office in California: [https://oag.ca.gov/contact/consumer-complaint-against-business-or-company](https://oag.ca.gov/contact/consumer-complaint-against-business-or-company)
+Email sent to @thenewoil.org addresses is routed through **SimpleLogin**, an email-aliasing service operated by Proton, and delivered to mailboxes we hold with **Proton Mail and Tuta**. This means that when you email us:
 
-## Communications with The New Oil Media LLC
+- **SimpleLogin** processes your message temporarily in transit (sender, recipient, and message contents) in order to forward it.
+- **Our email providers** (Proton and Tuta) store the message in our inbox.
+- We, as the recipients, see your email address, subject line, and message contents, and retain correspondence for as long as needed to handle your inquiry. We do not send unsolicited email to addresses of people who merely contact us.
 
-Your communications with The New Oil Media LLC such as support requests, bug reports, feature requests, personal question, etc will be covered here.
+We do not operate the mail servers involved; the security and confidentiality of messages in transit and at rest on those services are governed by their respective privacy policies.
 
-### Processing of Contact Information
+## 4. Blog and Newsletter (ghost.thenewoil.org)
 
-Processing of this information is in our legitimate interest. We process and keep a record of your communications with The New Oil Media LLC to better protect ourselves legally, to troubleshoot and improve security, to improve the site based on user questions, support, & feedback and to better manage and coordinate with members & volunteers from The New Oil Media LLC.
+Our blog runs on Ghost, hosted by PikaPods (a managed-platform provider). Access logs with IP addresses are kept for 7 days.
 
-### Retention of The Communications
+If you subscribe to our newsletter or leave a comment, we store your email address, display name, and the pages you viewed shortly before subscribing (Ghost's built-in attribution feature) in Ghost's member database. This data is used only to deliver the newsletter and is never sold or shared. You can unsubscribe at any time via the link in any email - this stops all future sends; contact us to have your record fully deleted.
 
-All communications with The New Oil Media LLC in an official capacity are retained indefinitely unless otherwise noted. All communications in official capacity with The New Oil Media LLC may be set to expire by the sender of said message. The sender of said message may also request to have their official communications with The New Oil Media, LLC's be deleted (by sending an email to one of the email addreses below) except where required to be retained by law.
+The blog loads some static assets — theme scripts and images — from third-party CDNs (jsDelivr and Unsplash). These providers see your IP address when you download those files, under their own privacy policies. Self-hosting all assets is on our roadmap.
 
-### Confidentiality of The Communications
+Outbound email — the newsletter and the signup confirmation message — is delivered by **Mailgun**, which is the only bulk-email provider Ghost, our blogging platform, supports. Mailgun therefore processes subscribers' email addresses and message contents in transit, and attaches its own open- and click-tracking to delivered mail: emails we send include an invisible open pixel that notifies Mailgun (and our blog) when the message is opened, and links in the email are redirected through Mailgun's domain so that clicks are counted. Mailgun's handling of this data is governed by its privacy policy.
 
-Communications with The New Oil Media LLC and its members & volunteers are kept with the utmost confidentiality and shall not be shared with anyone else besides The New Oil Media LLC and its members & volunteers except under two conditions. The first is with express, written consent of the message sender. The second is if The New Oil Media, LLC's message holder(s) are legally obliged to do so by a valid court order of their respective jurisdictions. Consulting communications will not be shared with any internal members of The New Oil LLC without a valid legal order or the consent of the client, as outlined in the consulting contract. All official communications with The New Oil Media LLC via email are stored with zero access (zero knowledge) email provider(s) to better help protect our communications.
+Ghost stores open and click events against your individual subscriber record, so we can see, for each subscriber, whether a given newsletter was opened and which links were followed. We use this only to understand which content is worth writing more of; we do not sell, share, or export it, and it is deleted along with your subscriber record when you unsubscribe or ask us to.
 
-### Security of The Communications
+Newsletter subscriber records (email address, display name, signup page attribution, open/click history) live in our Ghost database on PikaPods and in Mailgun's delivery logs. Unsubscribe links are included in every email; unsubscribing stops all future sends — contact us to have your record fully deleted, including open and click history.
 
-All of The New Oil Media, LLC's members & volunteers use all available security measures. All communications by default should not be considered End-to-End Encrypted, but we provide different options to users (e.g. pgp, different email providers to use native encryption with, etc) to better help keep all communications between you and The New Oil Media LLC as private & secure as possible and to also comply with your preferences and threat models. Please refer to the privacy policies of these providers for additional information.
+## 5. Broadcast Channels (Signal, SimpleX)
 
-## Modifications to the Privacy Policy
+We maintain public, **broadcast-only** channels on Signal and SimpleX. Anyone may join to receive announcements; members cannot post.
 
-The New Oil Media LLC reserves the right to change this Policy at any time. We will never knowingly reduce your rights under this Policy, and if we are made aware of any addition to data collection or reduction of rights imposed by Namecheap, Inc. then we will do our best to advise and announce any changes to our privacy policy on any of our social platforms. Please note: we cannot notify individuals about every change made to this policy, because we do not collect contact information about our website visitors/users without them willingly providing it to us. We do however reserve the right to not publicly announce any minor changes to this policy, so for that reason we recommend you check this policy from time to time to see if any changes were made.
+We do not ask for, collect, or store your contact details when you join. Your participation — account creation, membership, and message delivery — is handled by the platform you joined through, under its own privacy policy:
 
-## Questions & Contact
+- **Signal** requires a Signal account, and your account data (including your phone number) is held by Signal, not by us. We cannot export, or retain subscriber lists.
+- **SimpleX** is designed so that operators have no access to user identifiers; connections route through SimpleX's relay infrastructure, which we do not operate.
 
-For any legal request(s), question(s), or concern(s) in regards to this policy or your data, please email us at legal(at)thenewoil.org for assistance in regards to said request(s) or concern(s) about this policy or your data.
+There is no interaction between channel members and us beyond the content we publish.
+
+## 6. Payments and Donations
+
+Donations via Liberapay, Open Collective, Patreon, or PayPal are processed by those third parties, and we receive only what they transmit to us (typically a display name and amount). We do not store your payment details.
+
+**Cryptocurrency donations** have a different privacy profile, and we think you should know it before using one: crypto transactions are recorded on a public blockchain, visible to anyone, permanently. They do not carry your name, but the sending wallet address, amount, and timing are public and can potentially be correlated with other activity from the same wallet. We see only what the blockchain itself shows — the sending address and the amount. Unlike every other data type in this policy, a crypto donation cannot be erased; if this matters to you, send from a wallet without transaction history that is linked to you, or use a traditional donation platform instead.
+
+**Affiliate links** on our sites point to third-party merchants and include a referral code identifying The New Oil. When you click one, that merchant receives your IP address, browser information, and the fact that you arrived from us, whether or not you purchase anything — that is inherent to how affiliate links work. We receive no reader data from merchants, only aggregate commission reports. Purchases happen entirely on the merchant's platform under their own privacy policy. If you prefer not to be tracked, you can open the destination without the referral code, or find the product directly.
+
+## 7. Where Your Data Is Processed
+
+Most of our infrastructure runs on servers physically located in Germany (Hetzner), with the main website on a VPS hosted by Namecheap. Analytics events from the main website are transmitted from the web server (US-hosted) to the analytics server (Germany) before being processed — meaning an EU-based reader's analytics session lands on an EU server.
+
+Our email infrastructure (SimpleLogin, Proton Mail, Tuta) is based in Europe, as is our blog host PikaPods.
+
+Data may be transmitted to other federated servers (Mastodon, PeerTube) as required by the ActivityPub protocol — for example, your public posts going to your followers' servers worldwide.
+
+## 8. Children's Privacy
+
+Our services are intended for a general audience. We do not knowingly collect personal information from children under 13 (or under 16 in the EEA/UK). If you believe a child has provided us personal information, contact us and we will delete it.
+
+## 9. GDPR and European Users
+
+Although The New Oil is based in the United States, we have visitors and users in the European Union and the United Kingdom, and we extend the protections of the EU General Data Protection Regulation (GDPR) to everyone who uses our services, wherever they live.
+
+**Controller.** The data controller for the services in this policy is The New Oil Media, LLC, contactable at legal@thenewoil.org. We have no Data Protection Officer; as a small project we handle data requests directly at that address.
+
+**Legal bases.** We process personal data under the following bases:
+
+| Processing | Legal basis (Art. 6(1)) | Retention |
+|---|---|---|
+| Consulting engagements (booking, forms, contracts) | Performance of a contract (b) | Duration of the engagement + until deletion request; access logs 7 days |
+| Newsletter delivery | Performance of a contract (b) | Until unsubscribe or deletion request |
+| Server security, abuse prevention, access logs | Legitimate interests (f) — operating and securing our servers | 7 days (see sections 3.2–3.5) |
+| Aggregated audience analytics (§3.5) | Legitimate interests (f) — understanding which content to produce | 18 months, then automatically deleted |
+| Federated social content (Mastodon, PeerTube) | Performance of a contract (b) + legitimate interests (f) in operating the services | Until account deletion |
+| Correspondence you send us | Legitimate interests (f) — responding to inquiries | As long as needed to handle the inquiry |
+| Records required by law (e.g., tax, contracts) | Legal obligation (c) | As long as the law requires |
+
+**On analytics and consent.** Our audience measurement (section 3.5) sets no cookies and stores no persistent identifiers, so no consent banner greets you on arrival. Because the measurement happens in our web server as it builds each page — not in your browser — it cannot technically be declined per visitor, and we therefore do not claim consent as our legal basis; we rely on legitimate interests, which we believe is fair and proportionate because the data is aggregated, contains no raw IP addresses or persistent identifiers, cannot single you out, and is deleted after 18 months. Your practical alternatives are described in section 10.
+
+**International transfers.** Most of our infrastructure is in Germany (Hetzner), and our email providers are in Europe. However, the main website (thenewoil.org) runs on a server in the United States rented from Namecheap, and EU visitors' requests — including the hashed analytics event described in section 3.5 — are processed there before aggregation in Germany. Some third-party services we use (Mailgun, jsDelivr, Unsplash) are also US-based. Transfers to US providers occur under the terms of the EU–US Data Privacy Framework where those providers are certified, and under contractual safeguards where they are not. If avoiding US processing matters to you, our Tor onion service, Mastodon, PeerTube, and Nextcloud are all reachable without touching US infrastructure.
+
+**No profiling.** We carry out no automated decision-making or profiling as described in Article 22 GDPR. No decision with legal or similarly significant effect on you is made automatically.
+
+**Complaints.** If you are in the EU/EEA, you have the right to lodge a complaint with your national data protection authority, and if you are in the UK, with the Information Commissioner's Office (ICO). You may do this in addition to, or instead of, contacting us — though of course we would prefer the chance to fix any problem first.
+
+## 10. Your Rights
+
+Depending on your jurisdiction, you may have some or all of the following rights over your personal data. We honor these requests for everyone, regardless of where you live, to the extent technically possible on self-hosted infrastructure:
+
+- **Access** — request a copy of personal data we hold about you.
+- **Rectification** — correct inaccurate data (e.g., your Mastodon profile email).
+- **Erasure** — delete your account and its data. On Mastodon and PeerTube this is self-service in your account settings. Newsletter subscribers can erase their record (including open and click history) by emailing us. For analytics data, we cannot identify individual visitors (by design), so erasure is effectively already achieved; nevertheless, contact us if you wish us to purge records associated with an identifiable session.
+- **Portability** — export your data (Mastodon and PeerTube offer built-in export).
+- **Objection/restriction** — object to or request restriction of processing based on legitimate interests (section 9), including federated services.
+- **Withdraw consent** — where processing relies on consent, you may withdraw it at any time; this does not affect prior processing.
+
+**Opting out of analytics:** Measurement happens in our web server as it builds each page — there is no script in your browser and no cookie to withhold, but also no per-visitor opt-out (see section 3.5). Your best practical option is to browse via Tor, ideally through our onion service.
+
+**Exercising rights:** Email legal@thenewoil.org. We aim to respond within 30 days. We do not require ID documents for routine requests, and we will never sell your data — we couldn't even if we wanted to; the data isn't built that way.
+
+## 11. Data Security
+
+We protect our servers with industry-standard measures: SSH key authentication only (password login disabled), fail2ban intrusion prevention on SSH, strict Content-Security-Policies, TLS everywhere via Let's Encrypt certificates, and regular security updates. Administrative access is restricted to a single administrator acting for The New Oil Media, LLC. Mastodon, PeerTube, Nextcloud, and Umami data are backed up regularly; backups inherit this policy's retention intentions.
+
+## 12. Changes to This Policy
+
+We will update this policy when our data practices change, and the "Last updated" date above will reflect the change. Material changes will be announced on our platforms.
+
+## 13. Contact
+
+Questions, requests, or complaints: **legal@thenewoil.org**

@@ -5,6 +5,7 @@ import FooterLink from "./FooterLink.astro";
 interface FooterTexts {
   license: string;
   privacy_policy: string;
+  terms_of_service: string;
   repository: string;
   roadmap: string;
 }
@@ -26,6 +27,7 @@ const footerTexts: FooterTexts = (await import(`../../assets/data/layout/${langu
 >
   <FooterLink href="https://gitlab.com/thenewoil/website/-/blob/main/LICENSE.md">{footerTexts.license}</FooterLink>
   <FooterLink href="/privacy-policy">{footerTexts.privacy_policy}</FooterLink>
+  <FooterLink href="/terms-of-service">{footerTexts.terms_of_service}</FooterLink>
   <FooterLink href="https://gitlab.com/thenewoil/website">{footerTexts.repository}</FooterLink>
   <FooterLink href="/roadmap">{footerTexts.roadmap}</FooterLink>
 </footer>

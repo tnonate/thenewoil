@@ -10,10 +10,10 @@
     "link": "https://bookshop.org/a/128550/9780525564638"
   },
   {
-    "name": "*Your Face Belongs to Us",
+    "name": "Your Face Belongs to Us",
     "author": "Kashmir Hill",
     "link": "https://bookshop.org/a/128550/9780593448571",
-    "custom_title": "Left-leaning bias"
+    "bias": "Left-leaning"
   },
   {
     "name": "Firewalls Don't Stop Dragons",
@@ -22,7 +22,7 @@
   },
   {
     "name": "Click Here to Kill Everybody",
-    "author": "Bruce Shneier",
+    "author": "Bruce Schneier",
     "link": "https://bookshop.org/a/128550/9780393357448"
   },
   {
@@ -36,9 +36,9 @@
     "link": "https://bookshop.org/a/128550/9781612199672"
   },
   {
-    "name": "*The Age of Surveillance Capitalism",
+    "name": "The Age of Surveillance Capitalism",
     "author": "Shoshana Zuboff",
     "link": "https://bookshop.org/a/128550/9781541758001",
-    "custom_title": "Left-leaning bias"
+    "bias": "Left-leaning"
   }
 ]
