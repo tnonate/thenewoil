@@ -12,7 +12,7 @@
     ],
     "cons": [
       "No free tier",
-      "US and Canadian phone numbers only",
+      "Canadian, UK, & US phone numbers only",
       "No desktop app"
     ]
   },
@@ -23,14 +23,15 @@
     "link": "https://mysudo.com/",
     "use_cases": [],
     "pros": [
-      "Up to 9 numbers available",
+      "Up to 9 numbers",
       "Does not require your SIM number",
-      "Includes fully functional email, web browser, and [digital masked cards](/guides/moderately-important/payments) (iOS only)",
+      "Includes fully functional email, web browser, and [digital masked cards](/guides/moderately-important/payments)",
       "Zero-knowledge at rest"
     ],
     "cons": [
       "US, Canada, and UK phone numbers only",
-      "Desktop client in beta, web-based only, can only sync with iOS"
+      "No international calling",
+      "Desktop client only works on Windows and only manages emails, not text messages or phone calls"
     ]
   },
   "tossable digits": {
@@ -40,15 +41,15 @@
     "link": "https://www.tossabledigits.com/",
     "use_cases": [],
     "pros": [
-      "Unlimited numbers",
+      "Up to 7 numbers",
       "International calling",
-      "Available in 72 Countries",
+      "Available in [78 Countries](https://www.tossabledigits.com/countries.php)",
       "No phone app required (can optionall forward calls and texts to another number)"
     ],
     "cons": [
+      "Some perks (such as unlimited SMS) limited to Canada & US numbers only",
       "No free tier",
       "No desktop app",
-      "International calls are billed per minute",
       "SMS only supported on US and Canada Numbers"
     ]
   }
