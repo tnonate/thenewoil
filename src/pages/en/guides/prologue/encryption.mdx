@@ -8,7 +8,9 @@ draft: false
 
 import Highlighting from "@components/common/Highlighting.astro";
 
-# Understanding Encryption
+# What is Encryption?
+
+**Encryption is a central concept in cybersecurity, as well as privacy.** Depending on how something is encrypted (if it is encrypted at all) your data can be exposed to a range of threats. In this page, I'll explain the basics of encryption that you need to know in order to evaluate a service's claims - **without getting technical.**
 
 Consider the following numbers:
 
@@ -20,62 +22,59 @@ If you can't read it, try replacing the numbers with their corresponding letter,
 
 That simple, schoolyard-style code is - by definition - a type of _encryption_.
 
-<img
-  src="/images/graphics/lock.jpg"
-  alt="A lock on a keyboard"
-  class="float-right mx-6 w-80"
-  style="float: right;"
-/>
+Modern encryption protocols are significantly more complicated but at the core the concept is the same: **the act or practice of converting messages or other data into cipher or code.**
 
-Modern encryption protocols, like [Signal](https://en.wikipedia.org/wiki/Signal_Protocol) and [AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard), are significantly more complicated but at the core the concept is the same: **replacing easily understood data with substitutes that can only be understood with a “key."**
+Encrypted data can only be reverted back into _plaintext_ using a _key_. In the example I gave earlier, the _key_ is knowing that A=1, B=2, and so forth. In more advanced software encryption, the key is derived mathematically from your password. The field of encryption is part of the larger field of _cryptography_.
 
-In the example I gave earlier, the _key_ is knowing that A=1, B=2, and so forth. In more advanced software encryption, the key is derived mathematically your password. The field of encryption is part of the larger field of _cryptography_.
+Most internet traffic is "[encrypted in transit](https://www.darkreading.com/application-security/encrypted-traffic-once-thought-safe-now-responsible-for-most-cyberthreats)." By "internet traffic," I mean:
+- Direct or private messages
+- A private or locked social media page
+- Unlisted YouTube videos
+- Invite-only chats
+- Files stored in the cloud
+- Etc.
 
-**Please note that this is a tremendously oversimplified explanation.**
-
-**Encryption is a central concept in cybersecurity, as well as privacy.** Depending on how something is encrypted (if it is encrypted at all) your data can be exposed to a myriad of threats.
-
-Most internet traffic is "[encrypted in transit](https://www.darkreading.com/application-security/encrypted-traffic-once-thought-safe-now-responsible-for-most-cyberthreats)" - meaning it is encrypted when it leaves your device and travels across the internet.
-
-However, that data is decrypted and stored once it reaches the provider's server, meaning content is easily visible to anyone who has access to that server for any reason. Not just physical access, either: any attacker who gains access to the server can also gain access to your content. This can include not just DMs, but "private" content like a locked social media page, unlisted YouTube videos, invite-only Discord servers, and files stored in the cloud.
+This means that your data is encrypted when it leaves your device, but decrypted and stored once on the provider's server. **Decrypted data is visible to anyone who has access** to that server for any reason - including remote access. That includes employees authorized to access the server, but also [rogue employees](/glossary#rogue-employee) and cybercriminals who gain access.
 
 ## End-to-End Encryption (E2EE)
-**For maximum privacy and security, it is imperative to use a specific type of encryption called “End-to-End Encryption"** (also known by other names such as "e2ee," “zero-knowledge encryption”, "zero-access encryption," or "client-side encryption"). This means that data is encrypted in transit from sender to reciever without being decrypted at the provider's servers. (See the caveat under "[Tips & Tricks](#tips--tricks)")
 
-Not all services are able to function with end-to-end encryption. For example, an "encrypted social media platform" makes no sense since the very foundation of social media is that your posts are meant to be broadly visible to the audience you desire. However, direct communcations - such as DMs, email, and cloud storage - can and should be end-to-end encrypted.
+**For maximum privacy and security, it's essential to use a specific type of encryption called “end-to-end encryption"**. (This is also sometimes called "e2ee," “zero-knowledge encryption”, "zero-access encryption," or "client-side encryption.") End-to-end encryption means that data is encrypted in transit from sender to receiver without being decrypted at the provider's servers on the way.
+
+Not all services make sense with end-to-end encryption. For example, I often see people present the idea of an "encrypted social media platform." What would that even mean or look like? However, direct communications - such as direct messages, email, and cloud storage - can and should be end-to-end encrypted.
 
 <Highlighting variant="warning">
-
 ## Don't Lose Your Password!
 
 Perhaps the biggest drawback of end-to-end encryption is that - if done correctly - the provider has no access to your encryption keys.
 
-Put simply, the provider cannot reset your password (or other access methods) without permanently encrypting all of your data.
+In other words, if the provider resets your password, all your current data stored with them is permanently encrypted. You can never decrypt it. (Some providers don't even offer password resets for that reason.)
 
-In some cases, there are workarounds or recommended recovery solutions, however these are often user-unfriendly or come with [risks](https://restoreprivacy.com/protonmail-discloses-user-data-leading-to-arrest-in-spain/) the user should be aware of.
+Some providers offer workarounds or recommended recovery solutions. However, these often come with [risks](https://restoreprivacy.com/protonmail-discloses-user-data-leading-to-arrest-in-spain/) the user should be aware of.
 
-The simplest solution is to never lose your password. For more information on how to safely store passwords, see [this page](/guides/most-important/passwords/).
-
-I also recommend taking advantage of most or all recovery methods, as long as you have researched the risks and they fit your [threat model](/guides/prologue/threat-model/). These often include things like a backup code, recovery contacts (such as a secondary email address or other users who can verify you), a file you can download, or something similar.
+The simplest solution is to never lose your password. For more information, see my page about [password managers](/guides/most-important/passwords/).
 
 </Highlighting>
 
 ## Hashing
+**Hashing is a one-way encryption that cannot be reversed.** Hashing has many cybersecurity uses:
+- Passwords should be hashed before being stored so they can't be decrypted if the service suffers a data breach.
+- Hashes of programs can be generated to verify integrity (that the program was not modified or corrupted during download) before installation. (Most software does this automatically these days.)
+- Hashes of content can be used for automatic detection and file de-duplication.
 
-As you go through your privacy journey, you may sometimes come across the term "hashing."
-
-**Hashing is a one-way encryption that cannot be reversed.** Hashing is useful for a variety of situations. For example, passwords should be hashed before being stored on the server to ensure they cannot be decrypted if the service suffers a data breach. Hashes of programs can also be generated to verify integrity before installing - that the program was not modified or corrupted during download. These days that process is largely automated in most situations - such as downloading and installing updates or apps, but sometimes can (and should) be done manually.
-
-Hashing isn't a concept you need to worry about too much, but it is useful information to have as you may see the word pop up from time to time.
+Hashing isn't a concept you need to worry about too much, but it's useful to know about since you may see it mentioned from time to time.
 
 ## Tips & Tricks
 
-- Don't be swayed by jargon like "_military grade encryption_" or "_bank grade encryption_" These are meaningless marketing terms that have no value or information in it. Check the [privacy policy](https://write.as/thenewoil/how-to-read-a-privacy-policy) to see what data the service can really access.
+- There are many encryption and hashing algorithms available today. Many of them are old and have been deprecated because weaknesses were found. It would be impossible for me to list every currently acceptable standard, but here are some of the common ones to look for:
+  - AES-256
+  - ChaCha20-Poly1305
+  - RSA-3072+
+  - ECC
+  - TLS 1.3
+  - ML-KEM
 
-- Be aware that terms like "_zero access_" or "_zero knowledge_" can sometimes be misleading as these services may not always necessarily be truly **zero** access/knowledge. While the content itself may be encrypted, there may still be [metadata](/guides/prologue/metadata/) or other data that is accessible. Be sure to check the privacy policy carefully - and contact the service if necessary - to understand what's truly protected and what isn't.
+- Don't be swayed by jargon like "_military grade encryption_" or "_bank grade encryption_." These are meaningless marketing terms. Check the [privacy policy](https://write.as/thenewoil/how-to-read-a-privacy-policy) to see what data the service can really access.
 
-- Remember to be mindful of [metadata](/guides/prologue/metadata/). Even if the content itself is safely encrypted, the metadata may be just as revealing. Check the privacy policy to see what data isn't encrypted. Contact the service with questions if you're unsure.
+- Be aware that terms like "_zero access_" or "_zero knowledge_" can sometimes be misleading. Services may not always be truly **zero** access/knowledge. Even if the content is encrypted, the [metadata](/guides/prologue/metadata/) may still be accessible. Check the privacy policy (and contact the service if necessary) to understand what's really protected and what isn't.
 
-- Be wary of terms like "_warant-proof encryption_" or other similar terms. This may indicate a "_bulletproof_" provider - that is, a provider who ignores law enforcement requests. While this may seem like a good thing at first, these services often attract and cater specifically to criminals, meaning it's only a matter of time before they get shut down by law enforcement and your data ends up in an evidence locker.
-
-- Be aware that there are many encryption and hashing algorithms available today. Many of them are old and have been deprecated because weaknesses were found (such as MD5 or DES). While it would be impossible for me to list every currently acceptable standard, some of the common ones to look for include AES, RSA, ECC, SHA256 (or better), TLS 1.3 (or better), and Argon2. ML-KEM, ML-DSA, and SLH-DSA should become more common in coming years as post-quantum encryption standards.
+- Be wary of terms like "_warrant-proof encryption_." This may indicate a so-called "_bulletproof_" provider, which is a provider who ignores law enforcement requests. These services often attract or cater specifically to cybercriminals. It's only a matter of time before they get shut down by law enforcement and your data ends up in an evidence locker.

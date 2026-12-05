@@ -1,0 +1,32 @@
+# Remember to change the number in ./Caddyfile after editing this file too!
+
+# Post-quantum TLS hardening, per https://www.triplebit.org/blog/pqc-2026/#configuring-caddy
+#
+# Requires the jonaharagon/caddy-build binary (v0.7.2-caddy-v2.11.9-2b13e72 or later):
+# Caddy 2.11.9 with the caddy-umami plugin plus the patched curve list enabling
+# secp384r1mlkem1024 / secp256r1mlkem768. All directives below were adapt-tested
+# against that exact build (2026-12-04).
+#
+# What this gives every importing site:
+#   - P-384 ECDSA certificate keys (Grover-aware margin vs P-256/RSA2048)
+#   - Preferred chain anchored at ISRG Root X2 (ECDSA chain, avoids RSA-2048 intermediates)
+#   - Let's Encrypt shortlived profile (~6-day certs; automation is Caddy's job)
+#   - Hybrid PQ key exchange: secp384r1mlkem1024 > secp256r1mlkem768 > x25519mlkem768,
+#     with non-PQ secp384r1 as the classical fallback so old clients still connect
+#
+# The .onion site is plain HTTP by design and intentionally does not import this snippet.
+
+# Add an "import pqc_tls" line to any TLS-serving website to use this configuration
+(pqc_tls) {
+	tls {
+		key_type p384
+		protocols tls1.2 tls1.3
+		issuer acme {
+			preferred_chains {
+				root_common_name "ISRG Root X2"
+			}
+			profile shortlived
+		}
+		curves secp384r1mlkem1024 secp256r1mlkem768 x25519mlkem768 secp384r1
+	}
+}

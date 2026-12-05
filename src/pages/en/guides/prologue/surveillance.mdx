@@ -10,42 +10,80 @@ import Highlighting from "@components/common/Highlighting.astro";
 
 # How Mass Surveillance Works
 
-In this section, I want to give a brief overview of some of the most common ways mass surveillance works. This is not an exhaustive list, but it should give you a general idea to recognize potential surveillance mechanisms.
+Most of us are sadly aware that we live in a [panopticon](https://en.wikipedia.org/wiki/Panopticon) - a world where everything we do is watched, recorded, and monetized at all times. But few of us can explain how it works despite it being all around us.
 
-The most common form of surveillance is **[Surveillance Capitalism](https://en.wikipedia.org/wiki/Surveillance_capitalism)**, meaning companies like Amazon or Google who collect information about you in order to serve more relevant ads or products.
+> Two young fish are swimming along and happen to meet an older fish swimming the other way, who nods at them and says “Morning, boys. How's the water?” The two young fish swim on for a bit, and then eventually one of them looks over at the other and goes “What the hell is water?”
+> - _David Foster Wallace_
 
-There are organizations known as **[data brokers](https://en.wikipedia.org/wiki/Information_broker)** who's sole business model is to collect your information and then sell it to other cmopanies for a variety of reasons, including determining rental eligibility, employment opportunities, identity verification, law enforcement purposes, or simply marketing. Amazon and Apple may not be sharing data with each other, but they are likely sharing it with companies like [Acxiom](https://www.acxiom.com/optout/) and [LexisNexis](https://consumer.risk.lexisnexis.com/opt).
+On this page, I hope to give some insight into the most common mechanism of surveillance.
 
-<Highlighting>
-See my page on [people search sites](/guides/moderately-important/people-search) for more information on how to opt out of data brokers.
-</Highlighting>
+## Surveillance Capitalism
 
-Governments also perform mass surveillance on nearly (if not) everyone, but typically piggyback off existing surveillance capitalism infrastructures. An example is how the government often [buys location data](https://arstechnica.com/tech-policy/2021/01/military-intelligence-buys-location-data-instead-of-getting-warrants-memo-shows/) from private companies as a loophole to avoid getting warrants.
+**[Surveillance Capitalism](https://en.wikipedia.org/wiki/Surveillance_capitalism)** is a term popularized by Prof. Shoshana Zuboff in her [2019 book](https://bookshop.org/a/128550/9781541758001). It refers to the current system of mass electronic surveillance for the sake of profit.
 
+Companies big and small are almost universally enabling this practice, directly or indirectly.
+
+### Directly
+
+At the top of the surveillance capitalism foodchain are **[data brokers](https://en.wikipedia.org/wiki/Information_broker)**, companies whose sole business model is to collect your information, organize it, analyze it, and sell it to other companies. **Data brokers source your information from a variety of places including apps, social media, public records, and more.**
+
+The companies who purchase this data then use it for a variety of reasons, including:
+- Determining eligibility and rates for [rentals](https://www.fastcompany.com/90400284/how-big-data-could-help-make-it-easier-for-landlords-to-evict-you), [insurance](https://www.nytimes.com/2024/03/11/technology/carmakers-driver-tracking-insurance.html), [healthcare](https://binariks.com/blog/insurance-risk-assessment-with-big-data-analytics/), [employment](https://www.iadclaw.org/defensecounseljournal/busting-the-black-box-big-data-employment-and-privacy/), [loans](https://dataconomy.com/2025/02/04/the-intersection-of-big-data-and-consumer-finance-what-it-means-for-borrowers/), and more.
+- Identity verification
+- [Law enforcement](https://www.pewresearch.org/short-reads/2026/11/09/what-we-know-and-dont-know-about-flocks-license-plate-cameras/) [purposes](https://www.theverge.com/news/709836/ring-police-video-sharing-police-axon-partnership)
+- Advertising
+
+### Indirectly
+
+Even small websites, apps, and companies are often feeding the data brokers, usually without knowing it.
+
+One of the most common ways is through **Software Development Kits (SDKs)**. Think of SDKs as plug-ins or add-ons for app developers: instead of having to create a common functionality completely from scratch, developers can use a pre-existing SDK. SDKs can "drop-in" nearly any feature, like the ability to run ads for monetization, the ability to use your device's location data, and more. The privacy problem is that the developers of SDKs _also_ get access to that data, and many of them are selling it to data brokers.
+
+Another common indirect privacy invasion is **analytics**. Analytics tell the developers of a website or app information about visitors. In aggregate, this can be very useful. We use privacy-respecting [analytics](https://stats.thenewoil.org/share/jnR7d6tGklwToSOJ/thenewoil.org) to know how to best optimize this site:
+- Are readers visiting from phones or computers?
+- Are readers using Chrome- or Firefox-based browsers?
+- Which pages are readers visiting the most?
+
+Unfortunately, **most analytics individually identify users and track them across the web.** Take Google Analytics, for example. If I install Google Analytics on my website, I'll get to see aggregated user data, but just like an SDK, so does Google. What's worse is that Google can individually identify each visitor using their _digital fingerprint_. Every time that person visits another website using Google Analytics, Google recognizes that they're the same person. Google uses this information to fuel their ad empire, getting very detailed pictures of everyone's interests, shopping habits, socioeconomic status, and much more.
+
+<div style="position: relative; padding-top: 56.25%;"><iframe title="The Invisible Way You're Being Tracked Online" width="100%" height="100%" src="https://thenewoil.tv/videos/embed/g3UDps5qVyXqFCqPq1httu" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" style="border: 0px; position: absolute; inset: 0px;"></iframe></div>
+
+**Advertisements** are another majorly under-recognized category of invasions. Aside from the SDK risk mentioned earlier, ads also use [realtime bidding (RTB)](https://www.404media.co/cbp-tapped-into-the-online-advertising-ecosystem-to-track-peoples-movements/) to determine how they're served, which is another invisible privacy invasion. Here's how that works:
+
+- When you go to a website or use an app with ad space, the site/app asks its ad vendor which ad to show you.
+- The vendor packages up all the information it can gather about you and sends it to thousands of potential advertisers.
+- Advertisers then examine the data and can choose to bid on that ad space based on your data: do they think you'll buy? How much will you spend? Will they make a profit?
+- The highest bidder gets that ad space.
+
+The issue with RTB is that advertisers get to keep that data even after the auction is over and even if they chose not to bid.
+
+## Governments & Surveillance Capitalism
+
+Governments also perform mass surveillance on basically everyone, but the evidence I've seen suggests that government surveillance typically piggybacks off existing surveillance capitalism infrastructures. In other words: companies are already spying on us all the time, invisibly, and very effectively. It's more economical (and [easier](https://www.brennancenter.org/our-work/research-reports/closing-data-broker-loophole)) for governments to simply buy that data from companies, either one-time or through recurring contracts.
+
+## The Good News
 <img
   src="/images/graphics/goodnews.jpg"
-  alt="An oil well"
-  class="float-right mx-6 w-80"
-  style="float: right;"
+  alt="Professor Farnsworth from Futurama saying his catchphrase: 'Good news, everyone!'"
+  class="mx-auto w-80"
 />
+All this information can paint a very depressing picture. It makes you wonder: **is privacy worth the effort or even possible?** I firmly believe **the answer is yes.**
 
-All this means that while ending up on "a list" is (probably) a very easy, common, and automated thing, getting an actual person to watch you individually is less likely than you'd think. Most surveillance is performed automatically by algorithms and automated systems. The bad news is this means surveillance is everywhere. The good news is that means it's designed to work on the "most common denominator" and therefore it should be relatively easy to get out of the most common forms.
+Surveillance capitalism is designed to be efficient and work on the "lowest common denominator." This means that companies treat data collection like a commercial fishing net: **it's okay if some of the fish slip out, as long as they get most of them.**
 
-## The Three Types of Surveillance (According to Me)
+There's something called **[the Pareto principle](https://en.wikipedia.org/wiki/Pareto_principle)** or **the 80/20 rule.** It goes something like this:
 
-### Consented Surveillance
-This is when you knowingly and intentionally give up information. For example, if you sign up to both Amazon and Facebook using your real name and address, then you probably won't be too shocked when you start getting ads on Amazon for something that you searched for on Facebook. Amazon and Facebook may not be sharing your purchase history with each other, but they definitely share it with data brokers. Their automated systems easily correlate the two accounts and combine them.
+> Roughly 80% of consequences come from 20% of causes.
 
-### Unconscious Surveillance
-Technically you consent to this when you do things like\click "I agree to the terms of service." But do you really know what the terms actually say? Often the company does things you'll never see: reading a "cookie" on your computer that tells them every site you visit, reading your contacts list, seeing what other apps are on your device, or scanning for other devices on your network and what they are. It could also include things like automatically scanning your emails or messages for keywords or recording your usage habits. You technically agreed to this, but you probably didn't realize the extent of the data collection or understand exactly what would be shared and how.
+In other words, while **this website won't teach you how to avoid 100% of surveillance, you only need to take a few small actions to avoid most of it.**
 
-### Targeted Surveillance
-This is the kind where they plant a fake version of an app on your phone or computer to get extra, hidden access to the information on the device, or where they actively capture and read your communications by a person and not just a machine. Think of it like the proverbial "FBI surveillance van."
+- Switching to a [privacy-respecting browser](/guides/most-important/browser) will block most common analytics, ads, and trackers.
+- Deleting apps and [using the browser instead](https://thenewoil.tv/w/mRq3Hu2jWj8RGTy7gTyKoN) (where possible) will compound that protection.
+- Changing the [default](/guides/most-important/mobile-settings) [settings](/guides/moderately-important/desktop-settings) in your accounts and on your devices will reduce data collected.
+- Better yet: swapping apps and services for privacy-respecting options.
 
-## What Does This Website Address?
+**Nothing is 100% private or secure.** This website will not teach you how to be completely anonymous or unhackable. I cannot teach you how to avoid targeted surveillance from a government, police, or well-resourced adversary. The information here should be treated as either:
+1. Good enough for the "[average person](/guides/prologue/threat-model#what-threat-model-does-this-website-address)"; or
+2. A basic, foundational education on privacy & cybersecurity so that you can move on to more advanced stuff.
 
-While much of the information shared here could be applied to a Targeted Surveillance situation, there is also a lot more that still needs to be done in order to fully protect one's self. It would be irresponsible and difficult to give specifics to a broad audience without being able to talk to someone directly and know their exact situation and resources.
-
-Instead, this website gives broadly applicable advice that applies to most (but not all) "average" threat models to address Consented and Unconscious Surveillance.
-
-See our [Threat Modeling](/guides/prologue/threat-model) page for more information.
+**Please refer to my [threat modeling](/guides/prologue/threat-model) page for more information.**

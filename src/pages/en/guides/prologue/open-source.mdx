@@ -7,97 +7,68 @@ draft: false
 ---
 
 import Highlighting from "@components/common/Highlighting.astro";
+import LinkCard from "@components/LinkCard.astro";
 
-# Open Source (and Source Avaliable) vs Proprietary
-
-On this site I suggest using _source available software_ whenever possible. This is a highly important subject worth explaining: what is source availability, why do I push it so heavily, and what are the advantages and disadvantages of it?
+# What is Open Source Software & Why Does it Matter?
 
 ## What is Open Source Software?
 
-The exact definition of open source varies depending on who's guidelines you're following. This is an important subject, but overall one that falls far outside the scope of this website. If you wish to learn more, I recommend starting with the [Open Source Initiative](https://opensource.org/osd/) and [Free Software Foundation Europe](https://fsfe.org/freesoftware/).
+Ask five different people what 'open source' means and you'll get five different answers. This is an important subject, but one that falls outside the scope of this website. If you want to dig into it more, I recommend starting with the [Open Source Initiative](https://opensource.org/osd/) and [Free Software Foundation Europe](https://fsfe.org/freesoftware/).
 
-For the purposes of this site, the improtant parts are that open source software is software that respects transparency, user freedom, and meets a few other technical criteria.
+For my purposes here, the important parts are that **open source software is software that respects transparency and user freedom.**
 
-**This website places a special emphasis on the "transparency" part of open source, specifically "source availibility."** _Source available software_ is software who's source code has been publicly published for anyone to view. This may include open source software, but sometimes software that is not "open source" by definition will still publish their source code publicly.
+I place special emphasis on the "**transparency**" part of open source in the form of "source availability." _Source available software_ is software whose source code has been publicly published for anyone to view. This doesn't necessarily make something "open source," but it's one requirement.
 
-In other words: **all open source software is source available, but not all source available software is open source.**
-
-There are several reasons an organization or developer may publish their source code, and of those reasons there are two that cause me to place a heavy emphasis on source available software.
-
-The primary reason is for **trust and transparency.** With source available software, experts who know how to read and interpret the code can confirm that there’s nothing unethical going on in the background such as unnecessary data collection, or search for potential bugs or vulnerabilities such as poor [encryption](/guides/prologue/encryption) implementation.
-
-A second closely-related reason is because those same people can submit suggestions for improvement when they find those issues.
-
-While far from being a guarantee of either of these, source availability is one of many tools that can help us ensure that an app or service is indeed doing what it promises to do and does not have any glaring weaknesses.
-
-Even if you don't possess these skills yourself, you still benefit from this type of freedom if you follow some of the recommendations I list later on this site.
+Even if you don't know how to read code yourself, you can still benefit from the advantages of source-available software. **It's [not a guarantee](https://write.as/thenewoil/open-source-does-not-always-equal-safe) that an app or service is safe**, but it's still a desirable trait.
 
 ## Why Does Open Source Matter?
-
-### LastPass
-[LastPass](https://www.wired.com/story/lastpass-breach-vaults-password-managers/) is a password manager who does not publicly publish their source code. After suffering a data breach in which user vaults (encrypted password databases) were stolen, it came to light that LastPass was using poor [hashing](/guides/prologue/encryption#hashing) implementation for user master passwords and was not encrypting the URLs of sites stored in the vault, making vaults potentially easy to crack or helping cybercriminals know what sites you had accounts with and effortlessly craft convincing phishing emails to steal your logins for those sites. It's very likely that had LastPass been source available, the large userbase would've noticed these issues ahead of time and urged the company to fix them.
-
-### Digital Rights Management (DRM)
-
-**Digital Rights Management** (or DRM) is the technical term for anti-piracy or anti-copyright abuse technology. It allows companies to ensure that you're using a legitimate copy of their software, game, or ebook (or other digital files) rather than a pirated version, and also that you're using it in accordance with the terms of service (ex: not hosting a for-profit movie theater in your home).
-
-In some ways, there is a good reason for this technology to exist. This can ensure that musicians get paid for their work and that that popular products have a chance to continue their success.
-
-However, DRM is being rampantly abused by corporations today. Let's examine two real-life cases of DRM gone wrong and how open source could prevent these issues.
-
-<img
-  src="/images/graphics/fridge.jpg"
-  alt="A Samsung smart fridge"
-  class="float-right mx-6 w-80"
-  style="float: right;"
-/>
-
-Two separate people purchased different proprietary products: a [refrigerator](https://boingboing.net/2020/01/23/proprietary-carbon) and a [printer](https://web.archive.org/web/20200117172133/https://twitter.com/ryandonsullivan/status/1218149470220632064). Those products come with additional accessories that provide additional revenue streams: water filters and printer ink respectively. In today's competitive market, it's often more frugal (and legal) to find a third-party off-brand who offers a compatible part for less than the manufacturer's product that works just as well. Manufacturers are beginning to respond by making their products digitally refuse to use third-party accessories.
-
-In the case of the fridge, the owner learned this when they installed a $19 generic water filter. The fridge used DRM to confirm that installed filter was not an official first-party name-brand filter and therefore refused to dispence ice or water like it had before. The official filter costs $55.
-
-The printer story was even worse: the customer noticed that they had a recurring $5/month subscription to "HP InstaInk." The customer cancelled this subscription, unsure what it was for. After cancelling, the printer refused to print anything, even with official HP ink installed.
+Companies and developers publish their source code for several reasons. Here are a few common ones:
+- **Transparency**: Experts who know how to read code can confirm that it does what it claims and there's no hidden functionality.
+- **Security**: Experts who find bugs can report them before the bad guys find and abuse them.
+- **Customization**: Truly open source software lets users change the code to fit their needs.
 
 <Highlighting>
-If you want to learn more, [Louis Rossmann](https://www.youtube.com/@rossmanngroup) publishes videos regularly calling out the numerous companies who engage in this behavior.
+### Case Study: LastPass
+[LastPass](https://www.wired.com/story/lastpass-breach-vaults-password-managers/) is a password manager that does not publicly publish their source code. In 2022, they suffered a data breach in which user "vaults" (or password databases) were stolen. Afterward, it came to light that LastPass was using poor [hashing](/guides/prologue/encryption#hashing) implementation for master passwords and wasn't protecting even basic information, like which sites you had accounts with. This meant vaults were potentially easy to crack or cybercriminals could create more convincing [phishing](/guides/prologue/data-breaches#phishing) emails. It's very possible that if LastPass was source available, the large userbase would've called out these issues ahead of time to be fixed.
 </Highlighting>
 
-On the one hand, one could argue that this is a company protecting its investment or intellectual property, especially since many manufacturers sell the initial product at a loss or reduced profit expecting to make the money back in recurring purchases.
+## Digital Rights Management (DRM)
 
-However **this also sets a dark trend where corporations control all the products in our lives** and crush out competition.
+**Digital Rights Management** (or DRM) is the technology used to fight piracy and other abuses in electronics. It allows companies to ensure that you're using a legitimate copy of their software, game, ebook, or other digital files. It can also enforce the terms of service, like "don't run a movie theater out of your living room."
 
-The modern era is flooded with examples of DRM overreach.
+DRM can (like most technology) have good uses. It can ensure that artists get paid for their work and that new products have a chance at success.
+
+However, DRM is rampantly abused by corporations.
+
+<Highlighting>
+### Case Study: John Deere
+Modern farming tractors are surprisingly high-tech. John Deere [took advantage of this](https://www.techtimes.com/articles/320214/20260712/john-deere-repair-software-opened-ftc-antitrust-template-cars-phones.htm). Whenever one of their tractors had even a minor issue, it could slow down and require an official John Deere service technician to complete the repair using special software. This meant that a tractor could sit unusable for days or weeks while crops spoiled, even if the actual problem was something mechanical that the farmer could quickly fix.
+</Highlighting>
+
+Defenders argue that this is a company protecting their investment or intellectual property. Many manufacturers sell a product at a loss, planning to make the money back on subscriptions or other methods.
+
+However, **DRM is being consistently abused to create a society where we never truly "own" anything.** Instead we just "lease" a "license" that can be revoked (or the terms changed) at any time.
 
 - In 2022, [BMW](https://www.theverge.com/2022/7/12/23204950/bmw-subscriptions-microtransactions-heated-seats-feature) started requiring a subscription to make use of the heated seating feature installed in their cars.
-- Pearson, the publishing company who essentially monopolizes the academic textbook space, abused their monopolistic power to [raise texbook prices](https://academicebookinvestigation.org/2021/11/25/outrage-as-pearson-increase-ebook-prices-by-500-in-one-week/) by $500 in a single week.
-- In 2009, Amazon entirely removed digital copies of [1984](https://www.pcworld.com/article/519855/amazon_kindle_1984_lawsuit.html) from the libraries of customers who had already purchasd them after a copyright dispute.
-- Many Apple users were outraged in 2014 to wake up one morning and find that copies of U2's latest album had been placed into their [iTunes libraries](<https://en.wikipedia.org/wiki/Songs_of_Innocence_(U2_album)#Effectiveness_and_reaction>) without their consent.
+- In 2021, academic publishing giant Pearson raised textbook prices [by 500%](https://web.archive.org/web/20260402114346/https://academicebookinvestigation.org/2021/11/25/outrage-as-pearson-increase-ebook-prices-by-500-in-one-week/) in a single week.
+- In 2009, Amazon entirely removed digital copies of [1984](https://www.pcworld.com/article/519855/amazon_kindle_1984_lawsuit.html) from the libraries of customers who had already purchased them after a copyright dispute.
 
-There are certainly defenses to be made to fight piracy and ensure products aren't being used for illegal means, but these stories also illustrate the potential for this technology to be oppressive.
+As more devices become connected - cars, toys, appliances, and more - companies will try harder to push the limits of what we'll put up with.
 
-We live in a world of 24/7 online connectivity.
+If you want to learn more about DRM abuses, Louis Rossmann makes highly entertaining videos calling out companies who engage in this behavior.
+<LinkCard url="https://www.youtube.com/@rossmanngroup" />
 
-Many cars now have their own modems built in to connect to the internet from anywhere; our appliances like thermostats, lightbulbs, washing machines, and coffee makers are constantly connected for remote control or convenience.
+## A New Hope
 
-As connectivity increasingly permeates every item in our lives, it's important to not only be aware of what [data](https://www.forbes.com/sites/robertvamosi/2015/01/22/collecting-big-data-from-iot/) those devices are recording and the [security risks](https://www.zdnet.com/article/iot-security-is-bad-its-time-to-take-a-different-approach/), but also to know that they now have the ability to enforce the terms of service (which are often subject to change without warning) at any time for any reason.
+Despite this bleak picture, hope is far from lost.
 
-In 2021, the power companies in Texas remotely adjusted [smart themostats](https://www.usatoday.com/story/tech/2021/06/19/texas-power-companies-raising-smart-thermostat-temps-why/7754658002/) during a heatwave without warning to conserve power and reduce strain on the grid.
+- In 2023, BMW [dropped](https://www.thedrive.com/news/bmw-is-giving-up-on-heated-seat-subscriptions-because-people-hated-them) their heated seat subscription due to pushback.
+- In 2024, the [Right to Repair Directive](https://commission.europa.eu/law/law-topic/consumer-protection-law/directive-repair-goods_en) entered into force in the EU to push back on cases like John Deere.
 
-<img
-  src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/2017_Tesla_Model_X_100D_Front.jpg/960px-2017_Tesla_Model_X_100D_Front.jpg"
-  alt="A Tesla car"
-  class="float-right mx-6 w-80"
-  style="float: right;"
-/>
+Still, I believe we should never rely strictly on regulation. Laws and technology should work together to protect individuals. That's where open source software comes into this picture.
 
-Your car might not report you for speeding right now, but it has the ability to and at any time the service provider may start reporting your speeding habits to insurance and [law enforcement](https://www.npr.org/sections/thetwo-way/2011/04/28/135809709/dutch-police-used-tomtoms-gps-data-to-target-speeders).
+**Open source can help protect against situations like these** because open source software cannot be contained. It's designed to be transparent, reproduced, modified, and shared. Any efforts to introduce abusive restrictions will be quickly and easily bypassed.
 
-**In the future your car may only allow you to repair it with manufacturer parts, or may decide that attempting repairs at home voids your warranty.**
-
-In 2020, a driver got [stranded](https://arstechnica.com/cars/2020/02/driver-stranded-after-connected-rental-car-cant-call-home/) when his rental car couldn't connect to a network.
-
-**Open source protects against situations like these** because they are designed to be proliferated. You can't control the competition if you make the product freely available without restriction. You can't stop anonymous users from sharing and modifying it. Even if you tried to enforce DRM, the source code can be modified to remove that enforcement.
-
-**It protects consumers from anti-competitive monopolies who price gouge, collect too much data, fail to implement proper security, and put unreasonable restrictions on users for the products they already paid for.**
-
-Despite all my praise on this page, it's important to note that open source products are not automatically [guaranteed](https://write.as.thenewoil/open-source-does-not-always-equal-safe) to be safer or more private. However, with the code freely available there's less room for abuse and more opportunity for an active, involved community to help improve the product.
+<Highlighting variant="warning">
+***Remember***: Just because something is open source doesn't automatically make it private or secure, but it's almost always a plus.
+</Highlighting>

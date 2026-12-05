@@ -12,7 +12,7 @@ const { variant = "secondary", class: className = "" } = Astro.props;
 
 <div
   class={twMerge(
-    `px-2 py-8 rounded-lg border-4`,
+    `highlighting px-2 py-8 rounded-lg border-4`,
     borderGradient(undefined, { variant, bgColor: "primary" }),
     className
   )}

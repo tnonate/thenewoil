@@ -8,19 +8,27 @@ draft: false
 
 import Highlighting from "@components/common/Highlighting.astro";
 
-# Understanding Metadata
+# What is Metadata and Why Does it Matter?
 
-Ninety-five percent of the web is [encrypted](https://twitter.com/jlivingood/status/1389584630299385856). That means that if you visit [Proton](https://proton.me/), your Internet Service Provider (ISP) can see that you visited and how long stayed, but they can't see your login credentials (username and password) or which exact pages you went to. This is done with the use of [Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) (TLS), a powerful and popular encryption protocol used online.
+[Over 95%](https://serpwatch.io/blog/ssl-stats/) of internet traffic is [encrypted](/guides/prologue/encryption). That means that when you visit this website, your Internet Service Provider (ISP) can see that you visited and how long you stayed, but not which exact pages you went to. On websites with login or shopping, they can't see your username, password, or card info either.
 
-There are two problems with relying strictly on the current TLS model of the internet, however.
+This is possible thanks to [Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) (TLS), a powerful and popular encryption protocol used online. You may know it as the "S" in "HTTPS."
 
-First is that it only protects "**data in transit**." When you connect to Amazon, your ISP can only see that you visited Amazon, but Amazon themselves can still see every page, click, and purchase without restriction. This opens up the risk of data breaches, malicious insider threats, and more.
+Unfortunately, TLS still leaves two problems:
 
-Second, however, **you often don't need to see the content itself to start making powerful, accurate assumptions.**
+1. TLS only protects "**data in transit**." The website you're visiting can still see every page, click, message, and purchase without restriction.
+
+2. **You often don't need to see the content itself to start making powerful, accurate assumptions.**
 
 ## What is Metadata?
 
-Metadata is often described as “data about the data.” For example, the content of an email is not metadata but who you emailed, what time, the subject, and the size of the email are. On the surface this may not seem very revealing. However, let's look at some offline examples from [the Electronic Frontier Foundation](https://www.eff.org/deeplinks/2013/06/why-metadata-matters):
+Metadata is often described as "data about the data." For example: when you send an email, the content of the email is not considered metadata but the following is:
+- Who you emailed
+- What time you sent it
+- The subject line
+- The size of the email
+
+On the surface this may not seem very revealing. However, [the Electronic Frontier Foundation](https://www.eff.org/deeplinks/2013/06/why-metadata-matters) has some telling hypothetical examples:
 
 <Highlighting>
 
@@ -30,24 +38,28 @@ Metadata is often described as “data about the data.” For example, the conte
 
 </Highlighting>
 
-**Metadata has the potential to be just as revealing as content itself,** and therefore should be protected just as much as the actual data. These are not hypothetical abuses or situations. A former NSA Chief once said "[[The US Government] kills people based on metadata,](https://abcnews.go.com/blogs/headlines/2014/05/ex-nsa-chief-we-kill-people-based-on-metadata)" referring to how metadata can reveal so much information that it can be used to justify military strikes. In another instance, police were able to determine a man [murdered his wife](https://web.archive.org/web/20211206180512/https://www.reuters.com/article/us-greece-robbers-murder-idUKKCN2DT2IP) based on the metadata from his smartwatch and CCTV cameras. I could list many more stories like these. Metadata matters.
+**These are not hypothetical abuses or situations.**
+- A former NSA chief once said "[[The US Government] kills people based on metadata](https://abcnews.go.com/blogs/headlines/2014/05/ex-nsa-chief-we-kill-people-based-on-metadata)." He was talking about how metadata can reveal so much information that it can legally be used to authorize military strikes.
+- Police were able to figure out that a man [murdered his wife](https://web.archive.org/web/20211206180512/https://www.reuters.com/article/us-greece-robbers-murder-idUKKCN2DT2IP) based on the metadata from his smartwatch and CCTV cameras.
+
+I could list many more stories like these. **Metadata matters.**
 
 <img
   src="/images/graphics/quote-metadata.png"
-  alt="Metadata is extraordinarily intrusive"
+  alt="A quote from Edward Snowden: Metadata is extraordinarily intrusive. As an analyst, I would prefer to be looking at metadata than looking at content because it's quicker and easier, and it doesn't lie."
   class="mx-auto w-80"
 />
 
 ## How to Deal with Metadata
 
-Unfortunately, **any digital action creates metadata.** The best you can do when attempting to protect your privacy is to be mindful of what metadata may be created by the action you're about to take and then determine how to best reduce or mitigate it:
+Unfortunately, **any digital action creates metadata.** Some privacy services take actions to discard or obfuscate metadata:
 
-- Reputable [VPNs](/guides/less-important/vpns/) do not log your activity.
-- Certain [messengers](https://thenewoil.org/en/guides/moderately-important/messaging/) use various techniques to make such logging impossible.
-- Using [the Tor browser](https://www.torproject.org/) to access a website makes the website unable to uniquely identify you based on metadata like IP address or browser fingerprint.
+- Reputable [VPNs](/guides/less-important/vpns/) do not keep logs of your activity.
+- Certain [messengers](/guides/moderately-important/messaging/) use various techniques to obfuscate your IP address, who you contact, and when.
+- Using [the Tor browser](https://www.torproject.org/) makes a website unable to uniquely identify you based on metadata like IP address or browser fingerprint.
 
-These are just a few examples of how certain tools can help with the metadata problem.
+In some cases, you may need to layer tools to obfuscate metadata, such as using a VPN with an encrypted messenger.
 
-The amount of metadata created and recorded can be quite extensive. [LG smart TVs](https://youtu.be/6IFVTcM28KA), for example, were caught scanning the names of nearby WiFi networks, as well as detecting every device on the local network and detailed information about them. (This is sadly the norm for many smart devices.)
+The amount of metadata created and recorded can be quite extensive. For example: [LG smart TVs](https://youtu.be/6IFVTcM28KA) were caught scanning the names of nearby WiFi networks, as well as detecting every device on the local network and detailed information about them. (This is sadly common for many smart devices.)
 
-Fortunately, most of us don't need to be 100% anonymous, and situations like these fall largely outside of the [threat model](/guides/prologue/threat-model/) of most people reading this. However, **it's always a good idea to protect or eliminate your metadata wherever possible.** Ask what metadata could potentially be leaked and how you can prevent that. Remember to always balance this your threat model.
+Fortunately, most of us don't need to be 100% anonymous, and situations like these fall largely outside of the [threat model](/guides/prologue/threat-model/) of most people reading this. However, **it's always a good idea to protect or eliminate your metadata wherever possible.** Always consider what metadata could potentially be leaked and how you can prevent that.

@@ -4,10 +4,6 @@ title: Wi-Fi Guide
 draft: false
 ---
 
-import { Image } from "astro:assets";
-import routerImg from "@assets/images/graphics/router.jpg";
-import modemImg from "@assets/images/graphics/modem.jpg";
-
 # Securing Your Home Network
 
 Our home networks quietly do a lot for us. From relaxing and watching Netflix to working from home, it's our gateway to the rest of the world. But the internet is a large, dangerous place, and depending on our setup, our home networks can either protect us from all that danger or invite it in.
@@ -34,17 +30,15 @@ In the US, when you subscribe to internet service your ISP will typically provid
 
 There are a number of software options that will take even a small consumer router and turn it into a powerful device with enterprise-level capabilities, such as [DD-WRT](https://dd-wrt.com/), [Fresh Tomato](https://freshtomato.org/), and [OpenWrt](https://openwrt.org/). In some cases (like [DD-WRT](https://www.flashrouters.com/) and [OpenWRT](https://www.aliexpress.com/item/1005007795779282.html)) you can buy routers that are pre-flashed and ready out of the box. Alternately, all of these offer the ability to do it yourself. There are many tutorials online for each, and each site has a list of which routers they support.
 
-If you are unsure if an open source router is right for you, I still encourage you to get a router that wasn't provided by your ISP. Make sure it offers VLAN and VPN capabilities, as we will be using these heavily to protect your home.
+If you are unsure if an open source router is right for you, I still encourage you to get a router that wasn't provided by your ISP. Make sure it offers VLAN and VPN capabilities, as you will be using these heavily to protect your home.
 
 ## Network Best Practices
 
-<Image
-  src={routerImg}
+<img
+  src="/images/graphics/router.jpg"
   alt=""
-  widths={[320, 640, 1024]}
-  sizes="(min-width: 640px) 40vw, 100vw"
-  class="float-right mx-6 w-80 max-w-[40%] max-sm:float-none max-sm:mx-auto max-sm:my-4 max-sm:max-w-full"
-  loading="lazy"
+  class="float-right mx-6 w-80"
+  style="float: right;"
 />
 
 It doesn't matter if you choose to hide your SSID or not. Even an unskilled attacker can easily scan for and find hidden networks.
@@ -71,14 +65,11 @@ For an additional level of privacy, you can end your SSID with `_nomap` (ex: `NS
 
 ## Configuration Best Practices
 
-<Image
-  src={modemImg}
+<img
+  src="/images/graphics/modem.jpg"
   alt=""
-  width={1024}
-  widths={[320, 640, 1024]}
-  sizes="(min-width: 640px) 40vw, 100vw"
-  class="float-right mx-6 w-80 max-w-[40%] max-sm:float-none max-sm:mx-auto max-sm:my-4 max-sm:max-w-full"
-  loading="lazy"
+  class="float-right mx-6 w-80"
+  style="float: right;"
 />
 
 Change the default [password](/guides/most-important/passwords) to access the router's admin panel where you can change the settings.

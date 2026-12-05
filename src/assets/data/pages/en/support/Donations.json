@@ -5,6 +5,12 @@
     "name": "Ghost"
   },
   {
+    "link": "https://www.patreon.com/cw/TheNewOil413",
+    "img": "/images/logos/patreon.png",
+    "name": "Patreon",
+    "not_encouraged": true
+  },
+  {
     "link": "https://opencollective.com/thenewoil/donate",
     "img": "/images/logos/opencollective.png",
     "name": "Open Collective"
@@ -15,22 +21,15 @@
     "name": "Liberapay"
   },
   {
-    "link": "https://www.patreon.com/cw/TheNewOil413",
-    "img": "/images/logos/patreon.png",
-    "name": "Patreon",
-    "not_encouraged": true
-  },
-  {
     "link": "https://github.com/sponsors/tnonate",
     "img": "/images/logos/github.png",
     "name": "GitHub",
     "not_encouraged": true
   },
   {
-    "link": "https://support.brave.com/hc/en-us/articles/360021123971-How-do-I-tip-websites-and-Content-Creators-in-Brave-Rewards-",
-    "img": "/images/logos/brave.png",
-    "name": "Tip with Brave (BAT)",
-    "not_encouraged": true
+    "link": "/crypto#monero-xmr",
+    "img": "/images/logos/monero.png",
+    "name": "Monero (XMR)"
   },
   {
     "link": "/crypto#bitcoin-btc",
@@ -39,9 +38,10 @@
     "not_encouraged": true
   },
   {
-    "link": "/crypto#monero-xmr",
-    "img": "/images/logos/monero.png",
-    "name": "Monero (XMR)"
+    "link": "https://support.brave.com/hc/en-us/articles/360021123971-How-do-I-tip-websites-and-Content-Creators-in-Brave-Rewards-",
+    "img": "/images/logos/brave.png",
+    "name": "Tip with Brave (BAT)",
+    "not_encouraged": true
   },
   {
     "link": "/crypto#all-other-cryptocurrencies",

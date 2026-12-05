@@ -10,54 +10,91 @@ import Highlighting from "@components/common/Highlighting.astro";
 
 # How Getting Hacked Really Works
 
-One of the most common misconceptions about "getting hacked" is how it really works. Most people think "**nobody has any reason to hack me.**"
+One of the most common misconceptions about "getting hacked" is how it really works. Most people think "**nobody has any reason to hack me.**" But **here's how "getting hacked" really works most of the time:**
 
-**Here's how data breaches and modern hacking really work in most situations:**
-
-If you're reading this, you likely have an account with a major service that has millions of users like Gmail, Amazon, eBay, or Facebook.
-
-Smart cybercriminals target major companies like these (and smaller ones, too). **These companies endure [billions](https://it.slashdot.org/story/24/01/17/1423212/jpmorgan-suffers-45-billion-cyber-attacks-a-day) of attacks every day.**
+Smart cybercriminals don't target individuals, they target major companies like Gmail, Amazon, and Instagram as well as smaller companies. **Companies endure [billions](https://it.slashdot.org/story/24/01/17/1423212/jpmorgan-suffers-45-billion-cyber-attacks-a-day) of attacks every day.**
 
 <Highlighting variant="warning">
   **The defender needs to succeed every single time, but the attacker only needs to get lucky once.**
+
 </Highlighting>
 
-Once the attacker is in, they steal everything they can before they get noticed and kicked out of the system: usernames, passwords, card numbers, IP addresses, anything the service logs and they can access.
+All it takes is one outdated piece of software, one weak password, or one employee who falls for a phishing email and the attacker is in. Once they have access, they steal everything they can before they get noticed and kicked out of the system. This could include usernames, passwords, card numbers, IP addresses - anything the service logs and that the attacker can access. And **if you use the service that just got hacked, that could include your data.**
 
-Typically, responsible companies encrypt the most sensitive information like passwords and card numbers (but [not always](https://krebsonsecurity.com/2019/03/facebook-stored-hundreds-of-millions-of-user-passwords-in-plain-text-for-years/)), and rarely things like username and IP address (which can reveal your exact physical location).
+Most companies _[encrypt or hash](/guides/prologue/encryption/)_ sensitive information like passwords and card numbers ([but not always](https://krebsonsecurity.com/2019/03/facebook-stored-hundreds-of-millions-of-user-passwords-in-plain-text-for-years/)). Other things like username, IP address (which can reveal your exact physical location), and messages usually aren't encrypted.
 
-This matters because step two is to sort through and decrypt whatever information the hacker has stolen. **Various programs exist - totally legal and for free - to help crack your password.** A given password can be cracked in less than one second depending on the complexity of it and the criminal's computer. This doesn't require a government-grade supercomputer, either. A decently-powerful computer capable of cracking dozens or hundreds of passwords in an hour can cost somewhere around $1000 and can be purchased off the shelf at your local electronics store.
+This matters because step two of a hack is for the attacker to sort through their stolen loot and figure out what's valuable. Part of that involves trying to crack any hashed data, like passwords.
 
 ## How Password Cracking Works
 
-There's two main methods of guessing a password. The first is called a "**dictionary attack.**" This when **the criminal loads a dictionary into the software and it checks your password against the dictionary, including common variations.** For example, `P4ssw0rd` is a common variation of `password`, so the program will check for that. Various dictionaries are available for free, including known common passwords (collected from past data breaches), song lyrics, famous names, quotes, and more. A hacker can even easily make their own dictionary tailored to you with information like names of family members, important dates, pets, sports teams, and more, easily gathered for free online using [people search websites](/guides/moderately-important/people-search/) and [public social media information](/guides/less-important/misc/#sharing-information). The rise of AI has only made it easier for criminals to collect and organize this information quickly and with little effort.
+**There are various computer programs that someone can use to help crack your password - all completely free and legal.** A [weak password](/guides/most-important/passwords/#what-makes-a-strong-password) can be cracked in [less than one second](https://proton.me/blog/how-long-should-my-password-be/). This doesn't require an expensive, government-grade supercomputer, either. A reasonably-powerful computer capable of trying billions of hashes per hour can cost as little as $1,000. Computers with this kind of hardware can be purchased off the shelf at your local electronics store.
 
-The second method is called a "**brute force attack.**" This is where the hacker specifies parameters (such as "6-12 characters, including upper and lower case letters") and the software guesses every possibility that meets that criteria, starting with "aaaaaa,"then moving on to "aaaaab," and so on. Passwords less than six characters, regardless of complexity, can be brute forced in [less than a second](https://proton.me/blog/how-long-should-my-password-be/).
+There are two main methods of guessing a password.
 
-The best defense against this is to use a [password manager](/guides/most-important/passwords/) to generate strong, unique passwords for every account.
+### Dictionary Attack
 
-## Other Methods
+This is when the criminal loads a dictionary into the software and it checks your password against that list, including common variations. For example, `P4ssw0rd` is a common variant of `password`, so the program will check for that.
 
-There are, of course, countless other ways to get your account hacked. One of the most common is [phishing](/guides/less-important/misc#phishing--clicking-links), where an attacker will try to trick you into clicking on a malicious link. This could come in the form of a targeted email/DM, a post from an already-compromised account on social media that you follow, or a [malicious ad](https://techcrunch.com/2022/12/22/fbi-ad-blocker/). Common examples include things like "there's a problem with your package from Amazon, click here" or "I'm giving away free merch to the first 100 followers who click this link." The best defense against this is to simply be alert and wary of unexpected links or "too good to be true" offers.
+Various dictionaries are available for free, including:
 
-Another is called "credential stuffing." This is works when you reuse credentials (like the same username and password) across multiple sites. After a criminal has already obtained your password from a previous data breach (or phishing attack), they may attempt to use that same [username](/guides/less-important/misc#social-media)/[password](/guides/most-important/passwords) combination on other popular sites like Amazon, Netflix, Facebook, or your [email provider](/guides/moderately-important/email-aliasing). The best defense against this is to avoid [reusing passwords](/guides/most-important/passwords/) and to enable [multifactor authentication](/guides/most-important/mfa/) on all your accounts.
+- [known common passwords](https://www.rd.com/article/most-hacked-pop-culture-passwords-2026/)
+- song lyrics
+- names
+- quotes
 
-In rare (but not unheard-of) cases, you may fall victim to some sort of malware like a keylogger or infostealer. These are malicious programs - usually installed under false pretenses like [phishing](/guides/less-important/misc#phishing--clicking-links) - that record every keystroke you make, such as your search terms, websites you visit (potentially including screenshots), passwords you enter, or more. These programs can end up on your computer in a variety of ways like downloading suspicious, untrusted, or pirated software, falling for a phishing attack, or if someone (like an abusive partner) gains access to your device without you knowing. The best way to defend against this is to only download trusted software from official sources and to ensure your devices are [clean](/guides/most-important/auditing/) and [up-to-date](/guides/less-important/misc/#automatic-updates).
+A hacker can even easily make their own dictionary tailored to you with information like names of family members, important dates, pets, favorite sports teams or hobbies, and more. This information is easily gathered for free online using [people search websites](/guides/moderately-important/people-search/) and [public social media information](/guides/less-important/misc/#sharing-information). AI has only made it easier for criminals to quickly collect, organize, and use this information.
 
-If you're reading this, you have almost certainly already been caught in multiple data breaches. You can check websites like [Have I Been Pwned](https://haveibeenpwned.com/) or [DataBreach.com](https://databreach.com/) to see what information of yours has been leaked by who.
+### Brute Force Attacks
+
+This is where the attacker specifies parameters (such as "6-12 characters, including upper and lower case letters") and the software guesses every possibility that meets those criteria. In this example, it would start with "aaaaaa," then try "aaaaab," and so on. The shorter and less complex a password, the faster it can be brute forced.
+
+The best defense against password cracking is to use a [password manager](/guides/most-important/passwords/) to generate strong, unique passwords for every account.
+<img
+  src="/images/graphics/hacker.jpg"
+  alt="A figure in front of a computer screen"
+  class="float-right mx-6 w-80"
+  style="float: right;"
+/>
+## Other Hacking Methods
+
+While data breaches are the most common way for your information to get leaked, it's not the only way. On rare occasions an attacker will target you, but this is usually because they already got part of your data in a breach.
+
+Consider a typical spammer, for example. They can't just send out spam emails to every possible email address (like a brute force attack). Most of those emails would get rejected and the spammer's account would probably be quickly flagged and shut down. Instead, they compile lists of known, valid email addresses from data breaches (and other sources). That way they know that at least the email will be delivered - one less hurdle easily passed.
+
+Here are some ways that attackers targeting you might appear after your data gets exposed:
+
+### Phishing
+
+Phishing is when an attacker tries to trick you into clicking on a malicious link. It could look like:
+
+- an email/DM/text message
+- a post from an already-compromised account on social media that you follow
+- a [malicious ad](https://techcrunch.com/2022/12/22/fbi-ad-blocker/)
+- a phone call
+
+Common examples include messages that say things like "there's a problem with your package from Amazon, click here" or someone claiming to be from a government agency. The best defense against this is to install a good [ad blocker](https://ublockorigin.com/) and always be wary of unexpected links, messages, and "too good to be true" offers. One major indicator of a scam to look for is time-sensitive pressure: "act now," "limited time," "this payment is being processed," etc. That's designed to make you panic and not pause to think.
+
+### Credential Stuffing
+
+This one is powered primarily by re-using passwords on multiple accounts.
+
+After a criminal obtains your password (from a previous data breach or phishing attack), they may attempt to use that same [username](/guides/less-important/misc#social-media)/[password](/guides/most-important/passwords) combination on other popular sites like Amazon, Netflix, Facebook, or your [email provider](/guides/moderately-important/email-aliasing).
+
+The best defense against this is to avoid [reusing passwords](/guides/most-important/passwords/) and to enable [multifactor authentication](/guides/most-important/mfa/) on all your accounts.
 
 ## The Endgame
 
-You might wonder what value this data has. There are several answers.
+You might wonder "**why do cybercriminals bother stealing email addresses and accounts of ordinary, random people?** What's the value of this data?"
 
-One common use is [phishing attacks](/guides/less-important/misc/#phishing--clicking-links). If attacks know your email address or phone number, they can try to trick you into handing over credentials or installing malware. This commonly comes in the form of texts or emails with alarming headlines like "ther's a problem with your package," "here's your receipt for your new iPad Pro," or "bank transction dispute update."
+I already mentioned phishing. If attackers know your email address or phone number, they can try to trick you into handing over credentials or installing malware, which can then give them access to even more sensitive accounts or data. (Some malware can also turn your devices into [nodes on a malicious network](https://www.fortinet.com/resources/cyberglossary/what-is-botnet), enabling further criminal activity without your knowledge.)
 
-Another common use is [credential stuffing](https://www.cloudflare.com/learning/bots/what-is-credential-stuffing/). Since most people [reuse the same weak passwords](https://nordpass.com/most-common-passwords-list/) (and some data breaches contain passwords that were [not secured properly](https://techcrunch.com/2024/09/27/meta-fined-101-5m-for-2019-breach-that-exposed-hundreds-of-millions-of-facebook-passwords/)), attackers can simply try using yoru email/phone number/username along with the passwords or common passwords on various popular services like banks, Gmail, Netflix, Amazon, and more.
+I also mentioned credential stuffing. Your Netflix account may not be worth much, but maybe you use the same email/password for PayPal or your bank.
 
-In some cases, cybercriminals will abuse access to these accounts - perhaps ordering goods they can resell or using your account to try to [scam others](https://www.404media.co/this-womans-living-a-cashapp-scam-nightmare/). In some cases, attackers resell your compromised account to others.
+**Often, compromised accounts themselves are resold.** In the case of eCommerce sites (like Amazon), buyers may order high-ticket items they can quickly and easily resell (like phones). In the case of email and social media sites, attackers will often try to trick your friends and family, too. (An email coming from someone they know and trust has a better chance of working than a random sender.) In the worst cases, people might take over your account, drain funds, or more.
 
-Another possible motive worth noting is identity theft. **No matter how poor you are or how bad your credit, I promise I can find someone willing to open a credit card in your name**, probably at an outrageously high interest rate. A criminal can then max it out and you're left dealing with the mess of proving it wasn't legitimate. In less severe cases, the "identity theft" could be as simple as trying to appear like a [legitimate person](https://www.bitdefender.com/en-us/cyberpedia/what-is-social-media-impersonation) for any number of reasons such as fraud, scams, or propaganda.
+Another possible motive is [identity theft](/guides/quick-start/identity). **No matter how poor you are or how bad your credit, I promise I can find someone willing to open a credit card in your name**, probably at an outrageously high interest rate. A criminal can then max it out and resell the items for pure profit while you're left dealing with the mess. In less severe cases, the "identity theft" could be as simple as trying to appear like a [legitimate person](https://www.bitdefender.com/en-us/cyberpedia/what-is-social-media-impersonation) for any number of reasons such as fraud, scams, or propaganda.
 
-This website will teach you to defend against each of these abuses listed here.
+---
+**If you're reading this, you have almost certainly already been caught in multiple data breaches.** You can use free services like [Have I Been Pwned](https://haveibeenpwned.com/) and [DataBreach.com](https://databreach.com/) to see what information of yours has been leaked by who.
 
-**You can use the free service [Have I Been Pwned](https://haveibeenpwned.com/) to check your email and passwords to see if they've already been leaked.**
+**This website will teach you to defend against each of these abuses.**

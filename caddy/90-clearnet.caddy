@@ -13,6 +13,8 @@ thenewoil.org {
 
 	# import HTTP headers from 10-headers.caddy file:
 	import https
+	# import post-quantum TLS hardening from 60-pqc.caddy file:
+	import pqc_tls
 	import security
 	import privacy
 	import caching

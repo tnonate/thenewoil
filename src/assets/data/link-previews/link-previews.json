@@ -6,5 +6,20 @@
     "description": "I'm a proud Samsung hater, but in this piece I consolidate my receipts.",
     "image": "b9b01dc90995e0fd07b7afb9aae1f8b9fc86b46f.jpg",
     "fetchedAt": "2026-11-23T03:51:59.265Z"
+  },
+  "https://www.youtube.com/@rossmanngroup": {
+    "url": "https://www.youtube.com/@rossmanngroup",
+    "host": "www.youtube.com",
+    "title": "Louis Rossmann",
+    "description": "https://harbor.social/f124ec8d486efde2e8098ac8752ac061e5bdd548f8deb925377704c67af34826\n\nContact: \nyoutube@rossmanngroup.com  - Louis reads this(if not written by AI)\nFor cases where a company has taken part in anti-consumer practices, PLEASE ADD TO https://consumerrights.wiki !\n\n",
+    "image": "ff3ed5d3e487de04e765ba560ee9ed8400caf126.jpg",
+    "fetchedAt": "2026-12-05T00:37:21.970Z"
+  },
+  "https://ssd.eff.org/en/module/your-security-plan": {
+    "url": "https://ssd.eff.org/en/module/your-security-plan",
+    "host": "ssd.eff.org",
+    "title": "Your Security Plan",
+    "description": "Trying to protect all your data from everything all the time is impractical and exhausting. But, have no fear! Security is a process, and through thoughtful planning, you can put together a plan that’s best for you. Security isn’t just about the tools you use or the software you ",
+    "fetchedAt": "2026-12-05T00:37:23.483Z"
   }
 }

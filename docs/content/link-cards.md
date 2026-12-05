@@ -21,6 +21,7 @@ import LinkCard from "@components/LinkCard.astro";
 Check out this post:
 
 <LinkCard url="https://ghost.thenewoil.org/why-i-hate-samsung/" />
+```
 
 The component accepts a single prop: url (the full https:// URL to link to).
 

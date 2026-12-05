@@ -133,4 +133,24 @@
   main dfn {
     @apply decoration-blue-400;
   }
+
+  blockquote {
+    @apply my-6 border-l-4 border-purple-600 pl-6 italic dark:border-purple-400;
+  }
+
+  .highlighting p {
+    @apply my-4;
+  }
+
+  .highlighting h1,
+  .highlighting h2,
+  .highlighting h3,
+  .highlighting h4,
+  .highlighting h5 {
+    @apply mt-6 mb-2;
+  }
+
+  .highlighting > :first-child {
+    margin-top: 0;
+  }
 }

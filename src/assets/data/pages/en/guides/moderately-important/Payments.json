@@ -60,6 +60,16 @@
         "Prepaid Cards": "No",
         "Countries": "Available in most countries. See full list [here](https://help.revolut.com/en-US/help/profile-and-plan/profile-plan/verifying-identity/what-countries-are-supported/)"
       }
+    },
+    "starling": {
+      "name": "Starling",
+      "logo": "/images/logos/revolut.png",
+      "link": "https://www.starlingbank.com/features/virtual-cards/",
+      "values": {
+        "Virtual Cards": "Yes",
+        "Prepaid Cards": "No",
+        "Countries": "UK only"
+      }
     }
   }
 }
