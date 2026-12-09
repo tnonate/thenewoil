@@ -7,6 +7,7 @@ draft: false
 ---
 
 import Highlighting from "@components/common/Highlighting.astro";
+import LinkCard from "@components/LinkCard.astro";
 
 # How Mass Surveillance Works
 
@@ -41,7 +42,7 @@ One of the most common ways is through **Software Development Kits (SDKs)**. Thi
 
 Another common indirect privacy invasion is **analytics**. Analytics tell the developers of a website or app information about visitors. In aggregate, this can be very useful. We use privacy-respecting [analytics](https://stats.thenewoil.org/share/jnR7d6tGklwToSOJ/thenewoil.org) to know how to best optimize this site:
 - Are readers visiting from phones or computers?
-- Are readers using Chrome- or Firefox-based browsers?
+- Are readers using Chrome- or Firefox-based *[browsers](/glossary#browser)*?
 - Which pages are readers visiting the most?
 
 Unfortunately, **most analytics individually identify users and track them across the web.** Take Google Analytics, for example. If I install Google Analytics on my website, I'll get to see aggregated user data, but just like an SDK, so does Google. What's worse is that Google can individually identify each visitor using their _digital [fingerprint](/glossary#fingerprint)_. Every time that person visits another website using Google Analytics, Google recognizes that they're the same person. Google uses this information to fuel their ad empire, getting very detailed pictures of everyone's interests, shopping habits, socioeconomic status, and much more.
@@ -86,4 +87,5 @@ In other words, while **this website won't teach you how to avoid 100% of survei
 1. Good enough for the "[average person](/guides/prologue/threat-model#what-threat-model-does-this-website-address)"; or
 2. A basic, foundational education on privacy & cybersecurity so that you can move on to more advanced stuff.
 
-**Please refer to my [threat modeling](/guides/prologue/threat-model) page for more information.**
+**Please refer to my threat modeling page for more information.**
+<LinkCard url="https://thenewoil.org/en/guides/prologue/threat-model/" />

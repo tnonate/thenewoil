@@ -4,6 +4,7 @@ import Header from "@components/header/Header.astro";
 import Footer from "@components/footer/Footer.astro";
 import Sidebar from "@components/guides/sidebar/Sidebar.astro";
 import Actions from "@components/guides/actions/Actions.astro";
+import QuickExit from "@components/common/QuickExit.astro";
 import { getLanguageFromUrl } from "@/utils/i18n";
 import { Icon } from "astro-icon/components";
 
@@ -55,5 +56,6 @@ const language = getLanguageFromUrl(Astro.url);
         <Footer transparent={true} />
       </div>
     </div>
+    <QuickExit />
   </body>
 </html>

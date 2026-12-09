@@ -1,0 +1,35 @@
+---
+// QuickExit: a site-wide panic button for readers in unsafe situations.
+// Clicking it (or pressing Escape) immediately replaces the current tab with
+// an innocuous page, leaving no entry in the tab's back-history.
+// Note: this defends against someone seeing the screen, NOT against
+// browser history or stalkerware.
+//
+// Implementation note: the exit is a plain <a href> first, JS second.
+// In hardened browsers with JavaScript restricted (e.g. Mullvad Browser
+// at high security levels), the href still works — the click navigates,
+// though the site remains in the back-history. When JS is available,
+// the handler upgrades navigation to location.replace(), which leaves
+// no back-history entry.
+//
+// The behavior lives in src/scripts/quick-exit.js, loaded via the <script>
+// tag below (a frontmatter import would execute at build time on the
+// server, where `document` doesn't exist). Astro bundles it into an
+// external hashed chunk, which the site CSP allows (script-src 'self'
+// blocks inline scripts, so the code must be external).
+const EXIT_URL = "https://www.google.com/search?q=weather";
+---
+
+<script>
+  import "../../scripts/quick-exit.js";
+</script>
+
+<a
+  id="quick-exit"
+  href={EXIT_URL}
+  rel="nofollow"
+  title="Leave this site immediately"
+  class="fixed right-4 bottom-4 z-50 rounded-lg border-2 border-black/20 bg-warning px-4 py-3 font-bold text-warning-contrast shadow-lg transition-transform hover:scale-105 active:scale-95"
+>
+  Quick Exit
+</a>

@@ -2,6 +2,7 @@
 import DefaultHead from "@components/layout/DefaultHead.astro";
 import Header from "@components/header/Header.astro";
 import Footer from "@components/footer/Footer.astro";
+import QuickExit from "@components/common/QuickExit.astro";
 import { getLanguageFromUrl } from "@/utils/i18n";
 
 interface Props {
@@ -38,5 +39,6 @@ const language = getLanguageFromUrl(Astro.url);
       </main>
       <Footer />
     </div>
+    <QuickExit />
   </body>
 </html>

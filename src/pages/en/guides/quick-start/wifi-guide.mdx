@@ -8,7 +8,7 @@ draft: false
 
 Our home networks quietly do a lot for us. From relaxing and watching Netflix to working from home, it's our gateway to the rest of the world. But the internet is a large, dangerous place, and depending on our setup, our home networks can either protect us from all that danger or invite it in.
 
-A compromised network can be abused to steal your sensitive information, plant malware, or turn your devices into cryptominers and bots, resulting in decreased performance and possibly even [legal troubles](https://www.bbc.com/news/technology-57156799).
+A *[compromised](/glossary#compromise)* network can be abused to steal your sensitive information, plant *[malware](/glossary#malware)*, or turn your devices into cryptominers and bots, resulting in decreased performance and possibly even [legal troubles](https://www.bbc.com/news/technology-57156799).
 
 In this guide, I'll share some easy ways to help secure your network against these dangers and keep you safe regardless of whether you're gaming, streaming, or working.
 
@@ -16,10 +16,10 @@ In this guide, I'll share some easy ways to help secure your network against the
 
 - **Flashing:** The process of installing a new firmware on a device, such as GrapheneOS on a phone.
 - **Gateway:** a dual router/modem. These days, most "routers" are actually gateways.
-- **ISP:** Internet Service Provider. This is whoever you pay your bill to so that you have internet access (ex Spectrum, AT&T, Google Fiber, etc).
+- **ISP:** *[Internet Service Provider](/glossary#isp)*. This is whoever you pay your bill to so that you have internet access (ex Spectrum, AT&T, Google Fiber, etc).
 - **LAN:** Local Area Network. This is everything inside your home, everything before you hit the **WAN**.
 - **Modem:** the device that connects your LAN to the WAN.
-- **ROM:** Read-only memory. Most "ROMs" - in this context - could be better described as firmware or an operating system. It is the system running on your device. It manages the network, the various features and functionalities, and rules such as firewalls, VLANs, and more.
+- **ROM:** Read-only memory. Most "ROMs" - in this context - could be better described as firmware or an operating system. It is the system running on your device. It manages the network, the various features and functionalities, and rules such as *[firewalls](/glossary#firewall)*, VLANs, and more.
 - **Router:** the device that organizes and directs traffic within your home. The router is what makes sure that the search engine you tried to access on your smartphone loads on your smartphone while the movie you just selected on your TV loads on your TV. (Author's note: I will be using the term "router" in this article because it is the word most people are already familiar with, but unless otherwise specified I am referring to the gateway.)
 - **SSID:** Service Set Identifier. You likely know this better as your "Wi-Fi." It's the name you give to your network so people can select the right network, such as "SmithHousehold" or "FBI Surveillance Van." (Personal note from the author: _PLEASE_ stop using this one. It's not original or clever, I see at literally every apartment complex I go to.)
 - **WAN:** Wide Area Network. This is the internet, everything outside your home. This includes things like websites, streaming services, email providers, and more.
@@ -30,7 +30,7 @@ In the US, when you subscribe to internet service your ISP will typically provid
 
 There are a number of software options that will take even a small consumer router and turn it into a powerful device with enterprise-level capabilities, such as [DD-WRT](https://dd-wrt.com/), [Fresh Tomato](https://freshtomato.org/), and [OpenWrt](https://openwrt.org/). In some cases (like [DD-WRT](https://www.flashrouters.com/) and [OpenWRT](https://www.aliexpress.com/item/1005007795779282.html)) you can buy routers that are pre-flashed and ready out of the box. Alternately, all of these offer the ability to do it yourself. There are many tutorials online for each, and each site has a list of which routers they support.
 
-If you are unsure if an open source router is right for you, I still encourage you to get a router that wasn't provided by your ISP. Make sure it offers VLAN and VPN capabilities, as you will be using these heavily to protect your home.
+If you are unsure if an *[open source](/guides/prologue/open-source)* router is right for you, I still encourage you to get a router that wasn't provided by your ISP. Make sure it offers VLAN and *[VPN](/guides/less-important/vpns)* capabilities, as you will be using these heavily to protect your home.
 
 ## Network Best Practices
 
@@ -57,7 +57,7 @@ I recommend creating three network/VLANs:
 * One for guests (with a unique passphrase)
 * A main one for all your "trusted" devices like computers and phones.
 
-This setup ensures that if one IoT or guest device is compromised, the damage will be contained. It also limits the privacy invasions of IoT devices that are notoriously hard to protect against, such as [TVs that scan for other devices on the network](https://www.theverge.com/2019/10/11/20908128/smart-tv-surveillence-data-collection-home-roku-amazon-fire-princeton-study). If your router only offers two Wi-Fi networks, I recommend combining IoT and guest networks.
+This setup ensures that if one IoT or guest device is compromised, the damage will be contained. It also limits the privacy invasions of IoT devices that are notoriously hard to protect against, such as [TVs that scan for other devices on the network](https://www.theverge.com/2019/10/11/20908128/smart-tv-surveillence-data-collection-home-roku-amazon-fire-princeton-study). If your router only offers two Wi-Fi networks, I recommend combining *[IoT](/glossary#internet-of-things-iot)* and guest networks.
 
 If your router doesn't offer a Guest Wi-Fi setting and you can't upgrade, a common workaround is to buy a cheap router, plug it into your main router, and use that for guest/IoT networks.
 

@@ -1,0 +1,72 @@
+---
+// Search: hybrid search box.
+//
+// Baseline (works with JavaScript disabled or restricted, e.g. Mullvad
+// Browser at high security levels): a plain HTML form that submits the
+// query to DuckDuckGo restricted to this site. No JavaScript involved.
+//
+// Progressive enhancement (when JavaScript runs): a small script detects
+// Pagefind's locally-hosted index and swaps the form for an on-site
+// search UI. Queries never leave the visitor's browser - the index and
+// the search both run locally against static files served by this site.
+//
+// If Pagefind is unavailable for any reason, the DDG form keeps working.
+//
+// The enhancement logic lives in src/scripts/search.js, loaded via the
+// <script> tag below (a frontmatter import would execute at build time
+// on the server, where `document` doesn't exist). Astro bundles it into
+// an external hashed chunk, which the site CSP allows (script-src 'self'
+// blocks inline scripts, so the code must be external).
+import { getLanguageFromUrl } from "@/utils/i18n";
+
+const language = getLanguageFromUrl(Astro.url);
+---
+
+<script>
+  import "../../scripts/search.js";
+</script>
+
+<form
+  id="site-search"
+  method="get"
+  action="https://duckduckgo.com/"
+  class="flex items-center gap-1"
+  role="search"
+>
+  <input type="hidden" name="sites" value="thenewoil.org" />
+  <input
+    id="site-search-input"
+    type="search"
+    name="q"
+    placeholder={language.code === "en" ? "Search this site..." : "Search this site..."}
+    aria-label="Search this site"
+    class="w-36 rounded-md border-2 border-black/20 bg-primary px-2 py-1 text-sm text-primary-contrast placeholder:text-primary-contrast/50 focus:border-secondary focus:outline-none"
+  />
+  <button
+    id="site-search-button"
+    type="submit"
+    aria-label="Search"
+    class="rounded-md border-2 border-black/20 bg-secondary px-2 py-1 text-sm font-bold text-secondary-contrast transition-colors hover:opacity-75"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="size-5"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.3-4.3"></path>
+    </svg>
+  </button>
+</form>
+
+<div
+  id="pagefind-search"
+  hidden
+  class="w-40"
+></div>

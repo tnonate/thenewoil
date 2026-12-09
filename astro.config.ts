@@ -41,7 +41,16 @@ export default defineConfig({
     "/tuta/": "https://tuta.com/?t-src=the-new-oil",
     "/voipms/": "https://voip.ms/en/code/TheNewOil",
   },
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    build: {
+      // The site CSP (script-src 'self') blocks inline scripts, so all
+      // client-side bundles must stay external files. Without this,
+      // Vite inlines small chunks (<4 KB) as inline <script type=module>
+      // code, which the browser then refuses to execute.
+      assetsInlineLimit: 0,
+    },
+  },
   integrations: [
     mdx(),
     icon(),

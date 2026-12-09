@@ -35,6 +35,12 @@ files:
     {
       source: "/assets/data/pages/en/**/*.json",
       translation: "/assets/data/pages/%two_letters_code%/**/%file_name%.json",
+      ignore:
+        [
+          # Placeholder sponsor entry: only empty strings and URLs, and the sidebar
+          # hardcodes the English import, so there is nothing to localize.
+          "/assets/data/pages/en/index/Sponsors.json",
+        ],
     },
     {
       source: "/assets/data/layout/en/**/*.json",

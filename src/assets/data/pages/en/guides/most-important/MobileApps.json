@@ -25,18 +25,18 @@
         ]
       }
     },
-    "firewall & content blocker(none included by default)": {
-      "name": "Firewall/Blocker",
+    "firewall-blocker": {
+      "name": "Firewall/Content Blocker",
       "values": {
         "Alternatives": [
           "[Adguard](https://adguard.com/)",
-          "[Blokada](https://blokada.org/) *(No free version for iOS)*",
+          "[Blokada](https://blokada.org/) (no free version on iOS)",
           "[NextDNS](https://nextdns.io/)",
-          "[RethinkDNS](https://rethinkdns.com/) (Android Only)",
-          "[Lockdown](https://lockdownprivacy.com/) (iOS Only)"
+          "[RethinkDNS](https://rethinkdns.com/) (Android only)",
+          "[Lockdown](https://lockdownprivacy.com/) (iOS only)"
         ],
         "Reason": [
-          "Phone firewalls stop apps from contacting unnecessary servers, such as ads and analytics.",
+          "Phone firewalls stop apps from contacting unnecessary servers, such as ads and analytics. Most phones don't include one by default.",
           "**Note:** You cannot use a VPN and Firewall/Content Blocker at the same time. I recommend using a VPN as your first choice if it fits your [threat model](/guides/prologue/threat-model)."
         ]
       }
@@ -97,7 +97,7 @@
       "values": {
         "Alternatives": [
           "[Cryptee](https://crypt.ee/)",
-          "[Ente](https://ente.io/)",
+          "[Ente](https://www.ente.com/)",
           "[Filen](https://filen.io/r/834a3bd235bca0caa53141f2ebc30438)",
           "[Nextcloud](https://nextcloud.com/)",
           "[Proton Drive](https://go.getproton.me/aff_c?offer_id=43&aff_id=2187)"
@@ -123,10 +123,10 @@
       "name": "Miscellaneous",
       "values": {
         "Alternatives": [
-          "Android & iOS: [iVerify Basic](https://iverify.io/products/basic) (malware detection, settings suggestions)"
+          "[iVerify Basic](https://www.iverify.com/products/basic) (Android & iOS; malware detection, settings suggestions)"
         ],
         "Reason": [
-          "These are apps that can help improve your privacy and security in various ways. As always, be sure to evaluate your threat model and consider if you need them or not."
+          "These are apps that can help improve your privacy and security in various ways. You may or may not need them."
         ]
       }
     }

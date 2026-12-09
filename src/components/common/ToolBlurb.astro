@@ -1,0 +1,34 @@
+---
+// ToolBlurb: a logo + description entry for "Honorable Mentions"-style lists.
+//
+// Replaces the old float-left image pattern, which misbehaved when the
+// description was shorter than the logo (following paragraphs started
+// beside the still-floating image instead of at the margin, and spacing
+// between entries went uneven). A flex row binds the logo and its text
+// together as one unit, so entries always space evenly regardless of
+// blurb length or viewport width.
+//
+// Usage:
+//   <ToolBlurb logo="/images/logos/aegis.png" alt="Aegis logo">
+//     Aegis is the golden standard...
+//   </ToolBlurb>
+//
+// Props:
+//   logo - path to the logo image
+//   alt  - descriptive alt text for the logo (accessibility)
+//   width - optional Tailwind size class for the logo (default: w-24)
+interface Props {
+  logo: string;
+  alt: string;
+  width?: string;
+}
+
+const { logo, alt, width = "w-24" } = Astro.props;
+---
+
+<div class="flex items-start gap-6">
+  <img src={logo} alt={alt} class={`${width} shrink-0 rounded-md`} />
+  <div class="min-w-0 flex-1 space-y-4">
+    <slot />
+  </div>
+</div>

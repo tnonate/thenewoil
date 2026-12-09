@@ -21,5 +21,30 @@
     "title": "Your Security Plan",
     "description": "Trying to protect all your data from everything all the time is impractical and exhausting. But, have no fear! Security is a process, and through thoughtful planning, you can put together a plan that’s best for you. Security isn’t just about the tools you use or the software you ",
     "fetchedAt": "2026-12-05T00:37:23.483Z"
+  },
+  "https://www.privacyguides.org/en/device-integrity/": {
+    "url": "https://www.privacyguides.org/en/device-integrity/",
+    "host": "www.privacyguides.org",
+    "title": "Device Integrity - Privacy Guides",
+    "description": "These tools can be used to check your devices for compromise.",
+    "fetchedAt": "2026-12-05T04:20:52.476Z"
+  },
+  "https://inteltechniques.com/freeze": {
+    "url": "https://inteltechniques.com/freeze",
+    "host": "inteltechniques.com",
+    "title": "IntelTechniques Guides",
+    "fetchedAt": "2026-12-08T01:24:04.830Z"
+  },
+  "https://thenewoil.org/en/guides/quick-start/identity/": {
+    "url": "https://thenewoil.org/en/guides/quick-start/identity/",
+    "host": "thenewoil.org",
+    "title": "The New Oil | Identity Theft Protection Quick Start Guide",
+    "fetchedAt": "2026-12-08T01:47:00.823Z"
+  },
+  "https://thenewoil.org/en/guides/prologue/threat-model/": {
+    "url": "https://thenewoil.org/en/guides/prologue/threat-model/",
+    "host": "thenewoil.org",
+    "title": "The New Oil | What is Threat Modeling?",
+    "fetchedAt": "2026-12-08T01:47:01.645Z"
   }
 }

@@ -37,6 +37,8 @@ Some data additionally resides with the following third parties, described where
 - **Let's Encrypt** — TLS certificates for our domains
 - **PikaPods** — managed hosting for our Ghost blog
 - **Mailgun** — delivery of our newsletter, with open- and click-tracking (see section 4)
+- **FeedPress** — hosting and delivery of members-only, full-text RSS feeds (see section 4)
+- **Stripe** — payment processing for paid memberships (see section 6)
 - **jsDelivr and Unsplash** — CDNs serving some static assets on the blog
 - **SimpleLogin (operated by Proton)** — email aliasing and forwarding for
   @thenewoil.org addresses
@@ -142,6 +144,8 @@ Ghost stores open and click events against your individual subscriber record, so
 
 Newsletter subscriber records (email address, display name, signup page attribution, open/click history) live in our Ghost database on PikaPods and in Mailgun's delivery logs. Unsubscribe links are included in every email; unsubscribing stops all future sends — contact us to have your record fully deleted, including open and click history.
 
+Paying members can receive members-only, full-text RSS feeds. Because Ghost does not provide private RSS natively, these feeds are hosted and delivered through **FeedPress**, a third-party feed service: FeedPress fetches the feed from our blog and serves it to your feed reader, so the full text of members-only posts is stored on FeedPress's servers before reaching you. FeedPress's privacy policy is generic: it states they collect technical connection information when users interact with their service, share only aggregate de-identified statistics, and do not sell personal data — but it does not specifically document what they log about feed fetches or for how long. What we receive from FeedPress is aggregate only (for example, "5 readers use AntennaPod"); we cannot tell who reads via which app, and FeedPress does not learn your Ghost account identity. The feed URL is a shared secret among paying members — anyone who has it can read the full text, so it is only as private as the membership collective keeps it, and we rotate it periodically.
+
 ## 5. Broadcast Channels (Signal, SimpleX)
 
 We maintain public, **broadcast-only** channels on Signal and SimpleX. Anyone may join to receive announcements; members cannot post.
@@ -156,6 +160,8 @@ There is no interaction between channel members and us beyond the content we pub
 ## 6. Payments and Donations
 
 Donations via Liberapay, Open Collective, Patreon, or PayPal are processed by those third parties, and we receive only what they transmit to us (typically a display name and amount). We do not store your payment details.
+
+Paid memberships are billed through Ghost using **Stripe**. Stripe processes your card and billing details as our payment processor; we never see or store your card number. We receive only your name, email address, and payment status from it. Note that, as a financial services company, Stripe also uses transaction data for its own purposes — fraud prevention, legal compliance, and its own marketing, including joint marketing with other financial companies — as described in its privacy policy, which also governs how long it retains your data. Chargebacks and billing disputes are handled by Stripe under its rules. Questions for Stripe directly: privacy@stripe.com.
 
 **Cryptocurrency donations** have a different privacy profile, and we think you should know it before using one: crypto transactions are recorded on a public blockchain, visible to anyone, permanently. They do not carry your name, but the sending wallet address, amount, and timing are public and can potentially be correlated with other activity from the same wallet. We see only what the blockchain itself shows — the sending address and the amount. Unlike every other data type in this policy, a crypto donation cannot be erased; if this matters to you, send from a wallet without transaction history that is linked to you, or use a traditional donation platform instead.
 
@@ -184,7 +190,8 @@ Although The New Oil is based in the United States, we have visitors and users i
 | Processing | Legal basis (Art. 6(1)) | Retention |
 |---|---|---|
 | Consulting engagements (booking, forms, contracts) | Performance of a contract (b) | Duration of the engagement + until deletion request; access logs 7 days |
-| Newsletter delivery | Performance of a contract (b) | Until unsubscribe or deletion request |
+| Newsletter and members-only RSS delivery | Performance of a contract (b) | Until unsubscribe, subscription lapse, or deletion request; FeedPress serves only aggregate reader statistics |
+| Paid memberships (billing) | Performance of a contract (b) | We retain records as long as required by tax law; Stripe retains transaction data per its own policy, which extends beyond account closure |
 | Server security, abuse prevention, access logs | Legitimate interests (f) — operating and securing our servers | 7 days (see sections 3.2–3.5) |
 | Aggregated audience analytics (§3.5) | Legitimate interests (f) — understanding which content to produce | 18 months, then automatically deleted |
 | Federated social content (Mastodon, PeerTube) | Performance of a contract (b) + legitimate interests (f) in operating the services | Until account deletion |
@@ -193,7 +200,7 @@ Although The New Oil is based in the United States, we have visitors and users i
 
 **On analytics and consent.** Our audience measurement (section 3.5) sets no cookies and stores no persistent identifiers, so no consent banner greets you on arrival. Because the measurement happens in our web server as it builds each page — not in your browser — it cannot technically be declined per visitor, and we therefore do not claim consent as our legal basis; we rely on legitimate interests, which we believe is fair and proportionate because the data is aggregated, contains no raw IP addresses or persistent identifiers, cannot single you out, and is deleted after 18 months. Your practical alternatives are described in section 10.
 
-**International transfers.** Most of our infrastructure is in Germany (Hetzner), and our email providers are in Europe. However, the main website (thenewoil.org) runs on a server in the United States rented from Namecheap, and EU visitors' requests — including the hashed analytics event described in section 3.5 — are processed there before aggregation in Germany. Some third-party services we use (Mailgun, jsDelivr, Unsplash) are also US-based. Transfers to US providers occur under the terms of the EU–US Data Privacy Framework where those providers are certified, and under contractual safeguards where they are not. If avoiding US processing matters to you, our Tor onion service, Mastodon, PeerTube, and Nextcloud are all reachable without touching US infrastructure.
+**International transfers.** Most of our infrastructure is in Germany (Hetzner), and our email providers are in Europe. However, the main website (thenewoil.org) runs on a server in the United States rented from Namecheap, and EU visitors' requests — including the hashed analytics event described in section 3.5 — are processed there before aggregation in Germany. Of the US-based third parties we rely on, **Mailgun** and **Stripe** are certified under the EU–US Data Privacy Framework (Stripe additionally under the UK and Swiss extensions), so EU personal data transferred to them is protected under the Framework's rules. **Namecheap**, **jsDelivr**, and **Unsplash** are not on the Framework's certification list as of this policy's date; transfers to them rely on contractual safeguards and, in the case of Namecheap, its data-processing agreement, and we minimize what reaches them. If avoiding US processing matters to you, our Tor onion service, Mastodon, PeerTube, and Nextcloud are all reachable without touching US infrastructure.
 
 **No profiling.** We carry out no automated decision-making or profiling as described in Article 22 GDPR. No decision with legal or similarly significant effect on you is made automatically.
 
@@ -205,7 +212,7 @@ Depending on your jurisdiction, you may have some or all of the following rights
 
 - **Access** — request a copy of personal data we hold about you.
 - **Rectification** — correct inaccurate data (e.g., your Mastodon profile email).
-- **Erasure** — delete your account and its data. On Mastodon and PeerTube this is self-service in your account settings. Newsletter subscribers can erase their record (including open and click history) by emailing us. For analytics data, we cannot identify individual visitors (by design), so erasure is effectively already achieved; nevertheless, contact us if you wish us to purge records associated with an identifiable session.
+- **Erasure** — delete your account and its data. On Mastodon and PeerTube this is self-service in your account settings. Newsletter subscribers and members can erase their record (including open, click, and membership data) by emailing us. For analytics data, we cannot identify individual visitors (by design), so erasure is effectively already achieved; nevertheless, contact us if you wish us to purge records associated with an identifiable session.
 - **Portability** — export your data (Mastodon and PeerTube offer built-in export).
 - **Objection/restriction** — object to or request restriction of processing based on legitimate interests (section 9), including federated services.
 - **Withdraw consent** — where processing relies on consent, you may withdraw it at any time; this does not affect prior processing.

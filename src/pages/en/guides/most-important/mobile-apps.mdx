@@ -1,6 +1,6 @@
 ---
 layout: "@layouts/guides.astro"
-title: "Mobile: Replacement Apps"
+title: "Recommended Mobile Apps"
 topic: "Recommended Mobile Apps"
 weight: 9
 draft: false
@@ -9,16 +9,19 @@ draft: false
 import Criterias from "@components/charts/Criterias.astro";
 import data from "@assets/data/pages/en/guides/most-important/MobileApps.json";
 
-# Mobile Devices: Replacement Apps
+# Recommended Mobile Apps
 
-Many of the common or stock apps your device comes with are privacy invasive, collecting data about you and sharing it with your device manufacturer (like Apple, Google, and others). I recommend you replace your default apps and service providers with some of the suggestions listed here to improve your privacy and/or security.
+Many of the default apps your device comes with are privacy invasive. They collect data about you like your contacts, notes, calendar, location, and more. I recommend replacing your default apps and service providers with some of the privacy-respecting options listed here.
 
-See my criteria for this page [here](/criteria#mobile-settings--apps).
+<p class="text-center my-2 text-sm text-primary-contrast/60 dark:text-primary-dark-contrast/60">Read about <a href="/criteria#mobile-settings--apps">how these were selected</a></p>
 
 <Criterias data={data} direction="col" />
 
-I encourage you to remove any unused or infrequenly-used apps from your phone. Mobile apps are both invasive for privacy and a potential entry point for <dfn title="malicious software, commonly (but not always accurately) known as a virus">malware</dfn> and attackers so the fewer you have, the better. Additionally, **if your phone is lost or stolen, having sensitive apps like work email and banking can allow further abuse.**
+## Tips & Tricks
 
-I also encourage you to try to trade using apps for using the website, even on mobile. Many apps you rely on can function just fine in the website, or as a Progressive Web App (PWA). You can learn more about those [here](https://thenewoil.tv/w/mRq3Hu2jWj8RGTy7gTyKoN).
+- Remove any apps that you never or rarely use. This both improves your privacy and reduces your _[attack surface](/glossary#attack-surface)_.
 
-You can use [Exodus Privacy](https://reports.exodus-privacy.eu.org/en/) to vet any apps you're considering for known trackers. It only works on Android, but it may give you a rough idea of how private they are on iOS as well. Keep in mind that it may not catch everything, but it should be a helpful tool in your arsenal.
+- If you're unsure about an app you want to download, [Exodus Privacy](https://reports.exodus-privacy.eu.org/en/) is a good resource to check. It only works on Android, but if the app has an iOS version it's probably about the same. Keep in mind that it may not catch everything, but it's a helpful tool to have in your arsenal.
+
+- Many apps you rely on can work just fine as a website. The ones who can are known as _Progressive Web Apps_ (or PWAs). When used with a privacy-respecting *[browser](/glossary#browser)*, this is a powerful way to use apps with better privacy and security. Check out my video here for more details:
+<div style="position: relative; padding-top: 56.25%;"><iframe title="Is THIS the Future of Mobile Apps?" width="100%" height="100%" src="https://thenewoil.tv/videos/embed/mRq3Hu2jWj8RGTy7gTyKoN" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" style="border: 0px; position: absolute; inset: 0px;"></iframe></div>

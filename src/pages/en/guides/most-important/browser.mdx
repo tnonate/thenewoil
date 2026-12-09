@@ -1,74 +1,86 @@
 ---
 layout: "@layouts/guides.astro"
-title: "Privacy: Securing Your Browser"
-topic: Private & Secure Internet Browsing
+title: "How to Browse the Internet Privately"
+topic: How to Browse the Internet Privately
 weight: 10
 draft: false
 ---
 
 import Highlighting from "@components/common/Highlighting.astro";
 
-# Securing Your Browser
+# How to Browse the Internet Privately
 
 ## Why Should I Change my Browser?
 
-Google Chrome is currently the most popular browser on the market, with a nearly [70% market share](https://www.demandsage.com/browser-market-share/). It's also [basically spyware](https://www.washingtonpost.com/technology/2019/06/21/google-chrome-has-become-surveillance-software-its-time-switch/), even going so far as to [turn on your microphone and eavesdrop on you while you browse](https://www.hackread.com/google-chromium-browser-listens-conversations/). Chrome is missing a significant number of basic privacy-protecting features that have become standard in nearly all other browsers like blocking third-party cookies, [fingerprint](https://thenewoil.tv/w/g3UDps5qVyXqFCqPq1httu) resistance, and ad/tracker-blockers. These features are available in Chrome, but must either be enabled or require third-party extensions while other browsers have some or most of these features on by default to varying degrees. Furthermore, it's worth noting that Chrome has actually [hindered the effectiveness of ad-blockers](https://www.eff.org/deeplinks/2021/12/chrome-users-beware-manifest-v3-deceitful-and-threatening), further eroding the amount of privacy protectings they can offer at all. On a more visible note, Chrome is known to [use more of your device's resources](https://www.techtarget.com/searchenterprisedesktop/tip/Comparing-RAM-usage-across-common-web-browsers) compared to other browsers, which will make it and your device slower by comparison.
+Your _[web browser](/glossary#browser)_ is your gateway to the internet.
+
+Google Chrome is currently [the most popular browser](https://gs.statcounter.com/browser-market-share) out there. However, **it also [spies on you constantly](https://www.washingtonpost.com/technology/2019/06/21/google-chrome-has-become-surveillance-software-its-time-switch/)**, even going so far as to [turn on your microphone and listen while you browse](https://www.hackread.com/google-chromium-browser-listens-conversations/).
+
+Chrome is also missing a lot of basic privacy-protecting features that have become standard in most other browsers. That includes blocking third-party cookies by default, [fingerprint](/glossary#fingerprint) resistance, and ad/tracker-blockers. To get these in Chrome, you have to either change some settings or add third-party extensions, which come with their own [risks](#extensions).
+
+Chrome actually [limits ad-blockers](https://www.eff.org/deeplinks/2021/12/chrome-users-beware-manifest-v3-deceitful-and-threatening), further reducing the amount of privacy protections you can get at all.
+
+And a cherry on top: Chrome uses more [device resources](https://www.techtarget.com/searchenterprisedesktop/tip/Comparing-RAM-usage-across-common-web-browsers) compared to other browsers. This makes both Chrome and your device slower than if you used a different browser.
 
 <Highlighting>
 
-**You can get better performance and identical security with a massive improvement in privacy by switching to [Brave](https://brave.com/) or [Firefox](https://www.firefox.com/en-US/).**
+**You can get better performance, identical security, and better privacy by switching to [Brave](https://brave.com/) or [Firefox](https://www.firefox.com/en-US/).**
 
 </Highlighting>
 
-Changing browsers is often a seamless experience, since they all ask on first install if you want to import data from your previous browser. This makes switching browsers a painless, quick experience that should take no more than a few minutes and quickly become the new normal for your workflow.
+Changing browsers is often easier than it sounds, since they all ask if you want to import data from your previous browser when you install a new one. This makes switching browsers a painless, quick experience that should take no more than a few minutes and quickly become the new normal for your workflow.
 
-Other popular browsers like Vivaldi and Opera are better than Chrome, but still vastly inferior to Brave and Firefox (with the [settings](#settings) included on this page) in terms of privacy. Safari is probably the best competitor, but still falls short. Edge is arguably a small improvement over Chrome in some ways and a step backward in others. I do not recommend any of these browsers.
+**At this time, the two browsers I recommend are Brave and Firefox.** To see why I selected these two out of the dozens of browser options out there, check [here](/criteria#web-browsers).
 
 ## Brave vs Firefox
 
-Browsers are highly controversial. No matter what browsers I suggest, people will always say that I should've considered a different one or shouldn't have listed one I did. To see my criteria for why I selected these browers to list, check [here](/criteria#web-browsers).
+**Brave and Mozilla (the company behind Firefox) have both made questionable decisions** in both business and development choices at times. Some people feel very strongly about this - that you should avoid one or the other because of these ethical lapses. I'm listing a brief overview of some of their controversies, and letting you decide which one is the lesser evil.
 
-I acknowledge that **Brave and Mozilla both have made questionable decisions** in business and development at different times.
+### Brave
+- **Cryptocurrency.** Brave has their own unique cryptocurrency baked into the browser called the [Brave Attention Token](https://brave.com/brave-rewards/) (or BAT). The goal is to allow site owners and content creators to get paid based on visits and time spent on their site, as well as making tipping easier for visitors. However, the BAT has also resulted in several scandals over the years. This included [collecting payments on behalf of creators without consent](https://the-ecoin.com/2018/12/28/prominent-youtuber-claims-braves-bat-payments-system-violates-gdpr/) and [injecting affiliate links into browser traffic so Brave made more money](https://www.cpomagazine.com/data-privacy/brave-privacy-browser-caught-automatically-adding-affiliate-links-to-cryptocurrency-urls/).
+- **Brendan Eich.** Brave was founded in 2015 by Brendan Eich. In [2012](https://www.thepinknews.com/2012/04/04/javascript-inventor-gave-1000-to-support-californias-gay-marriage-ban/), Eich donated $1,000 to the Proposition 8 fund, a campaign to get same-sex marriage banned in the California Constitution.
+- **Chromium dependency.** Brave is based on Chromium, which is the *[open-source](/guides/prologue/open-source)* framework behind Chrome (as well as many other popular browsers). Because Google controls Chromium, some feel that using it puts more power in their hands and reduces meaningful competition.
 
-Brave's criticisms mostly revolve around their use of BAT, a cryptocurrency they developed to allow site owners and content creators to get paid based on visits and time spent on their site. You can read more about that [here](https://brave.com/brave-rewards/). Such criticisms included [collecting payments on behalf of creators without consent](https://www.altcoinbuzz.io/cryptocurrency-news/spotlight/famous-youtuber-tom-scott-frustrated-with-brave/), [injecting affiliate links into browser traffic so Brave made more money](https://www.cpomagazine.com/data-privacy/brave-privacy-browser-caught-automatically-adding-affiliate-links-to-cryptocurrency-urls/), and [installing software without transparency](https://www.theverge.com/2023/10/20/23925192/brave-browser-vpn-windows-11). These situations have since been corrected.
+### Mozilla
+- **Default settings.** Firefox's [default settings](https://www.zdnet.com/article/googles-back-its-firefoxs-default-search-engine-again-after-mozilla-ends-yahoo-deal/) are so bad that it's a stretch to call it a "private browser." Once you make the tweaks I list below, it's great, but by default it leaves a lot to be desired.
+- **Community.** Mozilla often makes choices that seem completely out of touch with what their users [want](https://www.techradar.com/computing/firefox-responds-to-ai-backlash-by-promising-a-kill-switch-for-turning-off-controversial-new-features), sometimes even [hostile](https://blog.privacyguides.org/2024/07/14/mozilla-disappoints-us-yet-again-2/#lack-of-consent) toward their users.
+- **Business.** The Mozilla officers - to be blunt - don't seem to have the slightest idea how to run a company. They're entirely financially dependent on Google, which makes up [over 80%](https://en.wikipedia.org/wiki/Mozilla_Corporation#Finances) of their revenue. Meanwhile they pay their CEO [millions of dollars per year](https://projects.propublica.org/nonprofits/organizations/200097189/202543219349326304/full) and make [investments](https://techcrunch.com/2023/05/02/mozilla-buys-fakespot-identifies-fake-reviews-shopping-tools-firefox/) and [business decisions](https://www.pcgamer.com/hardware/firefox-is-becoming-an-ai-browser-and-the-internet-is-not-at-all-happy-about-it/) that don't seem aligned with their mission. They're also notorious for failing to promote new products, then [killing them](https://killedbymozilla.com/) because nobody used them.
 
-For Mozilla's shortcomings, they regularly draw criticism for having [poor default settings](https://www.zdnet.com/article/googles-back-its-firefoxs-default-search-engine-again-after-mozilla-ends-yahoo-deal/), having a [hostile attitude toward users](https://blog.privacyguides.org/2024/07/14/mozilla-disappoints-us-yet-again-2/#lack-of-consent) and [user feedback](https://www.techradar.com/computing/firefox-responds-to-ai-backlash-by-promising-a-kill-switch-for-turning-off-controversial-new-features), paying their CEO over $3 million USD per year while [struggling to be financially solvent](https://www.zdnet.com/article/endangered-firefox-the-state-of-mozilla/), and just a general lack of clear direction as a company.
-
-While I don't think there is a perfect solution in this space, **I personally recommend Brave for most people.** It is the most Chrome-like so most users will find the transition easy and have the fewest issues with website breakage. It's also extremely privacy-friendly "out of the box" without having to make a lot of adjustments, including the built-in ad-blocker. Having said that, a lot of people feel very strongly about Brave as a company, the BAT token, and the idea of giving Google too much power by having too many users dependent on the Chromium engine. Therefore, I will leave it up to my readers to decide which company they consider to be more ethical and which browser is right for their needs.
+If none of these issues matter to you, **I recommend Brave for most people.**
+- Because most people are coming from Chrome and Brave is based on Chromium, new users will have the easiest time switching. The settings are familiar, and all the extensions, themes, and other data should be compatible and easy to import.
+- It's the most private browser [by default](https://www.eset.com/blog/en/home-topics/privacy-and-identity-protection/brave-top-browser-privacy-study/).
 
 ## Extensions
 
 <img
   src="/images/logos/ublock.png"
-  alt="ublock logo alt"
+  alt="uBlock Origin logo"
   class="float-left mx-6 w-24"
 />
-**If you decide to go with Brave, you don't need to add any additional extensions** (except, optionally, Snowflake. See the next paragraph for more information). **If you decide to go with Firefox, you should install [uBlock Origin](https://ublockorigin.com/)**, a powerful, lightweight ad- and tracker-blocker. Malicious, fake ads designed to scam you or trick you into downloading malware (called "malvertising") have become such a serious problem that even the FBI [recommends](https://techcrunch.com/2022/12/22/fbi-ad-blocker/) that you use an ad-blocker. Additionally, the online advertising model has become one of the most [prolific](https://www.eff.org/deeplinks/2025/01/online-behavioral-ads-fuel-surveillance-industry-heres-how) and invisible privacy threats out there.
+**If you decide to use Firefox, you should install [uBlock Origin](https://ublockorigin.com/)**. This is a powerful, lightweight ad- and tracker-blocker. (Brave comes with a built-in, on-by-default ad blocker, so you're already covered there.)
 
-Officially, uBlock Origin is ready for use "out of the box." You can choose to enable more filters if you'd like, but be aware that this could make you stand out to trackers online.
+Ads being abused for scams and _[malware](/glossary#malware)_ have become such a serious problem that [even the FBI](https://techcrunch.com/2022/12/22/fbi-ad-blocker/) now recommends blocking ads. Furthermore, online ads are currently one of the [biggest privacy invasions](https://www.eff.org/deeplinks/2025/01/online-behavioral-ads-fuel-surveillance-industry-heres-how).
 
 <Highlighting variant="warning">
 
-[According the developer](https://github.com/gorhill/uBlock), uBlock Origin should **not** be used in conjuction with any other content blockers like Privacy Badger, Ghostery, AdBlock Plus, or others.
+uBlock Origin should **[not](https://github.com/gorhill/uBlock/wiki)** be used alongside any other content blockers like Privacy Badger, Ghostery, AdBlock Plus, etc.
 
 </Highlighting>
 
-There are two additional extensions that I think are worth adding if you feel so inclined. The first is your [password manager's](/guides/most-important/passwords) official extension. Many password managers offer browser extensions to help make logging in easy and safe. There are numerous advantages to these, like protection against phishing and keyloggers, and as such I consider these okay to install if you want to.
+There are two other extensions that I believe are safe to add if you want. The first is your [password manager's](/guides/most-important/passwords) official extension. Many password managers offer browser extensions to help make logging in convenient, but they also offer other advantages. They can help protect against [phishing](/guides/most-important/passwords#tips--tricks), and usually you'll need to install the extension to make use of [passkeys](/guides/most-important/passwords#passkeys).
 
 <img
   src="/images/logos/snowflake.png"
   alt="snowflake logo"
   class="float-left mx-6 w-24"
 />
-The other is [Snowflake](https://snowflake.torproject.org/) (this is optionally included in Brave, see the recommended settings below). Snowflake is an honorable mention: it doesn't provide any security or privacy benefit to you. What it does is help certain internet users in foreign, repressive countries bypass censorship, essentially by turning your browser into a Tor proxy. This should not cause any kind of legal risk to you. (If you want to help this cause but don't want to install Snowflake, you can use ours by leaving [this page](https://thenewoil.org/snowflake/) open.)
+The other is [Snowflake](https://snowflake.torproject.org/). Snowflake is an honorable mention: it doesn't provide any security or privacy benefit to you. What it does is help certain internet users in foreign, repressive countries bypass censorship by basically turning your browser into a Tor proxy. There's no legal risk to you. Snowflake is included in Brave - I list how to turn it on below. (If you want to help this cause but don't want to install Snowflake, you can use ours by leaving [this page](https://thenewoil.org/snowflake/) open.)
 
-Both of these extensions are optional, but I believe they are safe to use.
-
-**I strongly advise against installing any other extensions unless absolutely necessary.** The more extensions you install, the more easily your browser can be fingerprinted, making it easier to track you across the web despite any other privacy-enhancing changes you make to your browser or browsing habits. They also present a serious [security risk](https://techxplore.com/news/2023-09-issue-chrome-extensions-access-private.html) as extensions typically have advanced privileges that allow them to modify the web page, read data, and other necessary functions that could be abused for malicious purposes.
+**I strongly advise against installing any other extensions unless absolutely necessary.** More extensions could make your browser more fingerprintable. They also present a serious [security risk](https://techxplore.com/news/2023-09-issue-chrome-extensions-access-private.html). Extensions usually have elevated privileges so they can modify the web page, read data, and other necessary functions. If they get hacked, attackers would have a lot of access.
 
 ## Settings
 
-These recommendedations are a general "one-size-fits-most" solution to mass data collection. Your situation may require enabling or disabling settings, features, and apps contrary to what I recommend. Any settings not explicitly mentioned are likely "personal preference" and present little risk to your privacy/security either way.
+**Note:** These are broad, "one-size-fits-most" recommendations to reduce data collection and improve security. You may have good reasons to use different settings than what I recommend here. Always prioritize your safety and consider your unique [threat model](/guides/prologue/threat-model/).
 
 <div>
 
@@ -93,8 +105,8 @@ These recommendedations are a general "one-size-fits-most" solution to mass data
   - Use Google services for push messaging: disabled
   - Auto-redirect AMP pages: enabled
   - Auto-redirect tracking URLs: enabled
-  - Prevent sites from fingerprinting me baed on my language preferences: enabled
-  - Block MIcrosoft Recall: enabled
+  - Prevent sites from fingerprinting me based on my language preferences: enabled
+  - Block Microsoft Recall: enabled
   - Allow privacy-preserving product analytics (P3A): disabled
   - Automatically send daily usage ping to Brave: disabled
   - Private window with Tor: disabled
@@ -109,9 +121,9 @@ These recommendedations are a general "one-size-fits-most" solution to mass data
   - Autofill: disable all <sup>(2)</sup>
   - Downloads: Ask where to save each file before downloading: enabled
 
-_1: This allows you to see the full URL and help defend against phishing attacks._
+_1: This allows you to see the full URL to help defend against phishing attacks._
 \
-_2: There is malware capable of swiping data stored in your browser, including history and saved passwords, credit cards, and even multi-factor authentication cookies. You can choose to leave cookies and other sign-in data and history if you want, but know that it is a security risk._
+_2: There is malware that can [steal the data](/guides/most-important/mfa#tips--tricks) stored in your browser. This is why I recommend this setting._
 
 </div>
 
@@ -125,12 +137,12 @@ _2: There is malware capable of swiping data stored in your browser, including h
   class="float-right mx-6 w-24"
 />
 
-_Note: Mozilla has [been found](https://www.ghacks.net/2022/03/17/each-firefox-download-has-a-unique-identifier/) to be issuing a temporary, one-time tracker that shares some data with Google when you download and install the program for the first time on Windows or Mac. You can avoid this by downloading the latest version directly from their FTP site [here](https://ftp.mozilla.org/pub/firefox/releases/) - choose the highest number listed._
+_Note: Mozilla issues a temporary, one-time [unique identifier](https://www.ghacks.net/2022/03/17/each-firefox-download-has-a-unique-identifier/) that shares some data with Google when you download the installer on Windows or Mac. You can avoid this by downloading the latest version directly from their FTP site [here](https://ftp.mozilla.org/pub/firefox/releases/) - choose the highest number listed._
 
 - General:
   - Files and Applications: Always ask you where to save files: enabled
   - Browsing: Recommend extensions as you browse: disabled
-  - General: Browsing: Recommend features as you browse: disabled
+  - Browsing: Recommend features as you browse: disabled
 - Home:
   - Firefox Home Content: Support Firefox: disabled
 - Search:
@@ -138,25 +150,24 @@ _Note: Mozilla has [been found](https://www.ghacks.net/2022/03/17/each-firefox-d
   - Address Bar - Firefox Suggest: Suggestions from Firefox: disabled
   - Address Bar - Firefox Suggest: Suggestions from sponsors: disabled
 - Privacy & Security:
-  - Enhanced Tracking Protection: Strict<sup>1</sup>
+  - Enhanced Tracking Protection: Strict
   - Website Privacy Preferences: Tell websites not to share my data: enabled
-  - Cookies & Site Data: Delete cookies and site data when Firefox is closed: enabled<sup>3</sup>
+  - Cookies & Site Data: Delete cookies and site data when Firefox is closed: enabled<sup>2</sup>
   - Passwords: disable all<sup>2</sup>
-  - Payment methods: Save and auotfill payment info: disabled<sup>2</sup>
+  - Payment methods: Save and autofill payment info: disabled<sup>2</sup>
   - Addresses and more: Save and autofill addresses: disabled<sup>2</sup>
   - History: Never remember history
   - Permissions: Block pop-ups and third-party redirects: enabled
   - Permissions: Warn you when websites try to install add-ons: enabled
   - Firefox Data Collection and Use: Uncheck all
   - Security: Deceptive Content and Dangerous Software Protection: enable all
-  - Security: HTTPS-Only Mode: Enabble HTTPS-Only Mode in all windows
+  - Security: HTTPS-Only Mode: Enable HTTPS-Only Mode in all windows
   - **(Skip this setting if using a [VPN](/guides/less-important/vpns).)** Privacy & Security: Enable DNS over HTTPS: Max Protection: Select a DNS provider from [this list](https://www.privacyguides.org/en/dns/).
 - AI Controls
   - AI chatbot providers in sidebar: Blocked (If you want to use AI, see my recommendations [here](/guides/less-important/misc/#ai))
 
-_1: I have never known this setting to cause any website breakage, however you can always change it back to Standard or Custom if you do._
 \
-_2: There is malware capable of swiping data stored in your browser, including history and saved passwords, credit cards, and even multi-factor authentication cookies. You can choose to leave cookies and other sign-in data and history if you want, but know that it is a security risk._
+_1: There is malware that can [steal the data](/guides/most-important/mfa#tips--tricks) stored in your browser. This is why I recommend this setting._
 
 </div>
 
@@ -169,28 +180,27 @@ _2: There is malware capable of swiping data stored in your browser, including h
   alt="mullvad browser logo"
   class="float-left mx-6 w-24"
 />
-While the [Mullvad Browser](https://mullvad.net/en/browser) technically meets the criteria to be listed as an official recommendation here, I list it as an "honorable mention" for one reason: usability. The Mullvad Browser is the result of a collaboration between [Mullvad VPN](/guides/less-important/vpns) and [The Tor Project](###Tor-Browser) and is ultimately based on Firefox. The Mullvad Browser is basically "[the Tor Browser](###tor-browser) without Tor." It attempts to make all users look the same by applying the same settings to every user, thus defeating browser fingerprinting (please note it is recommended to use Mullvad Browser with a [VPN](/guides/less-important/vpns/)). Furthermore, the Mullvad Browser offers a number of "hardening" [features](https://mullvad.net/en/browser/hard-facts) that make it more private and secure than regular Firefox. However, these changes may come at the cost of some possible site breakage from time to time, including breaking certain security features that I encourage (like the use of [hardware security tokens](/guides/most-important/mfa/), for example). Mullvad Browser is also designed not to save site data, so you'll have to log in to websites every time as if for the first time. I strongly recommend Mullvad Browser as a daily browser if you don't mind logging in fresh every session and the occassional site breakage, however my advice to keep a backup browser (at the bottom of this page) is particularly salient if you choose to do so.
+The [Mullvad Browser](https://mullvad.net/en/browser) technically meets the criteria to be listed as an official recommendation, but I'm listing it as an "honorable mention" for one reason: usability. The Mullvad Browser is the result of a collaboration between [Mullvad VPN](/guides/less-important/vpns) and [The Tor Project](https://www.torproject.org) and is based on Firefox. The Mullvad Browser is basically "the Tor Browser without Tor." It makes users private by making all users look the same, thus defeating browser fingerprinting. Furthermore, it has a ton of _[hardening](/glossary#hardening)_ [features](https://mullvad.net/en/browser/hard-facts) that make it more private and secure than regular Firefox. However, these changes come at a cost: some common websites won't work right or at all. Furthermore, certain security features (like [security tokens](/guides/most-important/mfa/) and passkeys) aren't yet supported. Mullvad Browser also doesn't save site data, so you'll have to log in to websites every time as if for the first time.
+
+If you don't mind logging in every time and it doesn't cause any major site breakage, I strongly recommend Mullvad Browser as a daily browser. It's one of the most private and secure options out there. However my advice to keep a backup browser (at the bottom of this page) is extra important in this situation. You should also use Mullvad Browser with a [VPN](/guides/less-important/vpns/). 
 
 ### Tor Browser
 
 <img src="/images/logos/tor.png" alt="tor logo" class="float-left mx-6 w-24" />
-Between the extensions and the settings changes suggested on this page, you will
-greatly reduce the ability of websites to track you as you go from site to site.
-However, it should be noted that browser fingerprinting - one of the most common
-forms of online tracking - is incredibly complex and ever evolving. While these
-changes have dramatically reduced your fingerprint, you should not assume - as
-with any of the advice I give on this site - that you are totally invisible or
-untrackable. If you want to achieve maximum privacy and/or anonymity, consider
-using the [Tor Browser](https://www.torproject.org/download).
+The extensions and settings changes I suggest here will make you much more private online. However, they won't make you totally anonymous. Not even close. If you want to achieve maximum privacy and/or anonymity, you need to use the [Tor Browser](https://www.torproject.org/download).
 
-The Tor browser is a somewhat common daily browser among privacy enthusiasts for a few reasons. If you're unfamiliar with Tor, here's an older video I made explaining it:
+In a nutshell, the Tor Browser is a *[hardened](/glossary#hardening)* version of Firefox with a number of changes that make it extra resilient against tracking. It makes users private by making all users look the same, thus defeating browser fingerprinting. It also routes all your traffic through several relays before arriving at the destination website, making it harder to know where the traffic came from. All these changes add up to make Tor users as anonymous as possible in the modern era, with a few warnings:
+1. Many legitimate websites such as banking and e-commerce sites block known Tor addresses to prevent abuse and fraud.
+2. The Tor Browser's anonymity has been defeated before. This is usually by advanced adversaries in extreme situations (for example, federal police tracking child sexual abuse material), but it is possible. Never do anything illegal. If you cause enough trouble, they _will_ figure you out.
+3. Do not make any changes to the Tor Browser such as adding extensions. This will make you stand out and defeat the purpose.
+
+If you want to learn more about how Tor works and what to be aware of, check out my video:
 
 <div style="position: relative; padding-top: 56.25%;"><iframe title="Tor Crash Course" width="100%" height="100%" src="https://thenewoil.tv/videos/embed/vPe2KxW99JKnfek68jjbZm" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" style="border: 0px; position: absolute; inset: 0px;"></iframe></div>
 
-In a nutshell, the Tor Browser is a hardened version of Firefox with a number of changes that make it extra resilient against tracking. It attempts to make everyone look the same, thus making tracking harder. It further accomplishes this by routing all your traffic through several relays before arriving at the destination website. All these changes add up to make Tor users as anonymous as possible in the modern era, with a few caveats. **Using the Tor Browser as your main browser is a great idea,** but keep in mind that many legitimate websites such as banking and e-commerce sites block known Tor addresses to prevent abuse and fraud, so **you'll want to keep a backup browser installed** for when that happens. Note that using the Tor Browser in a truly, 100% anonymous way is incredibly difficult and requires very intentional browsing habits, so don't do anything illegal. Finally, because all nodes are volunteer-run and therefore work on an "honor system," be sure to check that any site you login or transfer personal data across is using HTTPS (the lock icon at the beginning of the address bar) and is the actual site and not a fake phishing site designed to look like the real thing.
-
+---
 ## Tips & Tricks
 
-- If you're still unsure what browser is right for you, [Privacy Tests](https://privacytests.org/) and [Cookie Status](https://www.cookiestatus.com/) compare a few of the more popular choices.
+- If you're still unsure what browser is right for you, [Privacy Tests](https://privacytests.org/) and [Cookie Status](https://www.cookiestatus.com/) compare some of the technical protections of a few of the more popular choices.
 
-- **I recommend keeping both recommended browsers and using the opposite one as a backup.** For example, if you decide to use Brave, I would keep Firefox as a backup and vice versa. In many cases a website that experiences issues in one browser is likely to work in the other since they use different rendering engines. Even if you dislike the company behind the other browser and don't plan to use it as your "daily driver," it's still wise in my experience to have it available as a fallback. More often than not, it works.
+- **I recommend keeping both recommended browsers and using the opposite one as a backup.** For example, if you decide to use Brave, I would keep Firefox as a backup and vice versa. In many cases a website that experiences issues in one browser is likely to work in the other.
