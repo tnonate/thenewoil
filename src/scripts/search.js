@@ -45,12 +45,17 @@ const enhance = async () => {
       const renderResults = async (query) => {
         if (query.trim().length === 0) {
           results.remove();
+          container.hidden = true;
           return;
         }
         const search = await pagefind.search(query);
         const top = search.results.slice(0, 8);
         const rendered = await Promise.all(top.map((r) => r.data()));
 
+        // The container ships with `hidden` in the static HTML so it takes
+        // no space before enhancement. Un-hide it once there is something
+        // to show, or the results render inside an invisible element.
+        container.hidden = false;
         container.appendChild(results);
         results.innerHTML = "";
         if (rendered.length === 0) {
@@ -84,16 +89,17 @@ const enhance = async () => {
       // Hide the no-JS submit button since search is now live
       if (button) button.hidden = true;
 
-      instances.push({ input, results });
+      instances.push({ input, results, container });
     }
 
     if (instances.length === 0) return;
 
     // Close results when clicking elsewhere
     document.addEventListener("click", (e) => {
-      for (const { input, results } of instances) {
+      for (const { input, results, container } of instances) {
         if (!results.contains(e.target) && e.target !== input) {
           results.remove();
+          container.hidden = true;
         }
       }
     });
