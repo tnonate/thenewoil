@@ -19,64 +19,82 @@ const enhance = async () => {
     // (the index is only generated after the site build completes).
     const pagefind = await import(PAGEFIND_URL);
 
-    const form = document.getElementById("site-search");
-    const container = document.getElementById("pagefind-search");
-    if (!form || !container) return;
+    // The Search component may be rendered more than once per page (e.g.
+    // header for desktop plus the mobile menu), so wire up every instance
+    // rather than assuming a single one. Within each form's DOM subtree the
+    // IDs are unique, so scoping queries to the form avoids getElementById
+    // ambiguity from duplicate IDs across instances.
+    const forms = document.querySelectorAll("form#site-search");
 
     await pagefind.options();
 
-    const input = document.getElementById("site-search-input");
-    const results = document.createElement("div");
-    results.className =
-      "fixed right-4 top-16 z-50 max-h-[70vh] w-96 overflow-auto rounded-lg border-2 border-black/20 bg-primary p-4 shadow-lg text-primary-contrast";
+    const instances = [];
 
-    const renderResults = async (query) => {
-      if (query.trim().length === 0) {
-        results.remove();
-        return;
-      }
-      const search = await pagefind.search(query);
-      const top = search.results.slice(0, 8);
-      const rendered = await Promise.all(top.map((r) => r.data()));
+    for (const form of forms) {
+      const input = form.querySelector("#site-search-input");
+      const button = form.querySelector("#site-search-button");
+      const container = form.parentElement?.querySelector(
+        ":scope > #pagefind-search",
+      );
+      if (!input || !container) continue;
 
-      container.appendChild(results);
-      results.innerHTML = "";
-      if (rendered.length === 0) {
-        results.textContent = "No results found.";
-        return;
-      }
-      for (const r of rendered) {
-        const item = document.createElement("a");
-        item.href = r.url;
-        item.className = "block rounded-md p-2 hover:bg-secondary";
-        const title = document.createElement("p");
-        title.textContent = r.meta.title;
-        title.className = "font-bold";
-        const excerpt = document.createElement("p");
-        excerpt.innerHTML = r.excerpt;
-        excerpt.className = "text-sm opacity-80";
-        item.appendChild(title);
-        item.appendChild(excerpt);
-        results.appendChild(item);
-      }
-    };
+      const results = document.createElement("div");
+      results.className =
+        "fixed right-4 top-16 z-50 max-h-[70vh] w-96 overflow-auto rounded-lg border-2 border-black/20 bg-primary p-4 shadow-lg text-primary-contrast";
 
-    let debounce;
-    const onChange = () => {
-      clearTimeout(debounce);
-      const value = input.value;
-      debounce = setTimeout(() => renderResults(value), 150);
-    };
-    input.addEventListener("input", onChange);
+      const renderResults = async (query) => {
+        if (query.trim().length === 0) {
+          results.remove();
+          return;
+        }
+        const search = await pagefind.search(query);
+        const top = search.results.slice(0, 8);
+        const rendered = await Promise.all(top.map((r) => r.data()));
 
-    // Hide the no-JS submit button since search is now live
-    const button = document.getElementById("site-search-button");
-    if (button) button.hidden = true;
+        container.appendChild(results);
+        results.innerHTML = "";
+        if (rendered.length === 0) {
+          results.textContent = "No results found.";
+          return;
+        }
+        for (const r of rendered) {
+          const item = document.createElement("a");
+          item.href = r.url;
+          item.className = "block rounded-md p-2 hover:bg-secondary";
+          const title = document.createElement("p");
+          title.textContent = r.meta.title;
+          title.className = "font-bold";
+          const excerpt = document.createElement("p");
+          excerpt.innerHTML = r.excerpt;
+          excerpt.className = "text-sm opacity-80";
+          item.appendChild(title);
+          item.appendChild(excerpt);
+          results.appendChild(item);
+        }
+      };
+
+      let debounce;
+      const onChange = () => {
+        clearTimeout(debounce);
+        const value = input.value;
+        debounce = setTimeout(() => renderResults(value), 150);
+      };
+      input.addEventListener("input", onChange);
+
+      // Hide the no-JS submit button since search is now live
+      if (button) button.hidden = true;
+
+      instances.push({ input, results });
+    }
+
+    if (instances.length === 0) return;
 
     // Close results when clicking elsewhere
     document.addEventListener("click", (e) => {
-      if (!results.contains(e.target) && e.target !== input) {
-        results.remove();
+      for (const { input, results } of instances) {
+        if (!results.contains(e.target) && e.target !== input) {
+          results.remove();
+        }
       }
     });
   } catch {

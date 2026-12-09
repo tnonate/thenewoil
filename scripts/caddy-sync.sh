@@ -61,7 +61,7 @@ fi
 
 # Health check against the vhost on loopback; roll back if the site is broken
 sleep 3
-CODE=$(curl -s -o /dev/null -w '%{http_code}' --resolve thenewoil.org:443:127.0.0.1 https://thenewoil.org/en/ || true)
+CODE=$(curl -s -A thenewoil-caddy-sync -o /dev/null -w '%{http_code}' --resolve thenewoil.org:443:127.0.0.1 https://thenewoil.org/en/ || true)
 if [ "$CODE" != "200" ]; then
 	log "health check failed (HTTP $CODE); rolling back to backup-$TS"
 	install -m 644 -o root -g root "$LIVE_DIR/backup-$TS"/*.caddy "$LIVE_DIR/backup-$TS/Caddyfile" "$LIVE_DIR/"

@@ -89,6 +89,9 @@ const headerTexts: HeaderTexts = (await import(`../../assets/data/layout/${langu
     <div
       class="bg-secondary text-primary-dark-contrast absolute right-0 z-50 flex w-full flex-col gap-2 p-4 shadow-md lg:hidden"
     >
+      <div class="flex justify-end">
+        <Search />
+      </div>
       <HeaderLink
         href="/guides/prologue"
         lang={languageCode}
