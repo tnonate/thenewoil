@@ -1,50 +1,91 @@
 ---
 layout: "@layouts/guides.astro"
-title: "Cybersecurity/Privacy: Encrypted Email"
-topic: Encrypted Email
+title: "Why (and How) You Should Use Encrypted Email"
+topic: Why (and How) You Should Use Encrypted Email
 weight: 3
 draft: false
 ---
 
 import ProsAndCons from "@components/charts/ProsAndCons.astro";
 import data from "@assets/data/pages/en/guides/moderately-important/Email.json";
+import ToolBlurb from "@components/common/ToolBlurb.astro";
 
-# Encrypted Email
+# Why (and How) You Should Use Encrypted Email
 
 ## What is Encrypted Email?
 
-**End-to-end encryted (also known as zero-knowledge or zero-access) email is a form of communication where the messages are encrypted in such a way that only the people involved in the conversation can read them. Additionally, the emails in your inbox are stored in such a way that your provider cannot access and read them.** See [Understanding Encryption](/guides/prologue/encryption) for more information on this.
+Regular email is only [encrypted](/guides/prologue/encryption) in transit. This means it's accessible on your devices (and the devices of the recipient), but also on the servers owned by the provider (Gmail, Yahoo, etc).
+
+_Encrypted email_ refers to providers who encrypt your emails on their servers in a way where even the provider can't access the content.
 
 ## Why do I Need Encrypted Email?
 
-Regular email providers like Google, Yahoo, and others regularly [read](https://www.maketecheasier.com/which-email-providers-scanning-emails/) your emails for a variety of purposes such as advertising and training their AI. The fact that these communications are readable by employees (even if only certain ones) means that any sensitive information is [not safe](https://thehackernews.com/2019/10/yahoo-email-hacking) and can be potentially stolen. Consider that most people have sensitive information in their email inboxes, like bank statements, medical reminders, and more. By using a zero-knowledge provider you are giving your inbox another layer of protection against data breaches and rogue employees.
+Regular email providers get hacked and abused all the time.
+- In [2019](https://web.archive.org/web/20191001091629/https://www.zdnet.com/article/former-yahoo-engineer-pleads-guilty-to-hacking-user-emails-in-search-for-porn/), a Yahoo software engineer pleaded guilty to accessing about 6,000 user inboxes looking for nudes.
+- In [2023](https://www.bleepingcomputer.com/news/security/microsoft-breach-led-to-theft-of-60-000-us-state-dept-emails/), a Microsoft hack exposed 60,000 State Department emails.
+- In the US, emails older than 6 months may be accessed by police [without a warrant](https://www.federallawyers.com/can-federal-agents-read-your-email-without-a-warrant-the-sca-explained/).
+
+Think about your email for a moment.
+- Most accounts have a "password reset" option that works over email. If someone can access your inbox, they can reset your passwords and take over accounts.
+- Most important notifications - like bank or doctor - come through email. Even without full content, it can still be revealing. For example, "low balance alert" or "message from Planned Parenthood."
+
+**An encrypted email provider ensures that nobody has access to your inbox except you**: no software engineers at the company, no Russian hackers, no rogue cops.
 
 ## What Should I Look For in an Encrypted Email Provider?
 
-Make sure to see how the provider makes money. Running an email server is expensive and requires great technical resources. "If a product is free, you are the product." Make sure the company has a viable business plan or else assume they are likely accessing and selling your data.
+**Start with a provider that encrypts your emails by default.** Many email services that are popular in the privacy space expect you to manage your own encryption keys. That's fine, but it addresses a more advanced crowd. I don't expect readers of this site to know how to do that. The services I recommend handle this for you.
 
-If you want to take full advantage of encrypted email services, **be sure to pick a provider that is also being used by the people you email regularly.** Having an encrypted inbox can prevent warrantless searches and data breaches, but once the email leaves your inbox it will be decrypted. If you want the email to be encrypted from start to finish, you'll need to both be using the same service or protocol.
+Look for phrases like _["zero-access"](/guides/prologue/encryption#end-to-end-encryption-e2ee)_ or _["end-to-end"](/guides/prologue/encryption#end-to-end-encryption-e2ee)_ encryption, or a statement that the provider "cannot read your emails." Things like "transport layer" or "encrypted in transit" are not encrypted in the sense we're looking for here. Things like "bank grade" and "military grade" are meaningless marketing words.
 
-_Listed in alphabetical order, not order of recommendation_
+On that note, **make sure a provider is actually promising encryption.** Many popular providers - if you read closely - simply _promise_ not to read your emails or sell your data. That's a nice policy, but it won't stop a cybercriminal or rogue employee.
+
+Ensure that decryption (the act of unlocking your email so it can be read) happens _[client](/glossary#client)-side_ and not _server-side_. If decryption happens on the provider's servers, that's a weak spot in the armor. If the emails get decrypted on your device, that's much safer.
+
+Check what their business model is. Running an email service is expensive. "If a product is free, you are the product." Make sure the company has a viable business plan or else assume they're selling your data.
+
+If you want to take full advantage of encrypted email services, **be sure to pick a provider that is also being used by the people you email regularly.** Having an encrypted inbox can prevent warrantless searches and data breaches, but once the email leaves your inbox it will be demoted to normal encryption. If you want the email to be truly encrypted from end-to-end, all the participants need to be using the same service. (This can be bypassed in some cases, like [PGP](#pgp), but generally speaking.)
+
+<p class="text-center my-2 text-sm text-primary-contrast/60 dark:text-primary-dark-contrast/60">Read about <a href="/criteria#email">how these were selected</a></p>
 
 <ProsAndCons data={data} headingLevel={4} />
 
-**[Click here to see my criteria for selecting these services](/criteria#encrypted-messaging)**
+## Honorable Mentions
 
-## Honorable Mention: PGP
+Due to the limited number of recommendations here, I want to note a couple of other providers that are popular in the privacy community. They don't meet my [criteria](/criteria#email) for a full recommendation, but depending on your [threat model](/guides/prologue/threat-model) and budget, one of them might suit you anyway.
+- Neither offers a free tier.
+- Neither is encrypted by default.
+- Both handle decryption server-side and not client-side.
 
-**PGP stands for [Pretty Good Privacy](https://en.wikipedia.org/wiki/Pretty_Good_Privacy) and is an open-source encryption standard.** Generally speaking, it is most commonly used for encrypted email but it can be used to encrypt other files as well.
+If you value price or independence over convenience, one of these might be the right pick for you. If your threat model puts you up against the provider itself or a sophisticated attacker, pick one of the recommendations above instead.
 
-Explaining how PGP works is much more complicated than actually using it. When you set up PGP, two [keys](/guides/prologue/encryption) are created. One is called the “private key” and one is called the “public key.” The private key is private: it stays with you and should never be shared. The public key can be shared as much as you want. Think of the public key as your address and the private key as your mailbox key. The more people you give your address to, the more people can write you, but only your private key can unlock the mailbox so you can open the letters. If it helps, you can watch my video explanation here (note that this is an older video, so some of the tutorial section may be outdated):
+### [Posteo](https://posteo.de/en)
+
+<ToolBlurb logo="/images/logos/posteo.png" alt="Posteo logo">
+  Posteo has been around since around 2007. They operate as a sustainable, ad-free business, collecting almost no account data, and letting you pay anonymously. Interestingly Posteo has had court orders for user data, and the [assessments](https://posteo.de/en/site/transparency_report) of each incident found its privacy promises held up. However, you cannot use a custom domain with Posteo, and their FAQ explicitly states they have no plans to support it. That means your email address is permanently tied to them; if Posteo ever goes under or you want to leave, you lose your address. Encryption of stored mail isn't on by default either. It's a one-click setting, but even then Posteo holds the decryption key, protected only by your password, and decryption happens server-side. Posteo includes a calendar.
+</ToolBlurb>
+
+### [Mailbox.org](https://mailbox.org/en/)
+
+<ToolBlurb logo="/images/logos/mailbox.png" alt="Mailbox.org logo">
+  Mailbox.org offers a full office suite (calendar, contacts, documents, cloud drive). It works with standard email apps and offers a built-in PGP option that operates entirely client-side. However, that encryption is off by default. The PGP features also live in a paid add-on ("Guard"). They offer a 30-day free trial.
+</ToolBlurb>
+
+## PGP
+
+PGP deserves both an honorable mention and an explanation.
+
+PGP stands for [Pretty Good Privacy](https://en.wikipedia.org/wiki/Pretty_Good_Privacy). It's an _[open-source](/guides/prologue/open-source)_ encryption standard. It's most commonly used for encrypted email but it can be used to encrypt other files as well. Most encrypted email providers - including the ones who don't have encryption enabled by default but support it - use PGP or some version of it.
+
+Explaining how PGP works is much more complicated than actually using it.
+
+When you start using it, two [keys](/guides/prologue/encryption) are created: a public key and a private key. The private key stays with you and should never be shared. The public key can be shared as much as you want. (You can see our Proton public key [here](/pgp) for example.)
+
+Think of the public key like your address and the private key like your mailbox key. It's safe to give out your address so that people can write you, but only you can unlock the mailbox to read the letters. I also have a video explaining it, if you'd prefer that. (Note that this is an older video, so some of the tutorial section may be outdated):
 
 <div style="position: relative; padding-top: 56.25%;"><iframe title="Introduction to PGP" width="100%" height="100%" src="https://thenewoil.tv/videos/embed/p8R2pdzFygQWkYt2yApLf4" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" style="border: 0px; position: absolute; inset: 0px;"></iframe></div>
 
-There are many programs and plugins that handle this process for you. While it is not advised, **you can use PGP with your existing email provider.** There are many ways to do that, but the two I recommend are via Mailvelope and Enigmail. [Mailvelope](https://www.mailvelope.com/) is a browser extensions that will probably work best for most people while [Enigmail](https://www.enigmail.net/index.php/) is a plugin for certain email clients that enables PGP. Some email clients may also natively support PGP, such as [Thunderbird](https://www.thunderbird.net).
+There are many ways to use PGP. You can even use PGP with your existing email provider. The easiest way is probably [Mailvelope](https://www.mailvelope.com/), a browser extension. [Thunderbird](https://www.thunderbird.net) is also a solid choice, which now includes PGP integration by default. Unfortunately, both of these solutions really only work on desktop. There's not a lot of good options for using PGP on mobile devices, especially iOS. Furthermore, raw PGP like this only encrypts content, not [metadata](/guides/prologue/metadata). This is one reason a proper encrypted email provider is a better choice.
 
 ## Tips & Tricks
 
-- **I strongly encourage the use of custom email domains.** This is the strongest way to ensure control over your email address, regardless of what happens to your provider or your account with them. A custom domain is incredibly cheap - usually anywhere from $10-25 USD per year depending on what you select - and your email provider should offer instructions and assistance in how to set it up to be used with your email address. If anything ever happens to your account or provider, you can simply point the domain to a new provider of your choice and continue to receive emails like normal. Some domain registrars we recommend include [1984hosting](https://www.1984hosting.com/), [NameCheap](https://www.namecheap.com/), and [OrangeWebsite](https://orangewebsite.com). Please note that some email providers may require a paid account to use a custom domain as a premium feature and may put a limit on how many email addresses you can have. One loophole around this to get a premium account with one of my recommended [email aliasing services](/guides/moderately-important/email-aliasing), which usually offer unlimited addresses and custom domains with a premium account, and it's often significantly cheaper than a premium account with an email provider.
-
-- **Never assume an email is secure.** Email was never designed to be a secure communication method, and even with PGP or other encryption protocols you can never guarantee that an email won't be screenshotted, printed, or otherwise shared with unauthorized people. Never put anything in writing you wouldn't be willing to have publicly displayed.
-
-- **Some email providers deactivate inactive free accounts.** Providers such as Tuta and Proton reserve the right to delete free accounts that have not been logged into for more than 6 months, for example. Many of them also have Terms of Service that forbid using multiple free accounts for the purposes of avoiding paid accounts. Be sure to check the provider's Terms of Service and be aware of this and other limitations. Have a plan in place to ensure continuity of your data and email addresses.
+- **I strongly recommend using custom domains with your email.** A domain is what you commonly know as a website - thenewoil.org, for example. Using a custom domain makes it incredibly easy to switch email providers for any reason. Custom domains can be very inexpensive (less than $10 USD per year in some cases) and both your email provider & registrar you bought the domain from should have instructions (and offer support) on how to set it up. Some domain registrars I recommend include [1984hosting](https://www.1984hosting.com/), [NameCheap](https://www.namecheap.com/), and [OrangeWebsite](https://orangewebsite.com).

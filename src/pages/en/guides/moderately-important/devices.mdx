@@ -1,60 +1,68 @@
 ---
 layout: "@layouts/guides.astro"
-title: "Cybersecurity: Device Encryption"
-topic: "Device Encryption"
+title: "How to Encrypt Your Devices"
+topic: "How to Encrypt Your Devices"
 weight: 2
 draft: false
 ---
 
-# Device Encryption
+import Highlighting from "@components/common/Highlighting.astro";
 
-Encrypting your devices is essential to protect them from unauthorized access. Encryption is free, so I recommend encrypting everything you can, just be careful not to forget your password and to keep diligent [backups](/guides/less-important/backups).
+# How to Encrypt Your Devices
 
-**I recommend putting priority on encrypting devices that are easily portable,** such as phones, laptop computers, and external hard drives or USB sticks. Phones should be encrypted as they get lost and stolen often and contain sensitive information (though if you followed my [advice](/guides/most-important/mobile) there should be less sensitive data on your phone than most people). Laptops, even if you don't ever take them off your desk or out of the house, are easy for a thief to steal, so they should be encrypted.
+[Encrypting](/guides/prologue/encryption) your devices ensures that nobody can access the data without the password. Encryption is free and often included in your devices, so I recommend encrypting everything you can. Just be careful [not to forget your password](/guides/prologue/encryption#dont-lose-your-password).
 
-**Encrypting phones is easy.** Both Android and iOS are automatically encrypted if you assign a lock PIN, pattern, or other form of authentication. I recommended enabling this feature [earlier](/guides/most-important/mobile-settings).
+**Start with portable devices,** such as laptop computers and external hard drives or USB sticks. Even if you never take them off your desk or out of the house, these are easy for a thief to steal in a break-in.
 
-Encrypting desktops, laptops, and external hard drives takes a little more effort. Mac devices come with a proprietary encryption program called [FileVault](https://support.apple.com/en-us/HT204837). This is relatively secure and easy, so it should work for most people. Some Windows editions also come with an easy-to-use proprietary service called “[BitLocker](https://docs.microsoft.com/en-us/windows/security/information-protection/bitlocker/bitlocker-overview)” that should work for those who have it. There are a few considerations with BitLocker, though.
+**Encrypting phones is almost automatic.** Both Android and iOS automatically enable encryption if you add a lock PIN, pattern, or other form of authentication. We'll talk about external drives later.
 
-If you're setting up a new Windows 11 computer (whether upgrading from Windows 10 or buying new), Microsoft makes it extremely difficult to go through the process without using an online Microsoft account. If you do so, your computer will automatically have BitLocker activated but will attempt to back up the recovery keys to Microsoft's servers. While this is convenient, it also creates a massive [security loophole](https://www.forbes.com/sites/thomasbrewster/2026/01/22/microsoft-gave-fbi-keys-to-unlock-bitlocker-encrypted-data/), making your data [one](https://en.wikipedia.org/wiki/2021_Microsoft_Exchange_Server_data_breach) [breach](https://www.theverge.com/2024/4/3/24119787/microsoft-cloud-email-hack-china-us-cyber-report) [away](https://en.wikipedia.org/wiki/EternalBlue) from being publicly exposed to any random attacker, and it should be noted that Microsoft's security track record can be most generously described as "[abysmal](https://www.virtru.com/blog/industry-updates/microsoft-data-breaches-2025)".
+**Mac devices come with a program called [FileVault](https://support.apple.com/en-us/HT204837).** This is secure and easy, so it should work for most people.
 
-I [recommend](/guides/moderately-important/desktop-settings/#windows-11-recommended-settings) against using an online Microsoft account for privacy reasons. You can use [this](https://www.tomshardware.com/how-to/install-windows-11-without-microsoft-account) guide to help avoid the requirement to sign in during install. Once that's done, you can use [this](https://arstechnica.com/gadgets/2026/01/how-to-encrypt-your-pcs-disk-without-giving-the-keys-to-microsoft/) guide to set BitLocker up in a way where your recovery keys are stored safely offline. If you wish to use a Microsoft account for any reason, I still suggest storing your keys offline. The same guide should still work during initial install. If you've already installed Windows 11 for the first time using a Microsoft account, you will have to decrypt your computer and then re-encrypt it from scratch. The same guide has instructions for this, too.
+**Some Windows editions come with [BitLocker](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/)** that should work for those who have it. There are a few important considerations, though.
 
-Most Linux distributions offer the chance to full-disk encrypt your device with LUKS during installation.
+If you're setting up a new Windows 11 computer and you use a Microsoft account, your computer will automatically enable BitLocker. However, it will also back up the recovery keys to Microsoft's servers. This is convenient, but creates a massive [security hole](https://www.forbes.com/sites/thomasbrewster/2026/01/22/microsoft-gave-fbi-keys-to-unlock-bitlocker-encrypted-data/).
 
-For external hard drives, USB sticks, and Windows devices without BitLocker (or if just you don't want to use a proprietary encryption software like BitLocker or File Vault), then I recommend [VeraCrypt](https://www.veracrypt.io/en/Home.html). Veracrypt is a free, open source software that allows various forms of encryption. For most of my readers and in most cases, **use "full disk encryption," meaning that the entire device is encrypted completely.**
+I [recommend](/guides/moderately-important/desktop-settings/#windows-11-recommended-settings) against using a Microsoft account anyway. If you want to use BitLocker with a _[local](/glossary#local)_ account, you can use [this](https://arstechnica.com/gadgets/2026/01/how-to-encrypt-your-pcs-disk-without-giving-the-keys-to-microsoft/) guide to set BitLocker while storing your recovery keys offline. Even if you do use a Microsoft account, I still suggest storing your keys offline. Microsoft has had [too](https://en.wikipedia.org/wiki/2021_Microsoft_Exchange_Server_data_breach) [many](https://www.theverge.com/2024/4/3/24119787/microsoft-cloud-email-hack-china-us-cyber-report) [security](https://www.virtru.com/blog/industry-updates/microsoft-data-breaches-2025) [incidents](https://en.wikipedia.org/wiki/EternalBlue) to be trusted with your encryption keys.
 
-## Enabling Full Disk Encryption With VeraCrypt
+If you've already installed Windows 11 with BitLocker, you'll have to decrypt and then re-encrypt everything to change the recovery key backup location. That guide has instructions for that, too.
+
+**Most Linux distributions offer full-disk encryption during install, usually with LUKS.** Again, this is fine for most users.
+
+For external hard drives, USB sticks, and Windows devices without BitLocker, and anything else, I recommend [VeraCrypt](https://www.veracrypt.io/en/Home.html). VeraCrypt is free, [open source](/guides/prologue/open-source) software that makes encryption easy.
+
+## Full Disk Encryption With VeraCrypt
+
+In this example, I use Windows 11 but the process should be mostly the same on Mac and Linux, too.
 
 1. Select the "System" menu and then "Encrypt System Partition/Drive..."
 
    <img
      src="/images/steps/veracrypt-encrypting/01.png"
-     alt="Screenshot"
+     alt="System menu"
      class="max-w-[500px]"
    />
 
-2. Select "Encrypt a non-system partition/drive".
+2. Select "Normal".
 
    <img
      src="/images/steps/veracrypt-encrypting/02.png"
-     alt="Screenshot"
+     alt="Type of System Encryption"
      class="max-w-[500px]"
    />
 
-3. Pick "Normal".
+3. Pick "Encrypt the Windows system partition".
 
    <img
      src="/images/steps/veracrypt-encrypting/03.png"
-     alt="Screenshot"
+     alt="Area to Encrypt"
      class="max-w-[500px]"
    />
 
-4. Then "Encrypt the Windows system partition".
+4. Then "Single-boot" (or "multi-boot" if you're dual-booting).
 
    <img
      src="/images/steps/veracrypt-encrypting/04.png"
-     alt="Screenshot"
+     alt="Number of Operating Systems"
      class="max-w-[500px]"
    />
 
@@ -62,7 +70,7 @@ For external hard drives, USB sticks, and Windows devices without BitLocker (or 
 
    <img
      src="/images/steps/veracrypt-encrypting/05.png"
-     alt="Screenshot"
+     alt="Encryption Options"
      class="max-w-[500px]"
    />
 
@@ -70,7 +78,7 @@ For external hard drives, USB sticks, and Windows devices without BitLocker (or 
 
    <img
      src="/images/steps/veracrypt-encrypting/06.png"
-     alt="Screenshot"
+     alt="Password selection"
      class="max-w-[500px]"
    />
 
@@ -78,7 +86,7 @@ For external hard drives, USB sticks, and Windows devices without BitLocker (or 
 
    <img
      src="/images/steps/veracrypt-encrypting/07.png"
-     alt="Screenshot"
+     alt="Collecting Random Data"
      class="max-w-[500px]"
    />
 
@@ -86,47 +94,47 @@ For external hard drives, USB sticks, and Windows devices without BitLocker (or 
 
    <img
      src="/images/steps/veracrypt-encrypting/08.png"
-     alt="Screenshot"
+     alt="Keys Generated"
      class="max-w-[500px]"
    />
 
-9. Select a location for the rescue disk.
+9. Select a location for the rescue disk. I have a list of encrypted cloud storage suggestions [here](/guides/less-important/backups).
 
    <img
      src="/images/steps/veracrypt-encrypting/09.png"
-     alt="Screenshot"
+     alt="Rescue Disk"
      class="max-w-[500px]"
    />
 
-10. Follow the instructions on this part and store the file and/or USB stick somewhere safe. Even something as simple as a routine update has the potential to go wrong and the only way to recover your data will be to decrypt the drive using this USB.
+10. The wizard will also show you how to use your rescue disk if you ever need it. Store the file and/or USB stick somewhere safe. If anything goes wrong, the only way to recover your data will be to decrypt the drive using this USB.
 
     <img
       src="/images/steps/veracrypt-encrypting/10.png"
-      alt="Screenshot"
+      alt="Rescue Disk Recording"
       class="max-w-[500px]"
     />
 
-11. Once the Recovery Disk has been successfully verified, click "Next".
+11. Once the rescue disk has been successfully verified, click "Next".
 
     <img
       src="/images/steps/veracrypt-encrypting/11.png"
-      alt="Screenshot"
+      alt="Rescue Disk Verified"
       class="max-w-[500px]"
     />
 
-12. Select a Wipe Mode. For most people, I believe 3-pass will offer the best blend of protection and speed. Be aware that the higher the number, the longer this can take (as explained on the next screen).
+12. Select a Wipe Mode. On a traditional hard drive, 3-pass is a good balance of protection and speed. On an SSD, choose "None."
 
     <img
       src="/images/steps/veracrypt-encrypting/12.png"
-      alt="Screenshot"
+      alt="Wipe Mode"
       class="max-w-[500px]"
     />
 
-13. After that, you will be asked to let VeraCrypt test your system to ensure everything is compatible and working properly. When you click "Test", your system will restart and you will be prompted to enter your encryption passphrase before your computer boots up. In most cases, if the test fails, your system will reboot and cancel the operation. In rare cases, you may need to use your Recovery Disk to fix any issues.
+13. You will be asked to let VeraCrypt test your system to ensure everything is compatible and working properly. When you click "Test", your computer will reboot and you will be prompted to enter your encryption passphrase. Usually if the test fails, your system will cancel the operation and reboot like normal, then tell you what went wrong. In rare cases, you may need to use your rescue disk.
 
     <img
       src="/images/steps/veracrypt-encrypting/13.png"
-      alt="Screenshot"
+      alt="System Encryption Pretest"
       class="max-w-[500px]"
     />
 
@@ -134,104 +142,108 @@ For external hard drives, USB sticks, and Windows devices without BitLocker (or 
 
     <img
       src="/images/steps/veracrypt-encrypting/14.png"
-      alt="Screenshot"
+      alt="Pretest Completed"
       class="max-w-[500px]"
     />
 
-15. VeraCrypt will begin encrypting your system. Depending on your device and the Wipe Mode, this may take a few minutes or a few hours or longer. If at any point you need to pause the encryption - like to shut down your device - you can hit the "Defer" button and safely resume the process at a later date.
+15. VeraCrypt will begin encrypting your system. Depending on your device, disk size, and the Wipe Mode, this can take a few minutes, a few hours, or more. If at any point you need to pause the process, you can click "Defer" and safely resume the process later.
     <img
       src="/images/steps/veracrypt-encrypting/15.png"
-      alt="Screenshot"
+      alt="Encryption"
       class="max-w-[500px]"
     />
+
+<Highlighting variant="warning">
+**Full disk encryption is most effective when your device is off.** In other words: to get the most out of this, you have to actually turn off your computer when you're not using it. Not just shut the lid or lock the account: full power down. If your computer is running, the disk is unlocked.
+</Highlighting>
 
 ## Encrypting External Disks With VeraCrypt
 
-To encrypt external disks - such as backup drives - follow these steps:
+To encrypt external disks - like external backup drives - the steps are very similar:
 
-1. Select the "Tools" menu and then "Volume Creation Wizard"
+1. Select the "Tools" menu and then "Volume Creation Wizard."
 
    <img
      src="/images/steps/veracrypt-external-encrypting/01.png"
-     alt="Screenshot"
+     alt="Tools menu"
      class="max-w-[500px]"
    />
 
-2. Select "Encrypt a non-system partition/drive"
+2. Select "Encrypt a non-system partition/drive."
 
    <img
      src="/images/steps/veracrypt-external-encrypting/02.png"
-     alt="Screenshot"
+     alt="VeraCrypt Volume Creation Wizard"
      class="max-w-[500px]"
    />
 
-3. Select "Standard VeraCrypt Volume"
+3. Select "Standard VeraCrypt Volume."
 
    <img
      src="/images/steps/veracrypt-external-encrypting/03.png"
-     alt="Screenshot"
+     alt="Volume Type"
      class="max-w-[500px]"
    />
 
-4. Select "Select Device"
+4. Select "Select Device."
 
    <img
      src="/images/steps/veracrypt-external-encrypting/04.png"
-     alt="Screenshot"
+     alt="Volume Location"
      class="max-w-[500px]"
    />
 
-5. Select the disk and partition you wish to encrypt
+5. Select the disk and partition you wish to encrypt.
 
    <img
      src="/images/steps/veracrypt-external-encrypting/05.png"
-     alt="Screenshot"
+     alt="Select a Partition or Device"
      class="max-w-[500px]"
    />
 
-6. Select "Create encrypted volume and format it" (**WARNING**: this will wipe all the data already on your disk)
+6. Select "Create encrypted volume and format it." (**WARNING**: this will wipe any data already on your disk.)
 
    <img
      src="/images/steps/veracrypt-external-encrypting/06.png"
-     alt="Screenshot"
+     alt="Volume Creation Mode"
      class="max-w-[500px]"
    />
 
-7. Select "AES" as the Encryption Algorithm and "SHA-512" as the Hash Algorithm
+7. Select "AES" as the Encryption Algorithm and "SHA-512" as the Hash Algorithm.
 
    <img
      src="/images/steps/veracrypt-external-encrypting/07.png"
-     alt="Screenshot"
+     alt="Encryption Options"
      class="max-w-[500px]"
    />
 
-8. Verify that the disk size is correct (_Note that it may be slightly smaller than the advertised space. In this example, my USB stick is advertised as a 16GB. This is normal._)
+8. Verify that the disk size is correct. (_It may be slightly smaller than advertised. In this example, my USB stick is advertised as a 16GB. This is normal._)
 
    <img
      src="/images/steps/veracrypt-external-encrypting/08.png"
-     alt="Screenshot"
+     alt="Volume Size"
      class="max-w-[500px]"
    />
 
-9. Select a good [password](/guides/most-important/passwords) or passphrase
+9. Select a good [password](/guides/most-important/passwords) or passphrase.
 
    <img
      src="/images/steps/veracrypt-external-encrypting/09.png"
-     alt="Screenshot"
+     alt="Volume Password"
      class="max-w-[500px]"
    />
 
-10. Answer if you'll need to store large files (such as video) or not
+10. Answer if you'll need to store large files (such as video) or not.
 
     <img
       src="/images/steps/veracrypt-external-encrypting/10.png"
-      alt="Screenshot"
+      alt="Large Files"
       class="max-w-[500px]"
     />
 
 11. Move your mouse around randomly until the bar at the bottom is full and green, then click "Format."
     <img
       src="/images/steps/veracrypt-external-encrypting/11.png"
-      alt="Screenshot"
+      alt="Volume Format"
       class="max-w-[500px]"
     />

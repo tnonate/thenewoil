@@ -1,87 +1,138 @@
 ---
 layout: "@layouts/guides.astro"
-title: "Privacy/Cybersecurity: People Search Sites"
-topic: Opting Out of People Search Sites & Data Brokers
+title: "Removing Your Data From People Search Sites"
+topic: Removing Your Data From People Search Sites
 weight: 7
 draft: false
 ---
 
 import LinkGrid from "@components/common/LinkGrid.astro";
 import removal from "@assets/data/pages/en/guides/moderately-important/DataRemoval.json";
+import local from "@assets/data/pages/en/guides/moderately-important/DataRemovalLocal.json";
 import Highlighting from "@components/common/Highlighting.astro";
+import LinkCard from "@components/LinkCard.astro";
 
-# People Search Sites & Data Brokers
+# Removing Your Data From People Search Sites
 
-<Highlighting variant="warning">
+## What Are People Search Sites?
 
-**I am not a lawyer.** I am sharing my experiences and what I've read from other experts. If you are intrigued by this subject, I highly recommend you read _[Extreme Privacy](https://inteltechniques.com/book7.html)_ by Michael Bazzell or _[How to be Invisible (3rd Edition)](https://www.amazon.com/dp/1250010454)_ by JJ Luna and speak to an estate planning attorney in your area. Always comply with applicable laws in your area.
-
-</Highlighting>
-
-I've mentioned how public information gets sold, resold, and scraped up and eventually finds its way onto the internet. If you've never done this before, I encourage you to Google your full name, your SIM phone number, your address, or your email address (or any combination of those). You might be surprised what turns up. Often you'll find pages of search results offering up your name, date of birth, physical address, email address, phone number, and list of known relatives (and often this data will go back several years and include multiple past or known addresses, phone numbers, email addresses, and more). In some cases even more information might be shared like places you've worked or political party affiliation. I strongly recommend that you remove as much of this information as you can.
+If you've never done this before, take a moment to Google your full name, your _[SIM](/glossary#sim)_ phone number, your address, or your email address. You might be surprised what turns up. Often you'll find pages of search results offering up your name, date of birth, physical address, email address, phone number, and list of known relatives. This data goes back several years and includes multiple past or known addresses, phone numbers, email addresses, and more. In some cases even more information might be shared like places you've worked or political party affiliation.
 
 ## Why Should I Care?
 
-Good privacy and security are proactive, not reactive. You never know when you might suddenly end up in the spotlight. You never know when some angry kid on the internet will [SWAT](https://edition.cnn.com/2019/03/30/us/swatting-what-is-explained/index) you, or if something innocent like your [Twitter handle](https://www.nbcnews.com/news/us-news/tennessee-man-targeted-his-twitter-handle-dies-after-swatting-call-n1274747) will land you in hot water with a cyber criminal. You could even [lose your job](https://people.com/celebrity/employees-who-were-fired-because-of-social-media-posts/) over it or have your life ruined by [false accusations](https://write.as/thenewoil/case-study-online-dating-scams-and-why-privacy-is-not-a-reactive-issue) and honest mistakes. In some cases, you may not even be involved but simply caught up as some sort of collateral.
+Usually the front page has alleged testimonials: "I found out my date had a domestic abuse charge." "I avoided a scam." "I was able to reconnect with a long-lost friend." If these claims are true, I'm certain they're not what most users are doing with this data. Most often, these sites are abused to _[dox](/glossary#doxing)_ or stalk someone. In some cases, the site itself is a scam. They may post your mugshot and arrest record (even though you were never charged) and then make you pay to have it taken down.
 
-**By the time you're in the hot seat, it's too late.** You can't unpublish your information or nicely ask the press to leave you alone. No matter your opinions, occupation, or goals, the internet is full of unhinged people who will take even the most innocuous facet of your life (one that often doesn't affect them in any way) and consider it a personal slight worthy of retribution. As such, I consider it extremely important to try to keep your personal information out of public record.
+**Good privacy and security are proactive, not reactive.** You never know when some angry kid on the internet will [SWAT](https://edition.cnn.com/2019/03/30/us/swatting-what-is-explained/index) you, or if your [innocent Twitter handle](https://www.nbcnews.com/news/us-news/tennessee-man-targeted-his-twitter-handle-dies-after-swatting-call-n1274747) will attract unwanted attention.
+
+**The results of doxing and harassment can be serious.** You could [lose your job](https://people.com/celebrity/employees-who-were-fired-because-of-social-media-posts/), be forced to move, or have your life ruined in [other ways](https://www.arnslaw.com/blog/california-doxxing-law). In some cases, you may not even be [directly involved](https://www.nbcchicago.com/news/local/court-awards-nearly-46k-to-will-county-election-worker-in-doxing-case/3911805/).
+
+**By the time you're in the hot seat, it's too late.** You can't unpublish your information or nicely ask the press to leave you alone. No matter your opinions, occupation, or goals, the internet is full of people who will take even the most innocuous facet of your life and consider it a personal slight worthy of retribution. It usually doesn't affect them in any way, but that's never stopped anyone.
+
+This combination of "easily available public data," "unreasonable people who take things too far," and "user-friendly, inexpensive solutions" has led me to consider this page moderately important.
 
 ## Removing the Data
 
-There are two main ways to go about removing your data from people search sites: the automated way, and the manual way. The manual way is the most effective, but it is also the most work. The automated way is easiest but will likely be acceptable for the vast majority of people with low threat models.
-
-[Recently-published research](https://arstechnica.com/gadgets/2024/08/its-not-worth-paying-to-be-removed-from-people-finder-sites-study-says/) has shown that automatic data removal is only partially effective. The worst services removed only 4% of data after 4 months while the best removed 68% (note that this was not a comparison of all data removal services, only a handful of the most popular ones).
-
-That said, I can personally attest that manual data removal is a tedious and lengthy process, involving lots of time to find your data, request removal, and following up to see if it was removed (which of course necessitates a lot of accurate record-keeping and time to follow up on all this). As such, I don't believe it's realistic to ask everyone to manually handle their data removal.
-
-A third solution is a hybrid: use automatic data removal to handle the majority of the work, then do regular manual follow-ups to catch any stuff that was missed.
+There are two main ways to go about removing your data from people search sites: the automated way, and the manual way.
 
 ### Automatic Data Removal
 
-Below I have listed several data removal sites who I believe are worth consideration. Be sure to investigate what data they remove and how often to make sure it fits your needs.
+An automated data removal service is a service that charges a subscription fee and in return handles takedown requests on your behalf.
 
-Unlike most other pages on this website, I actually do list these services in order of recommendation. Based on the previously-mentioned research, EasyOptOuts is the best "bang for your buck" with a 65% success rate and only $20/year. Optery is slightly more effective (68%), but significantly more expensive.
+[Research from Consumer Reports](https://arstechnica.com/gadgets/2024/08/its-not-worth-paying-to-be-removed-from-people-finder-sites-study-says/) has shown that the effectiveness of these services varies wildly. The worst services removed only 4% of data after 4 months while the best removed 68%. However, they also found that manual removal only had an average 70% success rate - and you have to keep doing it yourself. Manual data removal is an incredibly tedious and time-consuming process. Therefore, I believe that **for most people an effective data removal service is good enough.** It's extremely worth the money to outsource this problem, assuming the service actually works.
 
-For the sake of offering more options, I also suggest DuckDuckGo Privacy Pro. Please note that they were not included in Consumer Reports' research and at this time, I am manually investigating their efficacy. I will be updating this site once I have more solid results to compare with.
+Based on Consumer Reports' research, **EasyOptOuts is the best "bang for your buck"** with a 65% success rate and only $20/year. Optery is slightly more effective (68%) but significantly more expensive ($250/year).
+
+<p class="text-center my-2 text-sm text-primary-contrast/60 dark:text-primary-dark-contrast/60">Read about <a href="/criteria#data-removal-services">how these were selected</a></p>
 
 <LinkGrid items={removal} />
 
+We're also starting to see a new type of tool emerge: the _[local](/glossary#local)_ data removal tool. These services handle the entire data removal process automatically, but on-device rather than using the provider's service. For those who are skeptical about handing over all your sensitive data to a company, these might be a good middle-ground.
+
+<LinkGrid items={local} />
+
 ### Manual Data Removal
 
-For manual removal, there are a number of resources. Michael Bazzell offers a [free workbook](https://inteltechniques.com/links.html), and Yael Grauer offers the [Big Ass Data Broker Opt-Out List](https://github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List) that you can use to help scrub this information. These resources contain reasonably comprehensive lists of known people search sites, data brokers, and ways to opt out as well as other resources for finding and removing data and keeping it removed. These lists are not and cannot ever be truly, 100% complete. New sites are popping up constantly. [Optery](https://www.optery.com/opt-out-guides/), [DeleteMe](https://joindeleteme.com/blog/opt-out-guides/) and [MyDataRemoval](https://www.mydataremoval.com/diy-guide/) also offer their own opt-out guides you can add as a resource.
+Those with higher [threat models](/guides/prologue/threat-model) may wish to do manual data removal.
+- You can catch niche sites that automated services miss.
+- You can verify that the data was taken down.
+- If the data wasn't taken down, you can decide what to do next.
+- Some sites won't respect automated opt outs and require you to do it anyways.
 
-In addition to targeting people search sites, I also recommend using Google (or another effective search engine) to search for your name, phone number, email address, and/or phyiscal address in quotes. The more data you remove, the more the old, forgotten, and niche stuff will rise to the surface. This may include forgotten social media posts, accounts, or new, smaller public data sites.
+If you decide to go this route, there are several great resources.
+- Michael Bazzell offers a **[free workbook](https://inteltechniques.com/workbook)** that walks you through the entire process.
+- Yael Grauer (of Consumer Reports) maintains the **[Big Ass Data Broker Opt-Out List](https://github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List)**. This lists known active people search sites and the removal procedures.
+- **[Optery](https://www.optery.com/opt-out-guides/), [DeleteMe](https://joindeleteme.com/blog/opt-out-guides/), and [MyDataRemoval](https://www.mydataremoval.com/diy-guide/)** also offer their own opt-out guides you can cross-reference.
 
-Another potential strategy is to combine several services. Optery offers a free tier that will scan for your data and tell you where they found it and how to remove it, but you'll have to take the steps to do so yourself. Google also offers a similar service for free via their "[Results About You](https://blog.google/products/search/a-new-search-tool-to-help-control-your-online-presence/)" tool. These can be combined with a paid service to provide multiple layers of defense, or can simply be used to help you manually stay on top of new data as it pops up. You could also try creating a Google Alert for your personal information, however I've never had much success with Google Alerts for anything, personally.
+These resources should cover nearly all known data brokers, but nothing can ever be truly, 100% complete. New sites are popping up constantly. Data removal is a constant cat-and-mouse game.
 
-Another tool that may be useful to readers is [Permission Slip](https://www.permissionslipcr.com/) from Consumer Reports. This tool purports to help users see what companies are collecting data on them, request removal, and delete various online accounts from within a single app.
+### Free Resources
 
-As of 2026, California residents also have access to the [Delete Request and Opt-out Platform (DROP)](https://privacy.ca.gov/drop/). It doesn't legally take effect until August 1, however residents can start submitting requests now.
+**Google's "[Results About You](https://blog.google/products/search/a-new-search-tool-to-help-control-your-online-presence/)"** will alert you if your data shows up in a search result. You still have to remove the data from the website they found, but as a fallback they can hide the listing if the website refuses to remove the data.
 
-### Other Data
+**[Permission Slip](https://www.permissionslipcr.com/)** (from Consumer Reports) helps you see what companies are collecting data about you. You can then request removal and delete various other online accounts in one easy place.
 
-One service not covered by traditional opt-out services is facial recognition. The best publicly-available service I have found for facial recognition services is [PimEyes](https://pimeyes.com/). All other alleged public facial recognition search engines are basically just glorified reverse-image search and I haven't found them to be effective. PimEyes offers a subscription service that lets you know when new photos of you surface, the idea being to know when photos you don't want are made available and thus to have them removed. However, in my case, I found several websites who were not responsive to takedown requests, so for some people it may be better to opt out of their service entirely. You can do that [here](https://pimeyes.com/en/opt-out-request-form).
+California residents can use the **[Delete Request and Opt-out Platform (DROP)](https://privacy.ca.gov/drop/).** This legally requires data brokers to delete your data if you're a California resident.
 
-For content, [Cyd](https://cyd.social/) is a great choice. It's free, open source, and made by a well-reputed and trusted member of the cybersecurity community (Micah Lee), but at this time it only works on Twitter. For other social media services, [Redact](https://redact.dev?affiliateCode=NN7BBTMIBM) is the best solution I've found so far. It runs locally on your device and can be used to purge user-generated content - such as likes, comments, posts, etc - on a number of popular services like Reddit, Tinder, Facebook, Discord, and more. While the other services listed above focus on removing your name, physical address, phone number, and more from people search sites, Cyd and Redact focus on removing the content you posted. This is valuable because the longer you use a specific account, the more likely you are to have accidentally posted something revealing. It is not unusual for malicious actors to take the time to scroll your old content (when they find it) to check for any slip-ups like these. Thus, I encourage the use of services like these (if you have vetted and trust them) to help remove old content and protect yourself even further.
+A commonly underrated tactic is the layered approach. For example: You could use EasyOptOuts to automatically remove most of the data, then Google's "Results About You" for any stragglers. (Optery also offers a free scan tool if you want to avoid Google.)
+
+## Facial Recognition
+
+One privacy threat not covered by traditional opt-out services is facial recognition. It's now possible to take a photo of someone and run it through a search engine specifically designed for faces to find any photos of them online. This could even include photos you didn't know you were in. Author [Kashmir Hill](https://bookshop.org/a/128550/9780593448571) wrote about how one such service captured her walking by in the background of a total stranger's photo. The photo was years old, but the search engine still recognized her.
+
+Facial recognition search sites are distinctly different from things like reverse image search. Most reverse image search tools promise not to use facial recognition. The most well known facial recognition service is **Clearview AI**. Clearview AI only sells to governments and law enforcement, so you can't see what images they have of you. You can request an opt out anyway, if you live in a place that legally requires them to honor it:
+
+<LinkCard url="https://www.clearview.ai/privacy-and-requests" />
+
+The best public facial recognition site I've found is **[PimEyes](https://pimeyes.com/)**. PimEyes offers a subscription that lets you know when new photos of you appear. The idea is to know when photos you don't want pop up and request to have them removed. However, I've found many websites ignore takedown requests. In my case, it was better to opt out of their service entirely. You can do that here:
+
+<LinkCard url="https://pimeyes.com/en/opt-out-request-form" />
+
+## User-Generated Content
+
+User-generated content (UGC) is the stuff you post: status updates, photos, forum posts, etc. I highly recommend removing old UGC. If you've been actively posting from the same account for a while, it's very likely you've revealed something without realizing it. It's normal for doxers and stalkers to scroll through your old content to look for these forgotten nuggets.
+
+**[Cyd](https://cyd.social/) is a great choice for Twitter and Bluesky.** It's free, open source, and made by a trusted member of the cybersecurity community (Micah Lee).
+
+**For other services, Redact is the best solution I've found so far**. This is the same Redact I listed above. It runs locally on your device and covers a [number of popular services](https://redact.dev/services) like Reddit, Tinder, Facebook, Discord, and more.
+
+<LinkCard url="https://redact.dev?affiliateCode=NN7BBTMIBM" />
 
 ## Keeping the Data Gone
 
-It's important to note that whichever method you use to remove your data, it will just come back unless you cut off the flow of information at the sources. There are a number of ways to tackle this, and they range from complicated to illegal. As such, I want to again remind you that I am not encouraging you to use these techniques to defraud anyone. Pay attention to your finances, pay your bills, and obey the law. Also remember that I am not a lawyer. You should consult with an attorney (specifically an estate-planning attorney, in most cases) to ensure you comply with local regulations and to make sure you're really getting the protections you're looking for.
+The reason data removal tools are a subscription is because the data will keep coming back. The data brokers and people search sites are collecting all that information from somewhere else. To get it to stop coming back, you need to remove it from the source.
 
-**Obscuring your home address is not difficult, but require a lot of work and determination.** The first option for housing is to rent from an individual landlord and ask them to keep all the utilities in their name. This is an unusual request, so expect to be met with resistance. You'll have better luck if you offer all or a large chunk of the rent up front or if you agree to pay a premium. You could also try a white lie, saying that you have an abusive ex or stalker in your past and you're trying to keep your name off public records. That might help sway them to your cause. As long as you can get them to trust that you're paying, they probably won't mind.
+Unfortunately, there are too many sources for me to name every single one and how to defeat it. But I'll try to name some of the most common ones.
 
-The second option for housing depends on whether you plan to buy or rent. If you plan to buy, buy your home in a trust and cite estate planning purposes as your reason. That way the trust will show up in public records but not your name. Michael Bazzell talks about this extensively in his [book](https://inteltechniques.com/book7.html).
+### Public Records
 
-If you plan to rent from a larger landlord who won't let you stay there "under the table," a shell corporation is typically the best approach. When seeking an apartment that will rent to a shell corporation, ask if they do "corporate rentals." **Be sure to do your research and check your local laws.** Most states require an LLC to publicly name an agent. For most people this won't be an issue, as this still creates a layer between your name and your home, however be aware that it is only one layer and may not deter a more advanced advesary. If you require additional protection, you could hire a lawyer and have them listed, protecting you by attorney-client privilege. Typically as long as you don't do any business or have any income as that shell corporation, you won't have to pay any taxes (though you may still have to file and may have to pay an annual fee depending on the state).
+The main source of all this data is public records. Where you live will affect what resources you have available to hide or remove this data.
 
-This is a complex subject but in most cases this is ideal for most people. Again, be sure to consult with a lawyer for a full idea of your options and available protections.
+- **Property records:** If you can afford it, try to buy a house in a [trust](https://lawwiselab.org/can-you-house-trust-how-it-works/). For rentals, you can create a shell company and make them the renter. Shell companies are legal, but may come with strict requirements. Consult a lawyer.
+- **Voter registration:** Some states allow you to opt out of having your voter record published online. This won't stop big data brokers who buy these records in bulk, but it will stop simple web scraping.
+- **Driver's license:** Many states sell driver's license data to data brokers. Some states allow for [nomad licenses](https://blog.savvynomad.io/easiest-states-get-drivers-license/) which allows an address you don't live at. Make sure to comply with the state's requirements.
 
-**If you have a home in a trust or LLC, utilities and vehicles are easier at that point.** If your threat level is low, you can just register them in the same name as the trust/LLC. For most people, this is adequate. If you need additional layers of protection, you can register your vehicle in a different trust/LLC. You could also do utilities in a separate trust/LLC but since the utilities will be servicing the home address, this is likely overkill in most situations. Your car insurance may cost a bit more if you use an LLC as opposed to a trust more due to being a "company vehicle" but sadly some of the more advanced privacy techniques require extra funds. For most people this may not be as vital as the home address and can be safely skipped altogether, but for those with more advanced threat models this should be considered.
+<Highlighting variant="warning">
 
-The final public record I'll mention here is DMV records. **It's becoming increasingly popuplar for state motor vehicle agencies to [sell](https://www.cpomagazine.com/data-privacy/state-dmvs-selling-personal-data-for-millions-of-dollars-in-profit/) drivers license information to data brokers** for an easy income stream, at which point that data can further make its way onto the internet. The best way to defend against this is a nomad driver's license, but again these are complicated and must comply with strict laws. According to Michael Bazzell, South Dakota is the best state for this, but even so this may not be an ideal strategy for many people. There are a lot of factors at play regarding the state you wish to reside in, and many states are doing away with this license. In my experience, the best strategy is contact your local DMV, claim that you are about to sell your home and take up a "[digital nomad](https://en.wikipedia.org/wiki/Digital_nomad)" lifestyle in the near future, and ask how you can still maintain your state license in that situation.
+**I am not a lawyer.** I am sharing my experiences and what I've read from other experts. If you are intrigued by this subject, I highly recommend you read _[Extreme Privacy](https://inteltechniques.com/book7.html)_ by Michael Bazzell and speak to an attorney in your area. Always comply with laws in your area.
 
-Finally, **those with advanced threat models may wish to consider getting an anonymous phone.** Certain companies will sell phone location data to anyone who asks, allowing a stalker with your phone number to easily track down your location history, including your home. Start by checking my [Mobile Habits](/guides/moderately-important/mobile-habits) page. Couple that advice with [disinformation](/guides/less-important/disinformation) when registering, and use [Voice-over-IP](/guides/less-important/voip) so nobody even knows what number to look for. Not everyone needs to take this advanced step, but if you're able to, I definitely encourage readers to be proactive.
+</Highlighting>
 
-**Note:** Be sure to couple these strategies with a PO Box or ghost address. All this hard work can be easily undone if you do things like have packages shipped to your home or use your real address for a mailing address. You should also make generous use of some of the other strategies I share on this website, particularly the use of [alias email addresses](/guides/moderately-important/email-aliasing/) and [Voice-over-IP](/guides/less-important/voip/) to help keep your email and phone number off these sites. You should also review my guides on [mobile devices](/guides/quick-start/mobile), which will help suggest settings you can change, apps you can remove or replace, and other strategies you can use to help prevent your data from being scraped and added to data broker profiles or end up on people search sites. Some additionally useful pages include my [miscellaneous online habits](/guides/less-important/misc/) page and my page on [IoT](/guides/less-important/iot/) devices (especially the section about vehicle data).
+### Commercial Transaction Data
 
-There are many, many more public records, social media sites, rewards cards, and other services and outlets that could leak your personal data, from marriage licenses to university records. I could dedicate an entire site just to this stuff alone. The goal of this particular page was not to be a comprehensive source, but rather just to get you thinking about this stuff. I recommend you consult Michael Bazzell's book or a lawyer for more information.
+- **Loyalty programs:** This can be used to your advantage. Sign up for a loyalty card using fake information like name and address. A fake profile likely exists already under the phone number [867-5309](https://youtu.be/6WTdTwcmxyo) (using your local area code). Multiple people using one loyalty account muddies up the data.
+- **Warranties and product registrations:** Sometimes these are useful to be informed about recalls. Other times, a receipt will suffice as proof of purchase.
+- **Magazine subscriptions and catalogs:** Less common these days, but still an easy win. Sign up to free magazines in your name at the wrong address, or use your address with the wrong name. Bonus points if they're magazines for hobbies you don't actually care about.
+- **Credit card transaction analysis:** See my [private payments](/guides/moderately-important/payments) page for more information.
+
+### Web, App, & Telecom Tracking
+
+- This entire site addresses both of these categories.
+
+### Self Disclosure
+
+- **Social media and profiles:** LinkedIn especially - employer, job title, education, often location, all self-published and scraped. Instagram/Facebook check-ins, Twitter bios.
+- **Quizzes, contests, sweepstakes, petitions:** To my knowledge, nobody has ever won the free car or cruise. See the [Cambridge Analytica scandal](https://en.wikipedia.org/wiki/Facebook%E2%80%93Cambridge_Analytica_data_scandal#Overview) as a real-world example.
+- **Public comments, forums, resumes posted on job boards:** Résumé databases are scraped extensively.
+
+If you're overwhelmed and looking for one place to start, I recommend a PO Box. These are often incredibly inexpensive - sometimes as little as $20/year - but if you're strict about using them, it can really pay off. One time, [LexisNexis](https://en.wikipedia.org/wiki/LexisNexis) thought my PO Box was my main address, even though I was renting in my real name at the time. I was using my PO Box so much that it generated more data and crowded out my real address.
+

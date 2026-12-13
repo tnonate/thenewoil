@@ -6,8 +6,6 @@ weight: 8
 draft: false
 ---
 
-import Highlighting from "@components/common/Highlighting.astro";
-
 # Recommended Mobile Settings
 **Note:** These are broad, "one-size-fits-most" recommendations to reduce data collection and improve security. You may have good reasons to use different settings than what I recommend here. Always prioritize your safety and consider your unique [threat model](/guides/prologue/threat-model/).
 <p class="text-center my-2 text-sm text-primary-contrast/60 dark:text-primary-dark-contrast/60">Any settings not explicitly mentioned are "personal preference" and present little or no privacy/security impact either way. · Read about <a href="/criteria#mobile-settings--apps">how these were selected</a></p>
@@ -21,7 +19,7 @@ _These settings are based on an emulated Google Pixel and assume that you have n
 - Google services > All services > Usage & diagnostics: Disabled
 - Google services > All services > Search, Assistant, & Voice > Privacy & Safety > Search customization: Disable
 - Google services > All services > Search, Assistant, & Voice > Privacy & Safety > Other settings > Discover: Disable
-- Google services > All services > Advanced Protection: Enable this if 1) you are signed into your Google account on your phone, and 2) you don't plan to use app side-loading or third-party app stores like F-Droid or Aurora (see the note at the end of this section)
+- Google services > All services > Advanced Protection: Enable this if 1) you are signed into your Google account on your phone, and 2) you don't plan to use app side-loading or third-party app stores (see [Advanced Mobile Device Hardening](/guides/moderately-important/advanced-mobile))
 
 **Network & internet**
 - Network & internet > Internet > Carrier settings > 2G network protection: Enabled
@@ -40,6 +38,7 @@ _These settings are based on an emulated Google Pixel and assume that you have n
 - Apps > All apps: Uninstall or disable any apps you don't use
 - Apps > Default apps: See [Securing Mobile: Replacement Apps](/guides/most-important/mobile-apps)
 - Apps > Cloud media app > None (or see [Securing Mobile: Replacement Apps](/guides/most-important/mobile-apps))
+- Apps > Private Space: Consider moving sensitive apps (such as banking or health) into Private Space - it has its own lock and can be hidden from the app drawer entirely
 
 **Notifications**
 - Notifications > App notifications > Disable entirely on any apps you don't need realtime notifications from (notifications can be used to [invade your privacy](https://www.eff.org/deeplinks/2026/04/how-push-notifications-can-betray-your-privacy-and-what-do-about-it))
@@ -75,12 +74,8 @@ _These settings are based on an emulated Google Pixel and assume that you have n
 
 **Location**
 - Location: Disable if you don't use it, otherwise review apps and disable permissions accordingly
-- Location > Location services: Disable all (emergency services will still be able to pull the information regardless if you call them)
+- Location > Location services: Disable all (this includes Wi-Fi scanning and Bluetooth scanning, which run even when those radios are turned off; emergency services will still be able to pull the information regardless if you call them)
 
-<Highlighting>
-- **_Note:_** _It's possible to use an Android device without signing into a Google account. This gives you more privacy. This must be done during device setup. You can use [F-Droid](https://f-droid.org/) to get many [open source](/guides/prologue/open-source) apps, and [Aurora Store](https://auroraoss.com) for the Play Store ones. Note that with Aurora you won't be able to use Google to process app-related payments such as subscriptions or one-time payments to download the app._
-- **_Note:_** _Android is capable of a number of powerful, privacy- and security-enhancing strategies that iOS is not. This includes the aforementioned "no account required" but also alternative app stores, sideloading, user profiles, and much more. For those using or considering an Android device, I strongly encourage you to check out Privacy Guide's [Android page](https://www.privacyguides.org/en/android/) to get an idea of some of the things your phone can do._
-</ Highlighting>
 ## iOS 26
 _These settings were verified on an iPhone SE (2nd Gen). Depending on your device model and OS version, your menus may look different or some settings may not exist._
 
@@ -140,12 +135,11 @@ _These settings were verified on an iPhone SE (2nd Gen). Depending on your devic
 - Notifications > Screen Sharing: Notifications Off
 - Notifications > Siri Suggestions > Allow Notifications: Off
 - Notifications > Notification Style: Disable notifications for apps that you don't need instant notifications from (notifications can be used to [invade your privacy](https://www.eff.org/deeplinks/2026/04/how-push-notifications-can-betray-your-privacy-and-what-do-about-it))
-- Notifications > Notification Style: Consider leaving "Tracking Notifications" enabled
 
 **Face/Touch ID & Passcode**
 - Touch/Face ID & Passcode > Stolen Device Protection: Enable
-- Touch/Face ID & Passcode > Turn Passcode On: [Strong password](/guides/most-important/passwords) preferred, followed by 6-digit PIN.
-- Touch/Face ID & Passcode > A fingerprint is acceptable if your device allows it. Face ID should be avoided.
+- Touch/Face ID & Passcode > Turn Passcode On: [Strong password](/guides/most-important/passwords) preferred, followed by 6-digit PIN
+- Touch/Face ID & Passcode > Fingerprint/Face ID acceptable if coupled with a strong password or PIN
 - Touch/Face ID & Passcode > Require Passcode: Immediately
 - Touch/Face ID & Passcode > Allow Access When Locked: the fewer the better
 - Touch/Face ID & Passcode > Erase Data: Enabled (**Beware of this setting, make sure you understand it**)
@@ -162,7 +156,6 @@ _These settings were verified on an iPhone SE (2nd Gen). Depending on your devic
 - Privacy & Security > App Privacy Report: Enabled
 - Privacy & Security > Wired Accessories: Automatically Allow When Unlocked
 - Privacy & Security > Background Security Improvements > Automatically Install: Enabled
-- Privacy & Security > Stolen Device Protection > Stolen Device Protection: Enable
 - Privacy & Security > Lockdown Mode: On (This will [disable](https://support.apple.com/en-us/HT212650) a significant number of features, however if you are able to live without them, it will help protect other users who need this feature from being [easily identified](https://www.techspot.com/news/95767-apple-upcoming-lockdown-mode-make-devices-easier-fingerprint.html).)
 
 **Apps**
@@ -170,11 +163,12 @@ _These settings were verified on an iPhone SE (2nd Gen). Depending on your devic
 - Apps > Default Apps > Messaging: [Encrypted messaging provider of your choice](/guides/moderately-important/messaging)
 - Apps > Default Apps > Browser App: [Brave](https://apps.apple.com/us/app/brave-private-browser/id1052879175), [Firefox Focus](https://www.mozilla.org/en-US/firefox/browsers/mobile/focus/), or [hardened Safari](https://www.privacyguides.org/en/mobile-browsers/#safari).
 - Apps > Default Apps > Passwords & Codes: [Password manager of your choice](/guides/most-important/passwords/)
+- Apps > Mail > Privacy Protection > Protect Mail Activity: Enabled (only matters if you use the built-in Mail app)
 - Apps > App Store > Personalized Recommendations: Off
 - Apps > Messages > Share Name and Photo > Share Automatically: Contacts Only
 - Apps > Messages > Shared with You: Disabled
 - Apps > Messages > Filter Unknown Senders: Enabled
-- Apps > Messages > Keep Messages: 30 Days
+- Apps > Messages > Keep Messages: 30 Days (messages older than this are permanently deleted)
 - Apps > Messages > Send Read Receipts: Off
 - Apps > Phone > Silence unknown callers: On
 - Apps > Maps > Share ETA: Disabled
@@ -188,6 +182,12 @@ _These settings were verified on an iPhone SE (2nd Gen). Depending on your devic
 - Apps > Photos > Enhanced Visual Search: Off
 - Apps > Safari > See Privacy Guides' [Safari page](https://www.privacyguides.org/en/mobile-browsers/#safari) if you plan to use Safari
 - Apps > Translate: On-Device Mode: On
+- Apps > Journal > Journaling Suggestions: Off
+
+**Apple Intelligence & Siri** (only on supported devices)
+- Apple Intelligence & Siri > Use ChatGPT: Off
+- Apple Intelligence & Siri > Siri Suggestions & Privacy > Learn from this Application: Disable for apps you consider sensitive
+- _Note:_ _These settings are absent on the iPhone SE (2nd Gen) used for verification and are based on third-party iOS 26 references - confirm the menu paths on a supported device._
 
 **Screen Time & Game Center**
 - Game Center: Disable

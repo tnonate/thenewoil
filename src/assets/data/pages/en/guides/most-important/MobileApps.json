@@ -1,5 +1,8 @@
 {
-  "criterias": ["Alternatives", "Reason"],
+  "criterias": [
+    "Alternatives",
+    "Reason"
+  ],
   "tools": {
     "calendar": {
       "name": "Calendar",
@@ -11,6 +14,17 @@
         ],
         "Reason": [
           "Your calendar contains all your plans and locations: upcoming dates, shifts at work, events you plan to attend, and more. Using an encrypted calendar can help protect that information from Google, Apple or other third parties."
+        ]
+      }
+    },
+    "authenticator": {
+      "name": "Authenticator",
+      "values": {
+        "Alternatives": [
+          "[Authenticator app of your choice](/guides/most-important/mfa)"
+        ],
+        "Reason": [
+          "Google Authenticator ties your codes to your Google account by default. Please see the \"[Multifactor Authentication](/guides/most-important/mfa)\" page for more information on this subject."
         ]
       }
     },
@@ -38,6 +52,18 @@
         "Reason": [
           "Phone firewalls stop apps from contacting unnecessary servers, such as ads and analytics. Most phones don't include one by default.",
           "**Note:** You cannot use a VPN and Firewall/Content Blocker at the same time. I recommend using a VPN as your first choice if it fits your [threat model](/guides/prologue/threat-model)."
+        ]
+      }
+    },
+    "keyboard": {
+      "name": "Keyboard",
+      "values": {
+        "Alternatives": [
+          "Android: [FUTO Keyboard](https://keyboard.futo.org/) (currently considered a beta product)",
+          "iOS: No good alternative - the stock keyboard (with Dictation off) is the best option"
+        ],
+        "Reason": [
+          "Your keyboard sees everything you type: messages, searches, and even passwords that aren't autofilled. FUTO Keyboard is open source, works fully offline, and has smart autocorrect and swipe typing. On iOS there is no true open-source keyboard, so the stock keyboard with Dictation disabled (see the [recommended settings](/guides/most-important/mobile-settings)) is the best available option."
         ]
       }
     },
@@ -116,6 +142,19 @@
         ],
         "Reason": [
           "While apps have mostly replaced the browser on mobile, some things are still done through the browser. While less revealing compared to other phone apps, your browser usage still reveals a lot of data about you and should be minimized."
+        ]
+      }
+    },
+    "dialer": {
+      "name": "Phone, Contacts, & Messaging (SMS)",
+      "values": {
+        "Alternatives": [
+          "Android: [Fossify Phone](https://www.fossify.org/), [Fossify Contacts](https://www.fossify.org/), and [Fossify Messages](https://www.fossify.org/)",
+          "iOS: No replacement is possible for these apps"
+        ],
+        "Reason": [
+          "Google's Phone, Contacts, and Messages apps can upload your contacts and call data to Google's servers. The Fossify apps are open source, collect nothing, and most have no internet permission at all.",
+          "**Note:** Fossify Messages does not support RCS, and your contacts will not sync without a separate tool such as DAVx5. If those trade-offs don't work for you, it's okay to keep the stock apps - see your [threat model](/guides/prologue/threat-model)."
         ]
       }
     },

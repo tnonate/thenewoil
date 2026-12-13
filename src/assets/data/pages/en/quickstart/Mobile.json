@@ -15,8 +15,8 @@
     "link": "/guides/most-important/mobile-apps/"
   },
   {
-    "title": "Mobile Habits",
-    "description": "This page covers habits you can change to make your phone as private as possible like installing fewer apps, using third-party app stores, and more.",
-    "link": "/guides/moderately-important/mobile-habits/"
+    "title": "Advanced Hardening",
+    "description": "This page covers advanced habits and tools to make your phone as private as possible like digital minimalism, privacy-focused carriers, third-party app stores, and more.",
+    "link": "/guides/moderately-important/advanced-mobile/"
   }
 ]

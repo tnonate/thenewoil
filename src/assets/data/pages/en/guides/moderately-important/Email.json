@@ -1,21 +1,23 @@
 {
   "protonmail": {
-    "name": "ProtonMail",
+    "name": "Proton Mail",
     "logo": "/images/logos/protonmail.png",
-    "logo_alt": "Protonmail Logo",
+    "logo_alt": "Proton Mail Logo",
     "link": "https://go.getproton.me/aff_c?offer_id=7&aff_id=2187",
     "use_cases": [
-      "Best for people who want an ecosystem since it includes cloud storage, calendar, VPN, and more",
-      "Best for power users who want PGP support so non-Proton users can initiate secure conversations with you"
+      "Best for people who want an ecosystem - it includes cloud storage, calendar, VPN, and more",
+      "Best for power users who want PGP support"
     ],
     "pros": [
-      "[Recently audited](https://protonmail.com/blog/security-audit/)",
-      "Based on PGP",
-      "Offers a free tier",
-      "Includes a calendar, cloud storage, password manager, VPN, authenticator, and Bitcoin wallet with all plans",
+      "Interoperable with PGP",
+      "Includes a calendar, cloud storage, password manager, VPN, authenticator, and more",
       "Import/export emails available"
     ],
-    "cons": []
+    "cons": [
+      "Proton's apps often lack _[feature parity](/glossary#feature-parity)_, even with each other",
+      "Standard email apps (Outlook, Thunderbird, Apple Mail) require the paid Proton Bridge add-on",
+      "Free accounts are deleted after 12 months of inactivity"
+    ]
   },
   "tuta": {
     "name": "Tuta",
@@ -23,14 +25,17 @@
     "logo_alt": "Tuta Logo",
     "link": "https://tuta.com/?t-src=the-new-oil",
     "use_cases": [
-      "Best for users who desire maximum security with their email since Tuta encrypts things above beyond standard PGP"
+      "Best for users who desire maximum privacy and security"
     ],
     "pros": [
-      "[Recently audited](https://tuta.com/blog/posts/desktop-clients-tutanota/)",
-      "Offers a free tier",
       "Includes a calendar with all plans",
-      "Export emails available (individual emails only)"
+      "Post-quantum encryption [deployed](https://tuta.com/blog/post-quantum-cryptography)",
+      "Encrypts [additional metadata](https://tuta.com/encryption) that [Proton doesn't](https://proton.me/support/what-is-encrypted-within-protonmail)"
     ],
-    "cons": ["No PGP support", "Import emails in beta for paid plans only"]
+    "cons": [
+      "Not interoperable with PGP",
+      "Importing old emails requires the desktop app and a paid plan (export is free)",
+      "Free accounts are deleted after 6 months of inactivity"
+    ]
   }
 }

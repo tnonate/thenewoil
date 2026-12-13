@@ -21,7 +21,7 @@ draft: false
 - [Mobile Settings & Apps](#mobile-settings--apps)
 - [Multifactor Authentication](#multifactor-authentication)
 - [Password Managers](#password-managers)
-- [Payment Masking](#payment-masking)
+- [Private Payments](#private-payments)
 - [Search Engines](#search-engines)
 - [Social Media & Front Ends](#social-media--front-ends)
 - [Voice-over-IP (VoIP)](#voice-over-ip-voip)
@@ -31,19 +31,26 @@ draft: false
 ## Definitions
 _Because many words and phrases can be subjective, we have clarified some of our usage here to avoid confusion._
 
-- **Actively maintained** - A developer (or development team) who is regularly updating and improving the project, and who engages with user feedback such as bug reports, feature requests, etc. We do not impose specific timelines on this as different projects require different update frequencies and different development teams have different resources available.
+- **Actively maintained** - The developer or development team demonstrates ongoing stewardship of the project. This is assessed by signals of responsiveness rather than release frequency, which varies appropriately with a project's maturity and scope. Signals include:
+  - Security and critical bugs affecting most users are addressed or publicly acknowledged within a reasonable window (weeks, not quarters), with overdue, security-relevant issues publicly visible on the issue tracker being an automatic concern.
+  - Releases occur at a cadence appropriate to the product's stage: active development for young or beta products, maintenance releases for mature ones. A project claiming beta status must show beta-level activity.
+  - Current major platform requirements are supported (current OS versions, store policies, security patch baselines). A product broken on current platforms is unmaintained regardless of release notes.
+  - There is a public channel (issue tracker, forum, changelog) where users report problems, and the team visibly engages with substantive reports.
+  - The project has not communicated or signaled abandonment, suspension, or a waitlist-only state without a stated timeline.
 
-- **All operating systems** - Debian, Fedora, Mac, Windows, Android, and iOS.
+- **All operating systems** - macOS, Windows, a major Linux distribution (with support for both Debian-family and Fedora-family systems - native .deb and .rpm, Flatpak, Snap, or official builds count), Android, and iOS.
 
 - **Anonymous sign up** - Sign up does not require possibly identifying information such as a SIM phone number, real name, or credit card. VoIP numbers, alias addresses, virtual cards, and cryptocurrency are acceptable for this purpose.
 
-- **Big Tech** - Large technology companies that engage in privacy-averse practices, such as collecting more data than necessary, selling targeting ad space, and more. Companies include but are not limited to Google, Amazon, Facebook, Apple, Microsoft, Discord, Snapchat, TikTok, etc.
+- **Big Tech** - Large technology companies that engage in privacy-averse practices, such as collecting more data than necessary, selling targeted ad space, and more. Companies include but are not limited to Google, Amazon, Facebook, Apple, Microsoft, Discord, Snapchat, TikTok, etc.
 
 - **Ephemeral messaging** - The ability to set messages to automatically delete from your device (and usually recipient devices) after a certain period of time.
 
+- **Free tier** - A permanently available no-cost plan (not a time-limited trial) that is usable for the category's core purpose. Projects that are entirely free and have no paid tier (e.g., donation-funded or volunteer-maintained tools such as uBlock Origin) qualify as-is. Services with a paid model must keep the free tier maintained alongside it; a free tier that is crippled to the point of being unusable for the core purpose does not qualify.
+
 - **Metadata resistant** - The service has taken significant steps to reduce the amount of metadata that can be collected by an inside actor, legal order, or adversary who intercepts traffic in a default state (that is, without exploiting any additional zero days, vulnerabilities, or other significant efforts outside the typical operation of the service). This could include (but is not limited to) things like using multi-hop architecture to hide the sender's IP address or not logging message history.
 
-- **Recently audited** - Code was examined by a qualified, independent, third-party auditor within the last 5 years and results were publicly released in a complete, comprehensible form.
+- **Recently audited** - Code was examined by a qualified, independent, third-party auditor within the last 5 years and results were publicly released in a complete, comprehensible form. The published report must state its scope, and the scope must cover the components material to the service's privacy and security claims (e.g., for an email provider: message storage, key handling, and the client — not merely the signup flow). An audit whose scope materially excludes the core product does not qualify.
 
 - **Source available** - The overwhelming majority of the source code is available for review by anyone to audit, suggest improvements, or report vulnerabilities. Any proprietary bits should be kept to a minimum and should have a valid reason for keeping them proprietary, such as licensing requirements of the code being used or for security reasons.
 ---
@@ -51,16 +58,26 @@ _Because many words and phrases can be subjective, we have clarified some of our
 ## Universal Requirements
 _Every service we recommend must meet at least the following criteria:_
 
-- Must be actively maintained.
-- Must be available on all operating systems (where applicable). Web apps acceptable for desktop, though not preferred.
-- Mobile apps must be available through the Google Play and/or Apple App stores. F-Droid and/or APKs preferred for Android devices.
-- Recommendations must be source available (at least on the client side) unless few or no such alternatives exist.
-- Proprietary recommendations must have an established history or assurance of respecting user privacy and data sovereignty, or must offer significant features not found in their source available counterparts that would be beneficial for a typical [threat model](/guides/prologue/threat-model).
+- Must be [actively maintained](#actively-maintained).
+- Must be available on all operating systems. This can be grouped by desktop & mobile. In other words: apps don't have to be on desktop if they're mobile-only, and desktop apps don't have to be on mobile if it doesn't make sense. Web apps acceptable for desktop, though not preferred.
+- Mobile apps must be available through the Google Play and Apple App stores. Alternate distribution methods (F-Droid, .apk) preferred.
+- Proprietary recommendations must have an established history or assurance of respecting user privacy and data sovereignty, or must offer significant features not found in their source available counterparts that would be beneficial for a typical [threat model](/guides/prologue/threat-model). Assurance means at least one of:
+  - a recently audited product,
+  - published transparency reports covering at least the last 2 years, or
+  - a privacy policy materially unchanged and uncompromised over 2+ years.
 - Services should be accessible to individual end-users. Services like realtime messaging, password managers, or email often have a B2B component. This is fine, but they must also have a consumer-facing arm for individual end users to easily join and use the service.
-- A service's primary business model must not be advertising.
+- A service's primary business model must not be advertising that profiles, tracks, or personalizes based on user data. Non-personalized, contextual-only advertising is acceptable only if the ad system
+  1. performs no server-side profiling or click-identity logging,
+  2. discloses ad network partners publicly, and
+  3. does not share user data with advertising partners (consistent with the criterion below).
+  - Products whose ad components are fully opt-in and disabled by default satisfy this automatically.
 - The service's privacy policy must not authorize sharing user data generated by or entrusted to the service with advertising or profiling partners.
     - Website analytics are exempt, though we strongly prefer privacy-respecting options like Plausible or Umami.
-- Must be at least 2 years old. Exceptions can be made if the parent company is established and considered trusthworthy.
+- Must be at least 2 years old. Exception: a product younger than 2 years may be recommended if its parent company
+    - has operated the parent product for 5+ years
+    - has no documented record of deceptive privacy practices, negligent breaches of user data, or regulatory action for privacy violations, and
+    - maintains published transparency reporting or equivalent accountability. The exception applies to the specific product's assessment and is noted where used.
+- Users must be able to delete their account and associated user data themselves, without contacting support, through a documented self-service mechanism. Services that hold no user accounts or server-side user profiles pass by design.
 ---
 
 _The following are specific criteria (and exceptions) for specific categories._
@@ -76,12 +93,14 @@ _The following are specific criteria (and exceptions) for specific categories._
 ### Local (offline) tools
 
 - Must function with no internet connection.
+- [Clients](/glossary#client) must be [source available](/guides/prologue/open-source).
 
 ## Backup & Cloud Storage
 
 - Must be zero access (encryption and decryption must occur entirely client-side; the provider never possesses plaintext keys or content).
 - Must encrypt file contents, metadata, and filenames.
 - Must offer a free plan.
+- [Clients](/glossary#client) must be [source available](/guides/prologue/open-source).
 
 ## Browser Extensions
 
@@ -109,6 +128,8 @@ _The following are specific criteria (and exceptions) for specific categories._
 - Must allow users to initiate a new email conversation from an alias.
 - Must allow users to create a realistically large number of aliases (at least hundreds).
 - Must offer a web portal to manage the account and aliases.
+- [Clients](/glossary#client) must be [source available](/guides/prologue/open-source).
+- The service itself must be [source available](/guides/prologue/open-source) and preferably self-hostable.
 
 ## Encrypted Messaging
 
@@ -116,6 +137,10 @@ _The following are specific criteria (and exceptions) for specific categories._
 
 - Must support zero-access encryption at rest by default.
 - Must support custom domains.
+- Decryption must happen client-side, not server-side.
+- Must be [recently audited](#recently-audited).
+- [Clients](/glossary#client) must be [source available](/guides/prologue/open-source).
+- Must have a [free tier](#free-tier).
 
 ### Realtime Messengers
 
@@ -123,6 +148,10 @@ _The following are specific criteria (and exceptions) for specific categories._
 - Ability to export messages.
 - Must support ephemeral messaging.
 - Must be metadata-resistant.
+- [Clients](/glossary#client) must be [source available](/guides/prologue/open-source).
+- Must be [recently audited](#recently-audited).
+- Must be available on [all operating systems](#all-operating-systems).
+- Must support one-to-one voice & video calls (group support preferred).
 
 ## Links & Resources
 
@@ -133,22 +162,37 @@ _The following are specific criteria (and exceptions) for specific categories._
 
 - Recommended settings changes must reduce the amount of data submitted to the device manufacturer, cell carrier, and/or app developers and/or must improve device security against common threats.
 - Recommended settings changes must not break functionality.
-- Replacement apps must collect no more data than required for function.
+- Recommended apps must collect no more data than required for function.
+- Recommended apps must be [source available](/guides/prologue/open-source).
 
 ## Multifactor Authentication
 
 - Must not require an account to use.
 - Must offer the ability to export seeds (TOTP only).
+- [Clients](/glossary#client) must be [source available](/guides/prologue/open-source).
+- [Clients](/glossary#client) must be available on [F-Droid](https://f-droid.org/) or the developer's own F-Droid repository.
 
 ## Password Managers
 
 - Stateless password managers are not permitted.
 - Must support creating, storing, importing, and exporting passkeys.
 - Must offer tools to help identify potential password vulnerabilities such as weak, reused, or breached passwords.
+- Must be [recently audited](#recently-audited).
+- [Clients](/glossary#client) must be [source available](/guides/prologue/open-source).
+- [Clients](/glossary#client) must be available on [F-Droid](https://f-droid.org/) or the developer's own F-Droid repository.
 
-## Payment Masking
+## Private Payments
 
 - Must allow the creation of at least one credit or debit card that allows the user's real banking information to be protected against card skimming or theft.
+
+### Cryptocurrency
+
+- The protocol must hide the sender, recipient, and transaction amount from public view on the blockchain.
+- Privacy must be the default path for a typical user. Either all transactions are private by default, or the official wallet steers users to private transactions by default, and using a transparent transaction requires deliberate action.
+- The privacy technology must be peer-reviewed, and the project must be actively maintained with no publicly known, unpatched weaknesses in the privacy path.
+- The privacy mechanism must have a substantial, active anonymity set — a niche opt-in pool doesn't count.
+- Must be practically obtainable: acquirable from at least one reputable path without disclosing more identity than law requires (a major exchange, a decentralized swap, or an established no-KYC exchange).
+- Must have a realistic path to spend or convert: merchant acceptance, gift-card off-ramps, or liquid conversion to something spendable.
 
 ## Search Engines
 
@@ -186,9 +230,11 @@ _The following are specific criteria (and exceptions) for specific categories._
 - Must offer at least one form of anonymous payment (cash, Monero, or ZCash).
 - First-party apps required.
 - Must support WireGuard. Any alternative post-quantum cryptography must be justified and vetted.
+- [Clients](/glossary#client) must be [source available](/guides/prologue/open-source).
 
 ## Web Browsers
 
 - Must be capable of auto-update.
 - Must have default settings that attempt to protect user privacy.
-- Must not break functionality.
+- Must not cause major breakage on commonly-used websites.
+- Must be [source available](/guides/prologue/open-source).

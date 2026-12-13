@@ -46,5 +46,89 @@
     "host": "thenewoil.org",
     "title": "The New Oil | What is Threat Modeling?",
     "fetchedAt": "2026-12-08T01:47:01.645Z"
+  },
+  "https://silverblue.fedoraproject.org/": {
+    "url": "https://silverblue.fedoraproject.org/",
+    "host": "silverblue.fedoraproject.org",
+    "title": "Fedora Silverblue",
+    "description": "An atomic variant looks, feels, and behaves just like a regular desktop operating system, but your updates are delivered as full images of a working system. This makes every installation identical to every other, and it will never change while in use. What",
+    "image": "a78fc895655a1ae1d1ecbe3a1308f4c0a451c315.png",
+    "fetchedAt": "2026-12-09T22:12:16.128Z"
+  },
+  "https://system76.com/pop": {
+    "url": "https://system76.com/pop",
+    "host": "system76.com",
+    "title": "Pop!_OS Linux Operating System | Secure, Customizable & Productive",
+    "description": "Explore Pop!_OS, a Linux operating system built for productivity, customization, security, and software compatibility. Free to download from System76.",
+    "fetchedAt": "2026-12-09T22:12:17.388Z"
+  },
+  "https://www.youtube.com/@thelinuxexp": {
+    "url": "https://www.youtube.com/@thelinuxexp",
+    "host": "www.youtube.com",
+    "title": "The Linux Experiment",
+    "description": "Making Linux accessible: no techno babble, no super technical content. Just Linux desktop news, simple tutorials, application spotlights, and opinion pieces trying to stay positive, without gatekeeping.\nI also often reach out to the community to get feedback and poll results, so ",
+    "image": "4f1a29308386e4c9f6fd41e9956b8893fab0f2ab.jpg",
+    "fetchedAt": "2026-12-09T22:12:19.012Z"
+  },
+  "https://distrosea.com/": {
+    "url": "https://distrosea.com/",
+    "host": "distrosea.com",
+    "title": "Test Linux distros online - DistroSea",
+    "description": "Instantly test run Linux distros online in the cloud for free, right from your web browser. No installation or live boot required.",
+    "image": "20549876f5751693ecc59ea6c72d5264ce4f07ca.png",
+    "fetchedAt": "2026-12-09T22:12:20.264Z"
+  },
+  "https://proton.me/blog/mac-vs-pc-privacy": {
+    "url": "https://proton.me/blog/mac-vs-pc-privacy",
+    "host": "proton.me",
+    "title": "Mac vs. PC: Which is better for privacy? | Proton",
+    "description": "Compare Mac and PC privacy across data collection, cloud services, government requests, encryption, privacy settings, and everyday control.",
+    "fetchedAt": "2026-12-09T22:12:22.101Z"
+  },
+  "https://www.privacyguides.org/en/android/": {
+    "url": "https://www.privacyguides.org/en/android/",
+    "host": "www.privacyguides.org",
+    "title": "Android - Privacy Guides",
+    "description": "Our advice for replacing privacy-invasive default Android features with private and secure alternatives.",
+    "fetchedAt": "2026-12-13T16:45:46.857Z"
+  },
+  "https://bookshop.org/a/128550/9780525536512": {
+    "url": "https://bookshop.org/a/128550/9780525536512",
+    "host": "bookshop.org",
+    "title": "Digital Minimalism — Cal Newport",
+    "description": "Choosing a focused life in a noisy world. The definitive starting point for intentional technology use.",
+    "image": "005e13cfb7c9427b259212f12db41363b7d77142.jpg",
+    "fetchedAt": "2026-12-13T00:00:00.000Z"
+  },
+  "https://www.clearview.ai/privacy-and-requests": {
+    "url": "https://www.clearview.ai/privacy-and-requests",
+    "host": "www.clearview.ai",
+    "title": "Privacy & Requests | Clearview AI",
+    "image": "700409de7f7799ff58e57c185aa99a343eda9330.jpg",
+    "fetchedAt": "2026-12-13T19:52:34.419Z"
+  },
+  "https://pimeyes.com/en/opt-out-request-form": {
+    "url": "https://pimeyes.com/en/opt-out-request-form",
+    "host": "pimeyes.com",
+    "title": "Opt-Out Request Form | PimEyes",
+    "description": "Delete your images from Pimeyes search results. Upload a photo, an anonymized ID scan, provide email, and we",
+    "image": "6a91a439a5e05c04835feab2a2bd418c738e7c9a.png",
+    "fetchedAt": "2026-12-13T19:52:35.757Z"
+  },
+  "https://redact.dev?affiliateCode=NN7BBTMIBM": {
+    "url": "https://redact.dev?affiliateCode=NN7BBTMIBM",
+    "host": "redact.dev",
+    "title": "Redact.dev - Mass Delete Posts and Opt Out from Data Brokers",
+    "description": "Works on 35+ platforms, including X, Discord, Reddit, Facebook and Instagram. Free plan available.",
+    "image": "f64b6028bf7a1760ed239adf82d86872f0cb86aa.jpg",
+    "fetchedAt": "2026-12-13T19:52:37.073Z"
+  },
+  "https://bookshop.org/a/128550/9780593448571": {
+    "url": "https://bookshop.org/a/128550/9780593448571",
+    "host": "bookshop.org",
+    "title": "Your Face Belongs to Us — Kashmir Hill",
+    "description": "The inside story of Clearview AI and the billion-dollar scheme to end privacy as we know it.",
+    "image": "bd97b1896dd49b2ea75ba8265df2e408573b803c.jpg",
+    "fetchedAt": "2026-12-13T00:00:00.000Z"
   }
 }

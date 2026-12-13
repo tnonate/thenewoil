@@ -36,6 +36,8 @@ Most internet traffic is "[encrypted in transit](https://www.darkreading.com/app
 
 This means that your data is encrypted when it leaves your device, but decrypted and stored once on the provider's server. **Decrypted data is visible to anyone who has access** to that server for any reason - including remote access. That includes employees authorized to access the server, but also *[rogue employees](/glossary#rogue-employee)* and cybercriminals who gain access.
 
+Encryption applies in more than one place, and it's worth knowing the terminology. **Encryption in transit** (described above) protects data moving between you and a service. **Encryption at rest** protects data sitting somewhere - on a provider's server, or on your own devices. Most modern phones and computers support device encryption, which scrambles everything on the drive so that a thief who steals your device can't read your files without your password. Both kinds matter, and ideally you want both.
+
 ## End-to-End Encryption (E2EE)
 
 **For maximum privacy and security, it's essential to use a specific type of encryption called “end-to-end encryption"**. (This is also sometimes called "e2ee," “zero-knowledge encryption”, "zero-access encryption," or "client-side encryption.") End-to-end encryption means that data is encrypted in transit from sender to receiver without being decrypted at the provider's servers on the way.
@@ -56,7 +58,7 @@ The simplest solution is to never lose your password. For more information, see 
 </Highlighting>
 
 ## Hashing
-**Hashing is a one-way encryption that cannot be reversed.** Hashing has many cybersecurity uses:
+**Hashing is a one-way mathematical function that scrambles data and cannot be reversed.** (Technically speaking, hashing is not encryption - there is no key and nothing to "decrypt" - but it's often discussed alongside it.) Hashing has many cybersecurity uses:
 - Passwords should be hashed before being stored so they can't be decrypted if the service suffers a *[data breach](/glossary#data-breach)*.
 - Hashes of programs can be generated to verify integrity (that the program was not modified or corrupted during download) before installation. (Most software does this automatically these days.)
 - Hashes of content can be used for automatic detection and file de-duplication.

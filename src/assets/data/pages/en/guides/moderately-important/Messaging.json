@@ -1,44 +1,43 @@
 {
-  "session": {
-    "name": "Session",
-    "logo": "/images/logos/session.png",
-    "logo_alt": "Session Logo",
-    "link": "https://getsession.org/",
-    "use_cases": [
-      "Best for users who want decentralized, anonymous, onion-routed messaging"
-    ],
-    "pros": [
-      "[Recently audited](https://getsession.org/blog/session-code-audit)",
-      "Available on [all operating systems](/criteria#definitions)",
-      "Available on [F-Droid](https://fdroid.getsession.org/)",
-      "Decentralized",
-      "No personal data required to sign up"
-    ],
-    "cons": [
-      "Lacks [perfect forward secrecy](https://csrc.nist.gov/glossary/term/perfect_forward_secrecy)",
-      "Criticisms regarding their reliance on cryptocurrency (the cryptocurrency aspect is invisible to the end-user)"
-    ]
-  },
   "signal": {
     "name": "Signal",
     "logo": "/images/logos/signal.png",
     "logo_alt": "Signal Logo",
     "link": "https://signal.org/",
     "use_cases": [
-      "Best for users who want the golden standard in privacy and security",
-      "Best for users who are comfortable using a phone number for sign up",
-      "Best for users who want something with the most mainstream users and brand-recognition"
+      "Best for most people - user friendly, stable, lots of 'quality-of-life' features",
+      "Best for users who want the gold standard in privacy and security",
+      "Best for users who are comfortable using a phone number for sign up"
     ],
     "pros": [
-      "[Recently audited](https://community.signalusers.org/t/wiki-overview-of-third-party-security-audits/13243)",
-      "Available on [all operating systems](/criteria#definitions)",
       "Usernames can be changed at any time an unlimited number of times",
-      "[World-renowned security](https://en.wikipedia.org/wiki/Signal_(messaging_app)#Security)"
+      "[World-renowned security](https://en.wikipedia.org/wiki/Signal_(messaging_app)#Security)",
+      "Has lots of mainstream 'quality-of-life' features like GIFs, stickers, voice notes, message reactions, and more."
     ],
     "cons": [
       "Not available on F-Droid",
       "Centralized",
-      "Phone number required for signup (can be [VoIP](/guides/less-important/voip))"
+      "Phone number required for signup (can be [VoIP](/guides/less-important/voip))",
+      "Desktop is a linked device - you can't create a new account from desktop and if your phone is inactive too long the account will disconnect."
+    ]
+  },
+  "session": {
+    "name": "Session",
+    "logo": "/images/logos/session.png",
+    "logo_alt": "Session Logo",
+    "link": "https://getsession.org/",
+    "use_cases": [
+      "Best for users who want a balance between decentralized, anonymous messaging and quality-of-life features"
+    ],
+    "pros": [
+      "Available on [F-Droid](https://fdroid.getsession.org/)",
+      "Decentralized",
+      "Supports [anonymous sign up](/criteria#anonymous-sign-up)"
+    ],
+    "cons": [
+      "Lacks [perfect forward secrecy](https://csrc.nist.gov/glossary/term/perfect_forward_secrecy)",
+      "Criticisms regarding their reliance on cryptocurrency (the cryptocurrency aspect is invisible to the end-user)",
+      "Group voice/video calls not supported"
     ]
   },
   "simplex": {
@@ -47,16 +46,18 @@
     "logo_alt": "SimpleX Logo",
     "link": "https://simplex.chat/",
     "use_cases": [
-      "Best for early-adopters who want the cutting edge in privacy and anonymity innovation"
+      "Best for early-adopters who want the cutting edge in security and anonymity innovation"
     ],
     "pros": [
-      "[Recently audited](https://simplex.chat/blog/20221108-simplex-chat-v4.2-security-audit-new-website.html)",
-      "Available on [all operating systems](/criteria#definitions)",
       "Available on [F-Droid](https://f-droid.org/packages/chat.simplex.app/)",
       "Decentralized",
-      "No data required for signup",
-      "No user IDs, add contacts via QR code or temporary link"
+      "Supports [anonymous sign up](/criteria#anonymous-sign-up)",
+      "No user IDs",
+      "Supports bots and Telegram-style channels"
     ],
-    "cons": ["Still early in development, may be missing features"]
+    "cons": ["Multi-device support is [weak](https://simplex.chat/docs/guide/linked-devices.html)",
+    "Missing quality-of-life features like GIFs and stickers",
+    "Group voice/video calls not supported"
+  ]
   }
 }

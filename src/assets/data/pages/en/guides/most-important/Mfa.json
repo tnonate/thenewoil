@@ -3,14 +3,14 @@
     "name": "ente Authenticator",
     "logo": "/images/logos/ente-auth.png",
     "logo_alt": "ente Authenticator logo",
-    "link": "https://ente.io/auth/",
+    "link": "https://ente.com/auth/",
     "use_cases": ["Best for people who want a lot of organizational features"],
     "pros": [
-      "Available on [F-Droid](https://f-droid.org/en/packages/io.ente.auth/)",
       "Recently [audited](https://ente.com/blog/cern-audit/)",
-      "Quality of life features like tags, favorites, and sharing."
+      "Quality of life features like tags, favorites, and sharing",
+      "Desktop & web apps available"
     ],
-    "cons": ["ente account required (online sync only)"]
+    "cons": ["account required for automatic device sync"]
   },
   "proton": {
     "name": "Proton Authenticator",
@@ -19,9 +19,9 @@
     "link": "https://proton.me/authenticator",
     "use_cases": ["Best for people who prefer an all-in-one ecosystem (similar to Google Suite or Apple iCloud)"],
     "pros": [
-      "Available on [F-Droid](https://f-droid.org/en/packages/proton.android.authenticator.fdroid/)",
+      "Imports from a broad range of other authenticators",
       "Includes Proton ecosystem"
     ],
-    "cons": ["No recent audit"]
+    "cons": ["No audit"]
   }
 }

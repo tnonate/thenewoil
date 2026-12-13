@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/guides.astro"
-title: "Privacy: Encrypted Texting/Calling"
-topic: Encrypted Realtime Messaging
+title: "How to Use Encrypted Messaging"
+topic: How to Use Encrypted Messaging
 weight: 8
 draft: false
 ---
@@ -9,64 +9,58 @@ draft: false
 import Highlighting from "@components/common/Highlighting.astro";
 import ProsAndCons from "@components/charts/ProsAndCons.astro";
 import data from "@assets/data/pages/en/guides/moderately-important/Messaging.json";
+import ToolBlurb from "@components/common/ToolBlurb.astro";
 
-# Encrypted Realtime Messaging
+# How to Use Encrypted Messaging
 
 ## What is Encrypted Messaging?
 
-**End-to-end encrytion (E2EE) is a form of communication where the messages are encrypted in such a way that only the people involved in the conversation can read them.** See [Understanding Encryption](/guides/prologue/encryption) for more information on this.
+Most internet traffic is "[encrypted in transit](/guides/prologue/encryption)." This means that your data is encrypted when it leaves your device. But it's decrypted and stored once on the provider's server.
+
+When we talk about encrypted messaging, what we usually mean is [end-to-end encryption (e2ee)](/guides/prologue/encryption#end-to-end-encryption-e2ee). This means that data is encrypted in transit from sender to receiver without being decrypted at the provider's servers on the way.
 
 ## Why do I Need Encrypted Messaging?
 
-These days, all messages are encrypted (except SMS text messages), but the service provider (Google, Facebook, etc) has the keys to decrypt your messages and can read them if they want to or are ordered to by a warrant. This means that a company can scan your messages to [insert unwelcome ads](https://twitter.com/chrismlacy/status/1409727836093513729) or [alter or block](https://www.theverge.com/2018/12/12/18137795/fcc-text-message-rule-classification-spam) messages entirely, or that a [rogue employee](https://www.uscybersecurity.net/cyberNews/shopify-breach/) can steal the images and information you transmit. E2EE Messaging makes this impossible.
+As I said earlier, most internet traffic is only encrypted in transit. This includes messengers like Discord, Facebook, Instagram, and others. Regular text messages (SMS or MMS) are basically [not encrypted at all](https://www.fransis.ai/articles/encrypted-text-messaging-explained).
+
+This means that companies can [insert unwelcome ads](https://twitter.com/chrismlacy/status/1409727836093513729) or [alter or block](https://www.theverge.com/2018/12/12/18137795/fcc-text-message-rule-classification-spam) messages entirely. On top of that, [rogue employees](https://www.uscybersecurity.net/cyberNews/shopify-breach/) can steal the images and information you transmit. Encrypted messaging makes this tampering or snooping impossible.
+
+Most day-to-day communication is harmless, but some of it can be very personal. **Encrypted messaging gives you the privacy you deserve for the conversations that are nobody else's business.**
 
 ## What Should I Look For in an Encrypted Messenger?
 
-**The most important thing is to make sure the person you're contacting is using the same service as you.** These services only work if both parties are using the same encryption system. When making your decision, you should consider if any of your contacts are already widely using an encrypted messenger. If none of your contacts are using an encrypted messenger or if you think there's room for improvement, consider one from the list below.
+**Make sure the person you're contacting is using the same service as you.** End-to-end encryption only works if both parties are using the same system. Think about whether most of your contacts are already using an encrypted messenger. If none are - or if you think there's room for improvement - pick one from the list below.
+
+Think about whether you need features like multi-device support. Not all services have that.
+
+<Highlighting>
+
+**Signal is my top pick** because many experts from all around the world have agreed that it's currently the most private and secure option available. [Many court orders](https://signal.org/bigbrother/) have proven that Signal does not log data. The app is designed to be safe [even if the server is hacked](https://www.techtimes.com/articles/324045/20260812/signal-launches-automatic-key-verification-stop-server-level-wiretapping.htm). Still, some people don't want something that's tied to their phone number or centralized. In those cases, SimpleX and Session are good choices depending on whether you value cutting-edge security (SimpleX) or quality of life features (Session).
+
+</Highlighting>
+
+<p class="text-center my-2 text-sm text-primary-contrast/60 dark:text-primary-dark-contrast/60">Read about <a href="/criteria#realtime-messengers">how these were selected</a></p>
+
+<ProsAndCons data={data} headingLevel={4} />
 
 ## Avoid The Following
 
 <Highlighting variant="warning">
 
-- **Telegram** cannot be trusted and is not private or secure. For starters, messages on Telegram are not end-to-end encrypted by default. Group messages cannot be end-to-end encrypted at all, and one-to-one messages can only be encrypted on phones and not desktop devices. Furthermore, Telegram has [overtly lied](https://www.youtube.com/watch?v=mOHzG-Xp978) to users for years about their data disclosure practices. I do not trust Telegram, nor do I think anyone should. If you insist on using Telegram, consider it an open social media platform and not an encrypted messenger. Do not trust it with anything you wouldn't want to be public for the world to see.
-- **WhatsApp** is owned by Meta (formerly Facebook), who is a notorious [enemy of privacy](https://www.forbes.com/sites/thomasbrewster/2017/01/22/whatsapp-facebook-backdoor-government-data-request/#3be52f0c1030), and collects massive amounts of [metadata](/guides/prologue/metadata) and shares it with [other Meta services](https://www.wired.com/story/whatsapp-instagram-facebook-data/) for advertising. While the content itself may be encrypted, there are better options who respect your metadata.
+- **Telegram** is not private or secure, and cannot be trusted. Messages on Telegram are not end-to-end encrypted by default. It can only be enabled on phones, and each new phone requires a new encrypted chat. Group messages can't be end-to-end encrypted at all. On top of that, Telegram has [blatantly lied](https://ghost.thenewoil.org/why-telegram-cant-be-trusted/) to users for years about their data disclosure practices.
+- **WhatsApp** is owned by Meta, who is a notorious [enemy of privacy](https://www.forbes.com/sites/thomasbrewster/2017/01/22/whatsapp-facebook-backdoor-government-data-request/#3be52f0c1030). It collects massive amounts of [metadata](/guides/prologue/metadata) and shares it with [other Meta services](https://www.wired.com/story/whatsapp-instagram-facebook-data/) for advertising. While the content itself may be encrypted, there are better options.
 
 </Highlighting>
 
-_Listed in alphabetical order, not order of recommendation_
-
-<ProsAndCons data={data} headingLevel={4} />
-
-**[Click here to see my criteria for selecting these services](/criteria#encrypted-messaging)**
-
-## Honorable Mention
-
+## Honorable Mentions
 ### Briar
 
-<img
-  src="/images/logos/briar.png"
-  alt="Briar logo"
-  class="float-left mx-6 w-24"
-/>
-[Briar](https://briarproject.org/) is only available on Android (and a Linux
-version still in testing). It also do not support a method to export chat data.
-As such it does not meet the requirements for listing on this website. However,
-Androids are far more
-[common](https://www.statista.com/statistics/272698/global-market-share-held-by-mobile-operating-systems-since-2009/)
-than iPhones in most parts of the world. Additionally, Briar can work even in
-parts of the world where the infrastructure is unreliable or has been destroyed.
-This is because Briar is a peer-to-peer messenger that does not rely on any
-servers - it can connect directly to other devices via Bluetooth or WiFi, making
-it both impossible to censor and viable even when the internet or cell towers
-are not functional. Furthermore, Briar is specifically designed for journalists,
-activists, and those with particularly high threat models. It routes data
-through Tor when possible to strip metadata. Briar is considered one of the most
-secure options available for private messaging. Again, Briar is not officially
-recommended here because it is not cross-platform and is missing chat backup
-functionality, but if you live in a highly volatile area with unreliable
-networking and a high number of Android users in your area, Briar would be my
-top recommendation without reservation.
+<ToolBlurb logo="/images/logos/briar.png" alt="Briar logo">
+[Briar](https://briarproject.org/) is only available on Android and Linux, and doesn't allow chats to be exported. Therefore, it doesn't qualify for full recommendation. However, I'm listing it as an honorable mention because Androids are far more [common](https://www.statista.com/statistics/272698/global-market-share-held-by-mobile-operating-systems-since-2009/) than iPhones in most parts of the world. Briar can work over Bluetooth, making it great for places with unreliable cell signal. It also routes data through Tor when possible to strip metadata. Briar is considered one of the most secure options available for private messaging. If you live in an area with an unreliable network and a high number of Android users, Briar is worth a look.
+</ToolBlurb>
+### Additional Resources
 
-### Tips & Tricks
-
-- Some additional resources for deciding which secure messaging is right for you could include the [Secure Messaging Apps Comparison Chart](https://www.securemessagingapps.com/), [SecuChart](https://bkil.gitlab.io/secuchart/), and [this chart](https://www.messenger-matrix.de/messenger-matrix-en.html).
+If you're still not sure which messenger is right for you, these charts offer deep technical comparisons:
+- The [Secure Messaging Apps Comparison Chart](https://www.securemessagingapps.com/)
+- [SecuChart](https://bkil.gitlab.io/secuchart/)
+- [Messenger Matrix](https://www.messenger-matrix.de/messenger-matrix-en.html)

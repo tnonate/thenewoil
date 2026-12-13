@@ -50,6 +50,12 @@ I could list many more stories like these. **Metadata matters.**
   class="mx-auto w-80"
 />
 
+## File & Photo Metadata
+
+Metadata isn't just for internet traffic - it's also embedded in the files on your devices. **Photos are the most common example:** most phone cameras record _metadata_ (known as **EXIF data**) with every picture, including the date, time, device model, and often the GPS coordinates of where the photo was taken. If you post that photo online without removing the metadata, you may be broadcasting your location and habits to anyone who knows how to look. The same applies to documents (author names, editing history) and other file types.
+
+**The safest habit is to share screenshots instead of original photos and files whenever possible**, since screenshots don't carry EXIF data. Many social media platforms also strip this data automatically when you upload, but you should never rely on that - especially when emailing or messaging files directly to someone.
+
 ## How to Deal with Metadata
 
 Unfortunately, **any digital action creates metadata.** Some privacy services take actions to discard or obfuscate metadata:
@@ -62,4 +68,4 @@ In some cases, you may need to layer tools to obfuscate metadata, such as using 
 
 The amount of metadata created and recorded can be quite extensive. For example: [LG smart TVs](https://youtu.be/6IFVTcM28KA) were caught scanning the names of nearby WiFi networks, as well as detecting every device on the local network and detailed information about them. (This is sadly common for many smart devices.)
 
-Fortunately, most of us don't need to be 100% anonymous, and situations like these fall largely outside of the [threat model](/guides/prologue/threat-model/) of most people reading this. However, **it's always a good idea to protect or eliminate your metadata wherever possible.** Always consider what metadata could potentially be leaked and how you can prevent that.
+Fortunately, most of us don't need to be 100% anonymous, and situations like these fall largely outside of the [threat model](/guides/prologue/threat-model/) of most people reading this. However, **it's always a good idea to protect or eliminate your metadata wherever possible.** Always consider what metadata could potentially be leaked and how you can prevent that. (Note that a [VPN](/guides/less-important/vpns) won't help with situations like the smart TV above - that's your own devices talking to the internet, which is why the [settings recommendations](/guides/most-important/mobile-settings) elsewhere on this site matter.)

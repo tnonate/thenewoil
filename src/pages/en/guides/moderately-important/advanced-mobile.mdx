@@ -1,0 +1,77 @@
+---
+layout: "@layouts/guides.astro"
+title: "Advanced Mobile Device Hardening"
+topic: Advanced Mobile Device Hardening
+weight: 6
+draft: false
+---
+
+import LinkCard from "@components/LinkCard.astro";
+
+# Advanced Mobile Device Hardening
+
+Earlier, I talked about some [settings](/guides/most-important/mobile-settings) and [apps](/guides/most-important/mobile-apps) you could change to make your phone more private and secure. On this page, I want to talk about some more advanced habits and tools you could consider.
+
+## Digital Minimalism
+Minimalism is an often-misunderstood philosophy. Most people think that minimalism means trying to have as little as possible. It's actually about being intentional. The goal of minimalism is to ask "do I really need this thing in my life? What value will it bring me? What trouble will it bring me (maintenance costs, cleaning, etc)? Is it worth it?"
+
+I'm a big believer in applying this mindset to your digital life. With every new app, account, or device, you should be asking yourself the same questions. "What value is this bringing me? What are the trade-offs? How much privacy will it cost me? How much time will I have to spend updating it and configuring it?"
+
+Digital minimalism for privacy has two main considerations: data and use.
+
+Data refers to both apps and the data you save like photos and messages. **Try to keep as few apps and files on your phone as possible.** Apps pose risks to both [privacy](https://www.nowsecure.com/blog/2026/05/13/mobile-app-privacy-risks-explained-sdks-data-collection-hidden-exposure/) and [security](https://www.pcmag.com/news/be-careful-these-android-apps-are-installing-malware-stealing-your-data). Set your messages to disappear after a period of time. Check your phone regularly for any old photos or apps you can erase. Consider using Progressive Web Apps (PWAs) instead of apps (see my video below).
+
+<div style="position: relative; padding-top: 56.25%;"><iframe title="Is THIS the Future of Mobile Apps?" width="100%" height="100%" src="https://thenewoil.tv/videos/embed/mRq3Hu2jWj8RGTy7gTyKoN" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" style="border: 0px; position: absolute; inset: 0px;"></iframe></div>
+
+Use refers to actually using the phone itself. Everything digital unavoidably leaves a trail, like walking on fresh snow.
+- Your phone pings location to your cell provider at all times.
+- Apps know when you open them.
+- Phones are less customizable, so it's harder to make them private compared to desktop computers.
+
+I recommend trying to use your phone less.
+- If you're going somewhere familiar with people you know, leave your phone at home.
+- Use a non-smart alarm clock instead of your phone's alarm every morning.
+- Use your desktop to research products, send emails, and more.
+
+For more about digital minimalism, Cal Newport's book is considered the definitive starting point.
+<LinkCard url="https://bookshop.org/a/128550/9780525536512" />
+
+## Anonymous Phones
+**Try to avoid attaching your name to a phone.** For some people, this is a luxury. It means buying a phone in full rather than a payment plan. Payment plans require credit checks, which tie your identity to the phone plan. A paid-off phone also means you can use an MVNO, or Mobile Virtual Network Operator. You may recognize some of these names: Metro, Cricket, Boost, etc. These are pre-paid plans that are often _way_ less expensive than contract plans, sometimes as little as $15/month. (You usually have to pay annually to lock in that price.) MVNOs piggyback off the towers of established carriers (usually T-Mobile) rather than building their own. That's what allows them to be so cheap. On the plus side, MVNOs almost never ask for real identifying information.
+
+There are also privacy-focused carriers who promise to keep as little data about you as possible. These include [Cape](https://cape.co/get-cape?referral=6H6AVP1Q), [Phreeli](https://www.phreeli.com/), and [Cloaked](https://www.cloaked.com/plans). But you should know that most of these don't do anything to actively defend against tracking (except Cape). They can provide a small layer of defense, but they're not a replacement for digital minimalist habits. They also tend to cost more than an MVNO, sometimes up to $100/month.
+
+There are some eSIM providers that promise total anonymity, but usually require you to pay in [cryptocurrency](/guides/moderately-important/payments#cryptocurrency). If you're interested, there's a curated list [here](https://monerica.com/phone-and-sms/esims-and-sim-cards).
+
+For most people, a paid off phone with an MVNO and mindful usage (like leaving your phone at home during your weekly meetup) is the sweet spot.
+
+_Note: some countries require ID to get a phone number. This is unavoidable. Don't break the law._
+
+## Androids
+
+Androids have access to a few tools that iPhones don't that can help boost your privacy.
+
+For one, you can use an Android without signing into a Google account. It's easy to miss, but there's a "skip" option during that screen in setup.
+
+**Consider using alternate app stores.**
+- [F-Droid](https://f-droid.org/) is one of the most popular alternate app stores. It consists _only_ of _[open source](/guides/prologue/open-source)_ apps. Each app and update is built from source. This potentially makes the apps in it safer and more private, but also means updates can be slower.
+- [Obtainium](https://obtainium.imranr.dev/) allows you to get apps directly from the developer. This means faster updates and access to more apps, but also putting more trust in the developer.
+- [Accrescent](https://accrescent.app/) is a newer app store aimed at security. It's designed to make sure apps are verified and following best practices.
+- [Aurora Store](https://auroraoss.com/) is a proxy for the Google Play store, allowing you to download apps without a Google account. (This means in-app payments or paid-only apps usually won't work.)
+
+**For those desiring maximum privacy, consider flashing a custom Android _[operating system (OS)](/glossary#operating-system)_ onto your phone.** This is a more advanced technique that falls outside the scope of this website, but I can at least point you in a starting direction. Unarguably the most private and secure OS is [GrapheneOS](https://grapheneos.org/). GrapheneOS places a heavy emphasis on security, but also has numerous privacy features. A common alternative to GrapheneOS is [CalyxOS](https://calyxinstitute.org/projects/calyx-os), which focuses more on incorporating open-source software into the device but doesn't make any significant security improvements like GrapheneOS. Some apps may not work as expected on "degoogled" phones like these. I recommend visiting Techlore's [Plexus](https://plexus.techlore.tech/) project to see if the apps you need work.
+
+**I don't recommend any other custom Android OS's or Linux phones at this time.**
+
+If you do decide to use a custom Android OS, ideally you should install it yourself. This is the best way to ensure the device is secure, and both GrapheneOS and CalyxOS offer web installers that make the process incredibly easy. If you'd prefer to buy a phone pre-installed, the most trustworthy options are [Nitrokey](https://shop.nitrokey.com/shop?aff_ref=14) for GrapheneOS and a [Calyx Institute membership](https://members.calyx.org/enroll/email) for CalyxOS.
+
+Check out Privacy Guides' Android page for more information about some of the other unique, privacy-preserving features on Android.
+<LinkCard url="https://www.privacyguides.org/en/android/" />
+
+## Miscellaneous
+
+**Restart your phone at least [once a week](https://apnews.com/article/technology-government-and-politics-hacking-752db867fafbaba1f9cc34f7588944c5).** Most _[malware](/glossary#malware)_, except the most advanced kind, can't survive a reboot. If you follow my other advice, it's unlikely you'll get any malware. Still, it only takes a few minutes to restart and it's worth the caution.
+
+**Use [Voice-over-IP (VoIP)](/guides/less-important/voip) instead of your _[SIM](/glossary#sim) number_ for daily use.** I have a dedicated page on this topic, but the short version is that VoIP numbers are harder to steal and track, offering you better privacy. Save your SIM number strictly for data or important websites that refuse to accept VoIP numbers.
+
+**Use [Exodus Privacy](https://reports.exodus-privacy.eu.org/en/) to check the privacy of Android apps.**

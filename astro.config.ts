@@ -21,6 +21,9 @@ export default defineConfig({
     "/btc/": "/en/crypto#bitcoin-btc",
     "/xmr/": "/en/crypto#monero-xmr",
 
+    // Renamed pages (2026 site overhaul)
+    "/guides/moderately-important/mobile-habits/": "/guides/moderately-important/advanced-mobile/",
+
     // Self-owned
     "/stats/": "https://stats.thenewoil.org/share/jnR7d6tGklwToSOJ/thenewoil.org",
     "/uptime/": "https://uptime.thenewoil.org/status/thenewoil",

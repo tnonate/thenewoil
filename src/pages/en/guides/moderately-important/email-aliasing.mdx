@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/guides.astro"
-title: "Privacy: Email Aliasing"
-topic: Email Aliasing
+title: "What is Email Aliasing?"
+topic: What is Email Aliasing?
 weight: 4
 draft: false
 ---
@@ -10,61 +10,53 @@ import ProsAndCons from "@components/charts/ProsAndCons.astro";
 import ToolBlurb from "@components/common/ToolBlurb.astro";
 import data from "@assets/data/pages/en/guides/moderately-important/EmailAliasing.json";
 
-# Email Aliasing
+# What is Email Aliasing?
 
-## What is Email Aliasing?
-
-Email aliasing services allow you to create unique, random email address for each situation where you would need a functional email address - signing up for a website, subscribing to a newsletter, etc - and have them forward to your true inbox.
+Email aliasing services allow you to create a unique email address that forwards to your main inbox. Email aliasing is different from burner or temporary email addresses. Burner email addresses usually have their own inbox and disappear after a short time without use (10-30 minutes usually). Email aliases are designed to be used long-term to hide your real email address while still functioning normally.
 
 ## Why do I Need Email Aliasing?
 
-Consider the following: a random online account of yours gets caught up in a data breach. When you registered for this account, you registered with your main email, `yourname@example.com`. There are now a variety of ways that I can search for this email address to see where else you have accounts, such as Twitter, Facebook, even bank accounts.
+Email aliasing services serve a number of useful purposes in today's world.
 
-Furthermore, I can see from your email address what provider you use and I already have one half of your login. Now I just need to guess your password. **If I take over your primary email, I can easily take over all your other accounts via the password reset option.**
+- There are a variety of ways that someone can find information about you simply from an email address. That information could include other online accounts, but also real-world data like address, phone number, name, and more.
 
-Of course, even without taking over the primary account, it's pretty common for people to reuse the same username (which in many cases is your email address, or you can use your email address instead of a username at login) across several accounts, so now I already have half of your login on many websites (this is known as [credential stuffing](https://owasp.org/www-community/attacks/Credential_stuffing).)
+- Your email address is one-half of your email login. The only thing left to guess is your password. **If I take over your primary email, I can easily take over all your other accounts**, mainly by using password resets. Also, your email address is a valid username login on many other websites. This increases your _[attack surface](/glossary#attack-surface)_.
 
-Another peripheral benefit is the ability to control spam. If one of your email addresses gets sold or breached (or the service you gave it to just sucks) and you start getting spam, you can simply disable it and no longer receive that spam.
+- Email aliasing allows for true spam control. If an email address gets breached, sold, or the mailer doesn't respect an opt-out, you can simply turn off that alias. Your other aliases are unaffected.
 
-Finally, if you ever switch email providers, these services offer a simple way to change the recipient email inbox without having to log in to dozens (or hundreds) of services and change the email address.
+- Email aliasing makes it easy to switch email providers for any reason. Simply point your account at a new default address instead of changing hundreds of account settings.
 
-_Listed in alphabetical order, not order of recommendation_
+<p class="text-center my-2 text-sm text-primary-contrast/60 dark:text-primary-dark-contrast/60">Read about <a href="/criteria#email-aliasing">how these were selected</a></p>
 
 <ProsAndCons data={data} />
 
 ## Honorable Mentions
 
-The following services also offer email aliasing services, however I find their features to be far inferior to Addy.io, SimpleLogin, and MailX. Still, if you find that neither of my primary recommendations work for you, you may consider one of these instead.
+If none of the primary recommendations work for you, here are some popular services that don't quite meet all of my criteria.
 
 ### AdGuard Mail
 
 <ToolBlurb logo="/images/logos/adguardmail.png" alt="AdGuard Mail logo">
-  [AdGuard Mail](https://adguard-mail.com/) is a new offering from highly-reputed ad-blocking service AdGuard. AdGuard Mail is still early in development and the free tier is likely missing a lot of features that would make it usable in the manner I recommend using email aliasing, however the Full plan is affordable and new features are being added regularly.
+  [AdGuard Mail](https://adguard-mail.com/) comes from the makers of the popular AdGuard blocker. The Full plan is affordable and features 1,000 aliases, but you can't start new conversations.
 </ToolBlurb>
 ### Brave Email Alias
 
 <ToolBlurb logo="/images/logos/brave.png" alt="Brave logo">
-  Brave is the latest company to jump into the email aliasing space with [Brave Email Aliases](https://support.brave.app/hc/en-us/articles/45530506862349-What-is-a-Brave-Email-Alias). The product is still early on in testing, like a public beta. It requires use of the Brave Browser and a Brave Account. While in the initial release, they are offering five free aliases. In time, they plan to add a premium plan and mobile access. You can read more about how Brave tries to protect the privacy of accounts and the privacy surrounding their aliases [here](https://brave.com/privacy-updates/39-email-aliases/).
+  Brave is the latest company to jump into the email aliasing space with [Brave Email Aliases](https://support.brave.app/hc/en-us/articles/45530506862349-What-is-a-Brave-Email-Alias). The product is still early on in testing, like a public beta. It requires use of the Brave Browser and a Brave Account. For now they are offering twenty free aliases. In time, they plan to add a premium plan and mobile access.
+</ToolBlurb>
+### Cloaked
+
+<ToolBlurb logo="/images/logos/cloaked.png" alt="Cloaked logo">
+[Cloaked](https://cloaked.app/) is an "all-in-one" app that offers alias phone numbers, a data removal service, a VPN, and many other things. Their email aliasing service meets all of the criteria, except that the app is not open source. I have this criterion because there are already several options that meet all the criteria and are open source. If that doesn't matter to you, Cloaked is worth considering.
 </ToolBlurb>
 ### DuckDuckGo Email Protection
 
 <ToolBlurb logo="/images/logos/ddg.png" alt="DuckDuckGo logo">
-  [DuckDuckGo Email Protection](https://duckduckgo.com/email/) is a free service offering unlimited aliases, tracker remover, automatic HTTPS upgrades, and more. You can sign-up and manage your aliases from any browser on any OS (except mobile, where you'll need to use their browser), although it does require use of the DuckDuckGo extension. You can reply to emails you receive, though it doesn’t appear you can start a fresh message from an alias. It should be [noted](/guides/less-important/misc/#search-engines) that I have lost nearly all faith in DuckDuckGo, at least as a search engine and a browser. At this time I am cautiously recommending their email aliasing and data removal offerings.
+  [DuckDuckGo Email Protection](https://duckduckgo.com/email/) is a free service offering unlimited aliases, tracker removal, and more. You can sign up and manage your aliases from any desktop browser with the DuckDuckGo extension. On mobile, you'll need to use the DuckDuckGo browser. You can reply to emails you receive, though you can't start a fresh message from an alias.
 </ToolBlurb>
-### Firefox Relay
 
-<ToolBlurb logo="/images/logos/ffrelay.png" alt="Firefox Relay logo">
-  [Firefox Relay](https://relay.firefox.com/) is a freemium serivce. On all plans it will strip email trackers, but you are limited to five aliases on the free plan. On paid plans, you can reply to incoming emails (though you can’t initiate a new conversation) and you are given unlimited aliases. At the Premium tier, Relay also offers a phone number that can you use which forwards to your existing phone number, however I’m told that you can only reply to the latest message you received and thus I wouldn’t recommend it as a [Voice-over-IP](/guides/less-important/voip/) service.
-</ToolBlurb>
-### MySudo
-
-<ToolBlurb logo="/images/logos/mysudo.png" alt="MySudo logo">
-  At the moment, [MySudo](https://mysudo.com/email-alias/) is not technically an email aliasing service in the same sense as the others here. Their app currently offers 9 unique email inboxes you can use to compartmentalize your life. This may be more in line with what some users are seeking, but MySudo also claims to have a proper email aliasing solution coming soon.
-</ToolBlurb>
 ## Getting Started + Tips & Tricks
 
-- **I strongly encourage the use of custom email domains.** This is the strongest way to ensure control over your email address, regardless of what happens to your provider or your account with them. A custom domain is incredibly cheap - usually anywhere from $10-25 USD per year depending on the domain - and your email provider should offer instructions and assistance in how to set it up to be used with your email address. If anything ever happens to your account or provider, you can simply point the domain to a new provider of your choice and continue to receive emails like normal. Some domain registrars we recommend include [1984hosting](https://www.1984hosting.com/), [NameCheap](https://www.namecheap.com/), and [OrangeWebsite](https://affiliate.orangewebsite.com/idevaffiliate.php?id=14853). Please note that all email aliasing services I recommend require a paid account to use a custom domain, and some of the Honorable Mentions lack this feature entirely.
+- **I strongly recommend using custom domains with your email.** A domain is what you commonly know as a website - thenewoil.org, for example. Using a custom domain makes it incredibly easy to switch email providers for any reason. Custom domains can be very inexpensive, less than $10 USD per year in some cases. Both your email provider & registrar you bought the domain from should have setup instructions. Some domain registrars I recommend include [1984hosting](https://www.1984hosting.com/), [NameCheap](https://www.namecheap.com/), and [OrangeWebsite](https://orangewebsite.com). (Note: all three primary recommendations support custom domains, but only on paid plans. AdGuard Mail, Brave, and DuckDuckGo don't support them at all.)
 
-- Like the other tools I have suggested on this site, I encourage you to make the changes one by one. Every time you use a website, take a moment to change your email address to an alias email address. I then encourage you to use your alias email addresses going forward.
-
-- With some of these providers, you can use "wildcard" (or "create on the fly") email addresses. This can be a great tool for when you're caught off guard with a request for an email address and have to come up with one on the spot. Simply make up an email address with a domain in your account (custom or otherwise, so long as the service supports the functionality) and it will automatically be created as soon as someone emails you.
+- I encourage you to switch your existing accounts to alias emails. It's possible the provider doesn't keep a history of every email address you've used. Every time you use a website, take a moment to change your email address to an alias email address. You'll be completely moved over before you know it.
