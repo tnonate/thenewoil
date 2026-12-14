@@ -8,7 +8,7 @@
     "pros": [
       "Unlimited numbers",
       "International calling",
-      "Does not require your SIM number"
+      "Can forward calls to your SIM number"
     ],
     "cons": [
       "No free tier",
@@ -24,13 +24,12 @@
     "use_cases": [],
     "pros": [
       "Up to 9 numbers",
-      "Does not require your SIM number",
       "Includes fully functional email, web browser, and [digital masked cards](/guides/moderately-important/payments)",
       "Zero-knowledge at rest"
     ],
     "cons": [
-      "US, Canada, and UK phone numbers only",
-      "No international calling",
+      "Canadian, UK, & US phone numbers only",
+      "Calls/messages only in [six countries](https://support.mysudo.com/hc/en-us/articles/360020177113-Countries-You-Can-Call-or-Message-with-MySudo)",
       "Desktop client only works on Windows and only manages emails, not text messages or phone calls"
     ]
   },
@@ -43,14 +42,13 @@
     "pros": [
       "Up to 7 numbers",
       "International calling",
-      "Available in [78 Countries](https://www.tossabledigits.com/countries.php)",
-      "No phone app required (can optionall forward calls and texts to another number)"
+      "Available in [over 80 Countries](https://www.tossabledigits.com/countries.php)",
+      "No phone app required (can optionally forward calls and texts to another number)"
     ],
     "cons": [
       "Some perks (such as unlimited SMS) limited to Canada & US numbers only",
       "No free tier",
-      "No desktop app",
-      "SMS only supported on US and Canada Numbers"
+      "No desktop app"
     ]
   }
 }

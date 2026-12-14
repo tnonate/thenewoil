@@ -5,20 +5,22 @@
     "logo_alt": "IVPN logo",
     "link": "https://www.ivpn.net",
     "use_cases": [
-      "Best for those who need a granular DNS they can monitor and control",
-      "Best for those who want to completely block all Big Tech domians"
+      "Best for those who value security",
+      "Best for those who want to block all Big Tech domains"
     ],
     "pros": [
-      "[Recently audited](https://www.ivpn.net/blog/tags/audit/)",
+      "Anonymous accounts",
+      "Accepts cash & [Monero](/guides/moderately-important/payments#monero)",
       "Offers multi-hop on all plans",
       "[Hardcore Mode](https://www.ivpn.net/blog/block-ads-and-beat-data-surveillance-with-ivpns-antitracker/) blocks all Google and Facebook domains",
       "[Trusted/Untrusted networks](https://www.ivpn.net/blog/new-trusted-wi-fi-networks-feature-for-ivpn-apps/) feature allows the VPN to enable or disable automatically on certain networks",
       "Offers [TOTP multifactor authentication](/guides/most-important/mfa) for accounts",
-      "Offers [granular DNS](https://www.ivpn.net/en/services/) that lets you monitor and control connections (Plus plan)",
-      "Offers [email aliasing](/guides/moderately-important/email-aliasing) service (Plus plan)",
-      "Includes Portmaster Pro (Pro Suite plan)"
+      "Offers customizable DNS, email aliasing, and Portmaster Pro on higher paid plans"
     ],
-    "cons": ["No free tier"]
+    "cons": [
+      "No free tier",
+      "No port forwarding"
+  ]
   },
   "mullvad": {
     "name": "Mullvad",
@@ -30,13 +32,17 @@
       "Best for people who value maximum privacy"
     ],
     "pros": [
-      "[Recently audited](https://mullvad.net/en/blog/search/?q=audit)",
+      "Anonymous accounts",
+      "Accepts cash & [Monero](/guides/moderately-important/payments#monero)",
+      "Offers multi-hop on all plans",
       "Flat rate of €5/month for all services and payment lengths",
+      "Defense Against AI Traffic Analysis ([DAITA](https://mullvad.net/en/vpn/daita))",
       "Frequently engages in [early-adoption practices](https://mullvad.net/en/blog/2025/12/30/mullvad-review-of-2025) to improve user privacy and security."
     ],
     "cons": [
       "Does not offer [multifactor authentication](/guides/most-important/mfa) for accounts",
-      "No free tier"
+      "No free tier",
+      "No port forwarding"
     ]
   },
   "protonvpn": {
@@ -50,11 +56,35 @@
       "Best for those who need port forwarding"
     ],
     "pros": [
-      "[Recently audited](https://protonvpn.com/blog/open-source/)",
-      "Offers a limited number of free servers",
-      "Advertises to work with streaming services such as Netflix and Disney+ (paid plans only)",
+      "Offers a limited free plan",
+      "Accepts cash",
+      "Works with streaming services like Netflix and Disney+ (paid plans only)",
       "Offers TOTP and hardware token [multifactor authentication](/guides/most-important/mfa) for accounts"
     ],
-    "cons": []
+    "cons": [
+      "Requires email address",
+      "Does not accept [Monero](/guides/moderately-important/payments#monero)"
+    ]
+  },
+  "windscribe": {
+    "name": "Windscribe VPN",
+    "logo": "/images/logos/windscribe.png",
+    "logo_alt": "Windscribe VPN logo",
+    "link": "https://windscribe.com/",
+    "use_cases": [
+      "Best free tier",
+      "Best for unlimited devices",
+      "Best for build-your-own plan flexibility"
+    ],
+    "pros": [
+      "Anonymous accounts",
+      "10 GB/month free plan",
+      "Accepts cash & [Monero](/guides/moderately-important/payments#monero)",
+      "Customizable content blocking",
+      "Offers [TOTP multifactor authentication](/guides/most-important/mfa) for accounts"
+    ],
+    "cons": [
+      
+    ]
   }
 }

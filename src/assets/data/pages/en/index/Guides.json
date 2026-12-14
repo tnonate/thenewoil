@@ -5,6 +5,11 @@
     "link": "/guides/quick-start/identity"
   },
   {
+    "title": "Doxing Response",
+    "description": "Have you been doxed? Here's what to do.",
+    "link": "/guides/quick-start/doxing"
+  },
+  {
     "title": "Mobile Devices",
     "description": "Got a new phone and looking to get as much privacy and security out of it as possible? Start here.",
     "link": "/guides/most-important/mobile"

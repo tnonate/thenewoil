@@ -1,0 +1,61 @@
+---
+layout: "@layouts/guides.astro"
+title: "Private Cloud Storage"
+topic: "Private Cloud Storage"
+weight: 10
+draft: false
+---
+
+import Highlighting from "@components/common/Highlighting.astro";
+import ProsAndCons from "@components/charts/ProsAndCons.astro";
+import data from "@assets/data/pages/en/guides/moderately-important/Clouds.json";
+import ToolBlurb from "@components/common/ToolBlurb.astro";
+import LinkCard from "@components/LinkCard.astro";
+
+# Private Cloud Storage
+
+The cloud has become a part of our lives, from sharing files and collaboration to [backing up](/guides/less-important/backups) our data. However, mainstream cloud providers suffer the same problem as just about every other service: **the provider can see your files.**
+
+In 2021, Google deleted a man's account after detecting abusive images of children. **But Google was wrong.** The man had noticed his toddler's groin area was swollen and brought it up to the child's doctor. Because this was still during the pandemic, the medical staff specifically told the parents to take pictures and send them instead of coming in. The man had been acting on medical advice, not creating CSAM. Even after the man was cleared by police, Google still refused to reinstate his account.
+
+<LinkCard url="https://www.nytimes.com/2022/08/21/technology/google-surveillance-toddler-photo.html" />
+
+**This could've also happened to Dropbox, OneDrive, iCloud, or any other mainstream provider.**
+
+Thankfully there are options for encrypted cloud providers who can't see your content. As stated on many other pages, this also means you're safe from a data breach, rogue employee, or other bad actor.
+
+<Highlighting>
+
+**Proton Drive is my top pick** because it verifies your files at every step: every piece of your file is checked for tampering when you download it, and a cryptographic signature proves who uploaded the content. Even a compromised Proton server couldn't secretly swap your files without the app raising the alarm. Filen and Mega can't make that same guarantee today. Both are listed because they're genuinely good zero-knowledge services for everyday privacy, but Proton's design offers stronger protection for the same job, has been independently reviewed by academics, and comes from a company with a long track record of third-party audits.
+
+</Highlighting>
+
+<p class="text-center my-2 text-sm text-primary-contrast/60 dark:text-primary-dark-contrast/60">Read about <a href="/criteria#cloud-storage">how these were selected</a></p>
+
+<ProsAndCons data={data} headingLevel={4} />
+
+## Honorable Mentions
+
+### Nextcloud
+<ToolBlurb logo="/images/logos/nextcloud.png" alt="Nextcloud logo">
+Nextcloud is an _[open source](/guides/prologue/open-source)_ private cloud complete with storage, contacts, calendars, and much more. It's designed to compete with office suites like Microsoft 365, but it's great for individuals, too.
+
+The main drawback with Nextcloud is two-fold. First, Nextcloud doesn't offer the service directly. **You either have to self-host it or find a third-party provider.** That leads to the second issue: enabling end-to-end encryption comes with serious [tradeoffs](https://massivegrid.com/blog/nextcloud-end-to-end-encrypted-file-sharing/). The drawbacks are so bad that most providers don't enable it. As a result, using Nextcloud via a third-party provider is a huge amount of trust. This means that the ideal way to use Nextcloud is to self-host it.
+
+Of course, self-hosting is a skill I don't ask of my audience. I'm really only mentioning it for the people who feel confident in their tech skills and want maximum data sovereignty.
+</ToolBlurb>
+
+### Cryptomator
+<ToolBlurb logo="/images/logos/cryptomator.png" alt="Cryptomator logo">
+**[Cryptomator](https://cryptomator.org/) isn't a cloud storage provider.** Instead, it allows you to easily create an encrypted vault in your existing cloud storage service. Cryptomator is free to use on desktop, but requires a one-time license key to use on iOS or Android. (The license is not transferrable between operating systems. If, for example, you moved from iOS to Android, you would need to purchase a new license.) Cryptomator is popular as an extra layer of defense inside an already-encrypted cloud, or for people who want to use a mainstream cloud provider with a little bit of privacy.
+</ToolBlurb>
+
+### iCloud's Advanced Data Protection Program
+
+If you're already deep in the Apple ecosystem, you might be wondering about Apple's [Advanced Data Protection](https://support.apple.com/en-us/HT202303) program. **I don't recommend it.**
+
+First, the Advanced Data Protection program isn't open source. We can't verify how well Apple implemented the security. I don't believe that Apple has intentionally inserted backdoors into the program, but even the smartest people acting in good faith can make mistakes. Without the source code, we just have to trust them and hope that any problems are found before the bad guys do.
+
+Second, the Advanced Data Protection program locks you into the Apple ecosystem. If you decide to switch in the future - such as to [GrapheneOS](/guides/moderately-important/advanced-mobile#androids) or [Linux](/guides/moderately-important/desktop-settings#linux), it'll be that much harder to move your data over.
+
+If you have tried the solutions above and they don't work for you, then **turning on Advanced Data Protection is better than not using it.** Be sure to read up on it first and know the limitations, especially the importance of [not forgetting your password](/guides/prologue/encryption#dont-lose-your-password).

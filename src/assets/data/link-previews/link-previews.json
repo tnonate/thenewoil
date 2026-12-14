@@ -130,5 +130,64 @@
     "description": "The inside story of Clearview AI and the billion-dollar scheme to end privacy as we know it.",
     "image": "bd97b1896dd49b2ea75ba8265df2e408573b803c.jpg",
     "fetchedAt": "2026-12-13T00:00:00.000Z"
+  },
+  "https://www.nytimes.com/2022/08/21/technology/google-surveillance-toddler-photo.html": {
+    "url": "https://www.nytimes.com/2022/08/21/technology/google-surveillance-toddler-photo.html",
+    "host": "nytimes.com",
+    "title": "A Dad Took Photos of His Naked Toddler for the Doctor. Google Flagged Him as a Criminal.",
+    "description": "Google has an automated tool to detect abusive images of children. But the system can get it wrong, and the consequences are serious.",
+    "image": "5f5ea0b5a99173ebe6d5cef3cba04687cc00ed98.jpg",
+    "fetchedAt": "2026-12-13T00:00:00.000Z"
+  },
+  "https://thenewoil.org/guides/moderately-important/cloud-storage": {
+    "url": "https://thenewoil.org/guides/moderately-important/cloud-storage",
+    "host": "thenewoil.org",
+    "title": "Private Cloud Storage",
+    "description": "Private, zero-knowledge cloud storage recommendations from The New Oil.",
+    "fetchedAt": "2026-12-13T00:00:00.000Z"
+  },
+  "https://thenewoil.org/guides/prologue/threat-model": {
+    "url": "https://thenewoil.org/guides/prologue/threat-model",
+    "host": "thenewoil.org",
+    "title": "What is Threat Modeling?",
+    "description": "How to assess your personal risks and choose the right privacy protections.",
+    "fetchedAt": "2026-12-13T00:00:00.000Z"
+  },
+  "https://thenewoil.org/guides/quick-start/identity": {
+    "url": "https://thenewoil.org/guides/quick-start/identity",
+    "host": "thenewoil.org",
+    "title": "Identity Theft Protection Quick Start Guide",
+    "description": "The New Oil's checklist for preventing and recovering from identity theft.",
+    "fetchedAt": "2026-12-13T00:00:00.000Z"
+  },
+  "https://www.tp-link.com/us/blog/2557/what-is-nas-network-attached-storage-and-how-it-works-at-home/": {
+    "url": "https://www.tp-link.com/us/blog/2557/what-is-nas-network-attached-storage-and-how-it-works-at-home/",
+    "host": "www.tp-link.com",
+    "title": "What Is NAS (Network Attached Storage) and How It Works at Home | TP-Link",
+    "description": "What is NAS? Network-attached storage is a dedicated device that connects to your home network, giving every device access to centralized files and backups.",
+    "image": "a87edaf77bbbdbc5845c478917c4049318500a1e.jpg",
+    "fetchedAt": "2026-12-13T23:51:48.412Z"
+  },
+  "https://syncthing.net/": {
+    "url": "https://syncthing.net/",
+    "host": "syncthing.net",
+    "title": "Syncthing",
+    "fetchedAt": "2026-12-13T23:51:49.106Z"
+  },
+  "https://www.youtube.com/watch?v=8MHBMdTBlok": {
+    "url": "https://www.youtube.com/watch?v=8MHBMdTBlok",
+    "host": "www.youtube.com",
+    "title": "The DARK side of VPNs",
+    "description": "It turns out that an overwhelming number of VPNs are actively harvesting and selling your data, capturing passwords / credentials / movements from your web a...",
+    "image": "d9edd583c399a3d69325354ab008a897e990807b.jpg",
+    "fetchedAt": "2026-12-14T18:45:05.411Z"
+  },
+  "https://www.doineedavpn.com/": {
+    "url": "https://www.doineedavpn.com/",
+    "host": "www.doineedavpn.com",
+    "title": "Do I need a VPN?",
+    "description": "Share your privacy and security concerns, and we help you decide whether you need a commercial VPN. In some cases you don",
+    "image": "4943c28f89bc0de4ed445fc1f5d3ee3ecd9f4ea0.png",
+    "fetchedAt": "2026-12-14T18:45:06.334Z"
   }
 }

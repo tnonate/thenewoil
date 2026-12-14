@@ -1,83 +1,82 @@
 ---
 layout: "@layouts/guides.astro"
-title: "Backing Up Your Data"
+title: "How to Keep Good Backups"
 topic: "How to Keep Good Backups"
-weight: 2
+weight: 3
 draft: false
 ---
 
 import Highlighting from "@components/common/Highlighting.astro";
 import ProsAndCons from "@components/charts/ProsAndCons.astro";
-import data from "@assets/data/pages/en/guides/less-important/Backups.json";
+import LinkCard from "@components/LinkCard.astro";
 
-# Backing Up Your Data
+# How to Keep Good Backups
 
-These days, the vast majority of services we use are cloud-based, and thus automatically backed up (even in the privacy space). **Backups are critical since devices regularly fail, break, or get stolen, lost, or corrupted.** To develop good backup habits, **first you need to decide how much space you need.** This comes in three parts: size, frequency, and range of backups.
+Most of the services we use these days are cloud-based. Even in the privacy space, we have a lot of good choices for tools that are both private and use the cloud. As a result, most of our data is being backed up automatically.
 
-- **Size**: If you're only worried about backing up important text files and financial documents, the size will likely be small. If you'll be backing up videos and images, you'll want something more in the hundreds of gigabytes or few terabytes range.
-- **Frequency**: In corporate environments, backups are often performed daily or multiple times per day. At home, once a week or even less may be appropriate. It's up to you. Keep backups often enough that if your computer crashed right before the next backup, it wouldn't be a crippling loss, but not so often that it's disruptive to your routines.
-- **Range**: In a business environment, you may be required to keep certian records for a set period of time, up to 10 years or more in some industries. At home, this is once again personal preference. Do you want at least 6 months worth of backups? 12? More?
+Still, it's important to give thought to this. Not all privacy services use the cloud. Devices regularly fail, break, or get stolen, lost, or corrupted. For the data that isn't automatically cloud-synced, here's how to make good backups.
 
-Even if your one-time backup is small, keeping frequent copies can add up quickly. **I recommend creating your first backup file or folder, looking at the size, then use that information to calculate how much storage space you need based on your desired backup frequency and range.**
+## Determining Your Backup Strategy
 
-Generally speaking, manual backups are frowned upon. It's far too easy to forget to do them. **It is recommended you use some kind of automated backup software when possible.** Windows and Mac have features that allow you to automate the backup process including frequency, which files to include, and where to store them. If you decide to manually handle your backups for any reason, be sure to set effective recurring reminders so you don't forget.
+The first step is to figure out how much storage space you'll need. This has three parts: size, range, and frequency.
 
-Finally, **test your backups.** In the IT industry, there's a saying: "if you haven't tested your backups, you don't have backups." After first adopting your backup strategy, test out a recovery to ensure you understand how it works and that you did both the backup and recovery correctly. Do a test recovery every so often to ensure that nothing has changed or become corrupted. Nothing is worse than suffering a data loss and finding out that you weren't backing up what you thought you were or that the restoration process is more confusing than you expected and you did it wrong.
+- **Size**: If you're only backing up text files, spreadsheets, and similar types of files, the size will probably be small. If you're backing up videos and images, you'll need much more space. Exact file sizes vary based on a ton of criteria but here's a few rough estimates:
+   - **1 Gigabyte (GB)** can hold about 250 songs, 200 photos, 7-8 minutes of 1080p video, or a few hundred documents.
+   - **10 GB** can hold about 2,000 songs; 1,500 - 2,500 photos; or 1-2 hours of 1080p video.
+   - **100 GB** can hold about 20,000 songs; 20,000 photos; 12-15 hours of 1080p video; or roughly 25 modern video games.
+   - **1 Terabyte (TB)** can hold about 200,000 songs; 200,000 - 500,000 photos; 125 - 250 hours of 1080p video; or 50-100 hours of 4k video.
+- **Range**: Most of us don't need a year's worth of backups. What's realistic for you? A month? Six months? Seven days? This is closely related to [threat modeling](/guides/prologue/threat-model) because the answer probably depends on _why_ you're keeping backups. In case your computer dies/gets stolen? So you don't accidentally delete an important file? In case of _[malware](/glossary#malware)_ infection?
+- **Frequency**: How often should a new backup be made? Every day? Every week? Find the sweet spot: keeping backups every minute can fill up space quickly. Keeping backups too rarely can mean a lot of lost data if a problem arises just before the next scheduled backup.
 
-**Note**: Be sure to encrypt your backup devices - local or offsite - using the instructions in the [previous section](/guides/moderately-important/devices).
+Once you know the size of a backup, you can calculate how much storage space you need based on the desired range and frequency. If your backup is 1 GB and you want to run it once a day and keep 30 days worth, then you need 30 GB of storage. Always leave a little extra room just to be safe.
+
+**Use automatic backups.** It's too easy to forget to do manual backups or put it off cause you're busy.
+  - **Windows** can do automatic backups via [File History](https://support.microsoft.com/en-gb/windows/experience/backup-recovery/backup-and-restore-with-file-history)
+  - **Macs** can do automatic backups via [Time Machine](https://support.apple.com/en-us/104984)
+  - **Linux** has [several options](https://linuxstans.com/best-linux-backup-software/)
+  - **iPhone and Android** automatic backups use Apple or Google clouds by default. I suggest finding alternative workflows for this, but sometimes that may be better than nothing.
+
+<Highlighting>
+### Test Your Backups!
+Sometimes it's hard to tell if your backups are actually working or not. Other times, the process is more confusing than you expected. Make sure to test your backups periodically to ensure that they're still working as expected. Few things are worse than losing all your data and realizing your backups aren't there. As the saying goes: "**if you haven't tested your backups, you don't have backups.**"
+</Highlighting>
 
 ## The 3-2-1 Rule
 
-The 3-2-1 Rule is a guideline for considering how to organize your backups effectively. It states that you should have 3 copies of your data - 2 backups plus your live (daily in-use) copy. You should have 2 separate formats for your backups - such as an external hard drive and a DVD. Finally, you should have 1 of those copies offsite, such as in the cloud or at a friend's house in case of physical damage or disaster at your location. I strongly recommending [encrypting](/guides/moderately-important/devices) all your backups (and other devices), especially your remote copies. Whether it's a close friend or a cloud provider, you're entrusting a lot of sensitive data to that location. Perhaps your friend is trustworthy, but someone who comes over and accidentally finds your backup isn't. In the next section, I'll discuss some privacy-friendly cloud options.
+You now know how much space you need and how to make automatic backups. Now the question is **where should you store your backups?**
 
-## Privacy-Respecting Cloud Backups
+The answer is **in several safe places.**
 
-Generally speaking, **I advise against using Google Drive, Dropbox, iCloud, or similar services**, primarly because they are not [zero-knowledge](/guides/prologue/encryption). For those wondering about iCloud's Advanced Data Protection setting, see [here](/guides/less-important/backups#iclouds-advanced-data-protection-program). If you must use one of the other mainstream providers, [see below](/guides/less-important/backups#mainstream-cloud-providers).
+The 3-2-1 Rule is a guideline for how to keep good backups. It says:
 
-<img
-  src="/images/logos/nextcloud.png"
-  alt="Nextcloud logo"
-  class="float-right mx-6 w-24"
-/>
-If you decide that your offsite backup solution should involve a cloud service
-for any reason, **there are several secure and private cloud backup solutions.**
-The best-case scenario is to self-host a [Nextcloud](https://nextcloud.com/)
-server so you have complete and total control of the data on a trusted, open
-source platform. Nextcloud is a fully-featured office suite complete with
-storage, online document editing, calendars, to-do lists, and many, many more
-features via third-party plugins. However, this can be unrealistic to many for a
-number of reasons, so one option is to select a
-[provider](https://nextcloud.com/signup/). (Please note that Nextcloud
-essentially [cannot](https://nextcloud.com/blog/encryption-in-nextcloud/) be
-zero-knowledge at this time. Make sure you trust the provider or use Cryptomator
-(discussed below) for added protection.) If this option doesn't meet your needs,
-I have selected several suggestions below.
+- You should have **3 copies of your data** - 2 backups plus your live (daily, in-use) copy.
+- You should use **2 separate formats** for your backups, such as an external hard drive and a DVD.
+- Finally, you should have **1 offsite copy**, such as in the cloud or at a friend's house.
 
-## Listed in order of recommendation
+For cloud-based backups, I recommend using one of the private cloud storage options I've listed here:
 
-<Highlighting>
+<LinkCard url="/guides/moderately-important/cloud-storage" />
 
-Proton Drive is my top pick because it verifies your files at every step: every piece of your file is checked for tampering when you download it, and a cryptographic signature proves who uploaded the content. Even a compromised Proton server couldn't secretly swap your files without the app raising the alarm. Filen and Mega can't make that same guarantee today. Both are listed because they're genuinely good zero-knowledge services for everyday privacy, but Proton's design offers stronger protection for the same job, has been independently reviewed by academics, and comes from a company with a long track record of third-party audits.
+For _[local](/glossary#local)_ backups, you have several options.
 
-</Highlighting>
+### External Drives
 
-<ProsAndCons data={data} headingLevel={4} />
+The classic solution is simply to have an external hard drive that plugs into your computer. This is good for desktops and situations where your devices don't move very often, like docking stations.
 
-**[Click here to see my criteria for selecting these services](/criteria#backup--cloud-storage)**
+### USB Sticks
 
-## Honorable Mention
+An easy way to do offsite backups without using the cloud is to buy two USB sticks, leave one offsite at a place you visit regularly, and rotate them. For example, on Sunday night you make a backup. Monday morning, you take it into the office and leave it in your desk drawer. The following Sunday, you make a second backup. On Monday morning, you swap out the new USB stick for the old one. On Sunday night, you overwrite the old backup. Monday morning: rinse and repeat.
 
-### Cryptomator
+### Network Attached Storage (NAS)
 
-<img
-  src="/images/logos/cryptomator.png"
-  alt="Cryptomator logo"
-  class="float-left mx-6 w-24"
-/>
-**If none of these options work for you - or if you would like to add an additional layer of security to one of the options suggested above - then I recommend using [Cryptomator](https://cryptomator.org/).** Cryptomator is an open source tool that allows you to easily create an encrypted vault in your cloud storage folder to be synced to other devices. Cryptomator is free to use on desktop, but requires a one-time license key to use on iOS or Android (the license is not transferrable between operating systems, so if you moved from iOS to Android, for example, you would need to purchase a new license). Despite the cost and the fact that other methods exist of acheiving the same result, Cryptomator is my main recommendation for this particular use-case (creating an encrypted vault within your cloud storage to be synced across devices) because of the ease of use and Cryptomator's longstanding reputation.
+The solution for power users, laptops, and multi-device homes. A NAS is kind of like an external drive, but it works wirelessly. This might be a bit advanced for some readers, but for those who aren't afraid to learn a tech skill, a NAS is a powerful way to create whole-house backups that you never have to think about. (Remember: a NAS lives in your home, so it doesn't count as your offsite copy — pair it with cloud, a rotated stick, or a friend's Syncthing setup in the next section.)
 
-### iCloud's Advanced Data Protection Program
+<LinkCard url="https://www.tp-link.com/us/blog/2557/what-is-nas-network-attached-storage-and-how-it-works-at-home/" />
 
-With the rollout of Apple’s [Advanced Data Protection](https://support.apple.com/en-us/HT202303) program, there are certainly those will ask if that’s an acceptable cloud storage solution. The short answer is “probably but I’m not a fan.” First off, the Advanced Data Protection program is proprietary, meaning that there is very little transparency into the security or implementation of the security. While I personally don’t believe that Apple would intentionally insert backdoors into the program, I have seen time and time again that big, complicated code like that can easily contain bugs, vulnerabilities, and other opportunities for improvement. Closing off the source code means it will take longer for those to be found and fixed, and in the meantime bad guys might find and exploit them. Furthermore, the Advanced Data Protection program locks you into the Apple ecosystem, which makes it harder for you to take your data to a new platform if you ever decide to in the future. I prefer open source solutions that are available on a wide variety of operating systems, giving you the agility to easily pivot for any reason and the assurance of transparency. That said, if you have tried the solutions above and they don’t work for you, then turning on Advanced Data Protection is certainly better than not using it. Be sure to read up on it first and know the limitations, especially the importance of [not forgetting your password or encryption keys](/guides/prologue/encryption#dont-lose-your-password).
+### Syncthing
 
-**If you follow the steps on this page, you should have created secure, consistent backups** that will protect you in the event of a lost, stolen, or damaged device, or even the dreaded ransomware.
+One piece of software worth calling out here is Syncthing. Syncthing is a free, [open source](/guides/prologue/open-source), secure software that enables easy synchronization across devices. It can be useful alongside a NAS or can even be configured to work with a device stored at a trusted friend's home (with a little extra work).
+
+<LinkCard url="https://syncthing.net/" />
+
+**Remember to [encrypt](/guides/moderately-important/devices) all your backup devices.** External hard drives, USB sticks, and even NAS's are light enough to be easily stolen.

@@ -1,78 +1,79 @@
 ---
 layout: "@layouts/guides.astro"
-title: "Privacy: VPNs"
-topic: Virtual Private Networks (VPNs)
-weight: 8
+title: "Do You Need a VPN?"
+topic: Do You Need a VPN?
+weight: 6
 draft: false
 ---
 
-import Highlighting from "@components/common/Highlighting.astro";
 import ProsAndCons from "@components/charts/ProsAndCons.astro";
 import data from "@assets/data/pages/en/guides/less-important/Vpns.json";
+import LinkCard from "@components/LinkCard.astro";
+import ToolBlurb from "@components/common/ToolBlurb.astro";
 
-# Virtual Private Networks (VPNs)
+# Do You Need a VPN?
 
-## What is a Virtual Private Network (VPN)?
+## What is a VPN?
 
-**A VPN is an encrypted connection from your device to the VPN provider's server.** All your internet traffic is routed through that server. Additionally, your traffic appears to be coming through that server, which can help to obscure your true IP address.
+A VPN (Virtual Private Network) creates an _[encrypted](/guides/prologue/encryption)_ connection from your device to the VPN provider's server. It makes all your internet traffic look like it's coming from that server instead of your actual device.
 
-## Why do I Need a VPN?
+## Why Do I Need a VPN?
 
-**You may not, actually.** The VPN marketing space is full of snake oil and exaggeration (see the second Warning below). To get a better idea of if a VPN can help address your [threat model](guides/prologue/threat-model/) and concerns, check out IVPN's "[Do I Need a VPN?](https://www.doineedavpn.com/)" website.
+**You might not.** VPN marketing is often full of snake oil and exaggeration. To learn more, I recommend Naomi Brockwell's excellent video below:
+<LinkCard url="https://www.youtube.com/watch?v=8MHBMdTBlok" />
 
-The main reasons I recommend (and use) a VPN is as an added layer of defense. A VPN can offer protection against some types of digital snooping. A common (though unlikely) example is public wifi, which can theoretically be abused to spy on your traffic if the owner of the router is malicious or compromised. Even at home, your Internet Service Provider can see your traffic and can legally sell your browsing data to marketers or inject their own ads in some countries.
+VPNs do two things:
+1. Change your IP address.
+2. Create an encrypted connection between your device and the VPN server.
 
-A VPN can also protect your privacy by changing your IP address, which is a piece of identifying information about you online (though a very minor piece, it should be noted).
+### IP Address
+By changing your IP address, you can look as if you're in a different place. This can have several useful benefits. For example, some industries (like air travel) charge different prices based on your location. Many people use VPNs to watch content from other regions.
 
-VPNs also come with peripheral benefits such as the ability to bypass geographic restrictions on content or (in some cases) improve internet speeds.
+However, websites can often tell that you're using a VPN. A VPN's IP address is usually different from a home IP address. That means some websites (like streaming services) will block you. Also, IP address is just one tiny way that you're tracked online. Therefore, VPNs don't offer much for your privacy. See my video below for more information about that.
+
+<div style="position: relative; padding-top: 56.25%;"><iframe title="The Invisible Way You're Being Tracked Online" width="100%" height="100%" src="https://thenewoil.tv/videos/embed/g3UDps5qVyXqFCqPq1httu" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" style="border: 0px; position: absolute; inset: 0px;"></iframe></div>
+
+### Encrypted Tunnel
+As for the encrypted connection, **most web traffic is already encrypted these days.** A VPN offers very little additional security, even on public networks.
+
+One way that a VPN could provide some protection is through a content-blocking DNS. Most name-brand VPNs offer these. But it's important to know that these only stop known trackers and malicious domains. They can't stop malware from infecting you in the first place (only from calling home), and they can only stop things they know about.
+
+You can actually get this same protection yourself, usually for free. I have a video about that here:
+
+<div style="position: relative; padding-top: 56.25%;"><iframe title="The Secret Way Your Internet Traffic Leaks" width="100%" height="100%" src="https://thenewoil.tv/videos/embed/tLVcLyfXnzDrwj3PjMdU3g" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" style="border: 0px; position: absolute; inset: 0px;"></iframe></div>
+
+All other VPN claims about anonymity, faster speeds, and total security are usually grossly exaggerated or outright false. I recommend IVPN's "Do I Need a VPN?" website to help figure out if a VPN can really do what you want it to.
+<LinkCard url="https://www.doineedavpn.com/" />
 
 ## What Should I Look For in a VPN Provider?
 
-**The most important thing is to look for a VPN provider who doesn't keep logs.** A provider who logs your activity is no better than your current internet provider in that your traffic can still be sold, censored, or spied on. Unfortunately, "no logs" is a buzzword these days, and numerous providers have been caught lying about this. The best way I've found to verify this claim is to search "[VPN provider] logs" on your privacy-respecting [search engine](/guides/less-important/misc#search-engines) of choice. If the provider has been around for any amount of time and has any positive reputation, you will likely find articles or posts confirming or denying their logging policy in some way. You'll also be alerted to any potential accusations of logging, discussions on that claim, and other information to help you decide if the company is serious or not.
+There are countless VPNs out there, so that means you can afford to be picky.
 
-## Warnings
+- **Look for a VPN that's been audited.** Every VPN claims to be secure and keep no logs. Look for a provider who's been _[audited](/glossary#audit)_ by a reputable, third-party company like Cure53 or Trail of Bits. This means an impartial expert has confirmed the provider's claims.
 
-<Highlighting variant="warning">
+- **Look for a business model.** Running a VPN is expensive and requires technical expertise. "If a product is free, you are the product." Never trust a free VPN unless it's a trial, a "freemium" business model, or in a few extremely rare cases (like [RiseUp VPN](#riseup-vpn)).
 
-- Running an VPN server is expensive and requires great technical knowledge. "If a product is free, you are the product." Make sure the company has a viable business plan or else assume they are likely [logging](https://www.howtogeek.com/342731/dont-use-facebooks-onavo-vpn-its-designed-to-spy-on-you/) and [selling](https://www.buzzfeednews.com/article/craigsilverman/vpn-and-ad-blocking-apps-sensor-tower) your data, or [worse](https://www.makeuseof.com/tag/biggest-risks-using-free-vpns/). Never trust a free VPN unless it's a trial, a limited offering as part of a freemium business model, or in a few extremely rare and well-reputed cases (such as RiseUp, listed below).
-
-- Many VPN providers engage in highly unethical and misleading marketing. Be careful not to be taken in by fantastical claims of being "anonymous" or "hackerproof." For more information, I recommend Naomi Brockwell's excellent video "[The DARK Side of VPNs](https://www.youtube.com/watch?v=8MHBMdTBlok)."
-
-</Highlighting>
-
-_Listed in alphabetical order, not order of recommendation_
+<p class="text-center my-2 text-sm text-primary-contrast/60 dark:text-primary-dark-contrast/60"> Listed alphabetically, not by recommendation · Read about <a href="/criteria/#virtual-private-networks-vpns">how these were selected</a></p>
 
 <ProsAndCons data={data} headingLevel={4} />
-
-**[Click here to see my criteria for selecting these services](/criteria/#virtual-private-networks-vpns)**
 
 ## Honorable Mentions
 
 ### Safing Private Network
 
-<img src="/images/logos/spn.png" alt="spn logo" class="float-left mx-6 w-24" />
-VPNs were never designed for privacy. They were designed to allow employees to securely connect to the company network to access company resources and intellectual property while offsite. It's only in the last few decades that commercial VPNs became widely available to private citizens and were co-opted for privacy uses. However, this has left a significant number of inadequacies  their current protections (see [Tips & Tricks](/guides/less-important/vpns/#tips--tricks) below). The [Safing Private Network](https://safing.io/spn/) - from Safing, the company behind [Portmaster](https://safing.io/) - aims to solve these problems. SPN takes a hybrid approach between a VPN and Tor to achieve to maximum user privacy while also retaining user-friendliness, speed, and stability. Some features include giving each connection a different IP address, a multi-hop node architecture, and the ability to easily split-tunnel apps with the click of a toggle. SPN is only available on Windows & Linux at this time.
+<ToolBlurb logo="/images/logos/spn.png" alt="SPN logo">
+**VPNs were never designed for privacy.** They were designed to allow employees to work remotely but securely. It's only in the last few decades that commercial VPNs were re-purposed for privacy. However, this has left a lot of holes in their protections. The [Safing Private Network](https://safing.io/spn/) aims to solve these problems. SPN takes a hybrid approach between a VPN and [Tor](/guides/most-important/browser#tor-browser). This offers better privacy than a normal VPN, but better speed and stability than Tor. SPN is currently only available on Windows and Linux.
 
-Safing was acquired by [IVPN](https://www.ivpn.net/) in 2024, and SPN is now included in IVPN's Pro Suite plan.
+_Note_: Safing was acquired by [IVPN](https://www.ivpn.net/) in 2024. SPN is now included in IVPN's Pro Suite plan.
+</ToolBlurb>
 
 ### RiseUp VPN
 
-<img
-  src="/images/logos/riseupvpn.png"
-  alt="Riseup logo"
-  class="float-left mx-6 w-24"
-/>
-[Riseup](https://riseup.net/en/vpn) is a free offering from the nonprofit activist group RiseUp Collective. It is free but limited in scope: you have no choice of server, location, protocol, or any other advanced features such as split tunneling, custom DNS resolver, or tracker/malware/ad-blocking. RiseUp offers a reputable, reliable, and private
-VPN that should meet the most basic needs for those who who can’t afford a subscription yet still need a VPN.
+<ToolBlurb logo="/images/logos/riseupvpn.png" alt="Riseup VPN logo">
+[Riseup VPN](https://riseup.net/en/vpn) is run by the nonprofit activist group RiseUp Collective. It's free (and reputable) but limited compared to paid VPNs. There's no iOS app, they don't offer WireGuard, and they offer no content blocking. However, if you need a reputable VPN for free, they're one of the few I can recommend.
+</ToolBlurb>
 
-## DNS Leaks & Custom Resolvers
+## Additional Resources
 
-Many of the services I recommend here offer you the opportunity to use a different [DNS resolver](https://www.privacyguides.org/en/advanced/dns-overview/) other than the one offered by the provider. In most cases, I do not recommend this. This is because using a different DNS resolver can cause issues with functionality. Using the same DNS provided by your VPN provider dramatically reduces the likelihood of this happening, while in my experience using an alternate DNS with a VPN dramatically increases the likelihood. Most of the providers I list here use their own DNS resolvers which can optionally block know malware, trackers, ads, and more (in some cases you can even configure this to some extent), therefore you already have a good level of protection from these threats. I do not recommend using a custom DNS resolver unless you are an advanced user who knows what you're doing.
-
-## Tips & Tricks
-
-- I recommend using a VPN on all devices whenever possible. **For mobile devices, this will not hide your real location from your carrier.** It will, however, fool your browser and some apps, and it allows for a secure, encrypted connection - even from your carrier - at all times.
-
-- **Please note that a VPN is not anonymous.** Many companies will advertise that using a VPN will make you invisible to various potential snoops, but VPN protections can be defeated in a variety of ways and do not protect against other advanced tracking features like cookies and browser fingerprinting. VPNs do exactly two things: they change your IP address and they create an encrypted tunnel. They will not block trackers or malware (though some providers employ DNS-based blocking to mitigate some - but not all - of these risks), they will not make you anonymous, and they will not speed up your connection (in most cases). In some cases they can help with unblocking content that is restricted based on your location because of the changed IP address, but true anonymity is difficult and complicated to achieve online depending on your activites and goals. Please see my notes about the [Tor Browser](/guides/most-important/browser#tor-browser) for more information on this.
-
-- Some additional tools for vetting a VPN you're considering or learning more about VPNs in general include Techlore's [VPN Toolkit](https://techlore.tech/vpn) and Windscribe's [VPN Relationship Map](https://windscribe.com/vpnmap).
+- Techlore's [VPN Toolkit](https://techlore.tech/vpn)
+- Windscribe's [VPN Relationship Map](https://windscribe.com/vpnmap)

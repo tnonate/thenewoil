@@ -42,7 +42,7 @@ Email is another relatively common form of MFA. Email is better than SMS. That's
 
 Push notifications are a common form of MFA for services that offer apps. For example, when logging into Gmail on the website, the app or Android phone may prompt you to confirm the login. Push notifications are reasonably secure, except they're very susceptible to [MFA fatigue](https://portswigger.net/daily-swig/mfa-fatigue-attacks-users-tricked-into-allowing-device-access-due-to-overload-of-push-notifications) attacks. This is where an attacker keeps trying to log in, so you keep getting the prompt. The hope is that you'll either accidentally hit "approve" once or just get tired of the constant notifications and hit "approve" without knowing what's happening. In rare cases the attacker will call you, claim to be from tech support, and say it's a bug and that you need to hit "approve" to fix it.
 
-### Time-based One Time Pad (TOTP)
+### Time-Based One-Time Password (TOTP)
 
 TOTP is probably a close second for "most popular type of MFA." This is the one where the app automatically generates a new code every 30 seconds, and you simply use the latest code when you login. TOTP is very secure and works even without cell reception or Wi-Fi once it's set up.
 

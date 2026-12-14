@@ -16,3 +16,4 @@
 *.tsbuildinfo
 
 .astro
+.DS_Store

@@ -16,7 +16,12 @@ interface LinkPreview {
 
 const { url } = Astro.props;
 
-const preview = (previewIndex as Record<string, LinkPreview>)[url];
+const SITE = "https://thenewoil.org";
+// Internal links are passed as relative paths so Astro's i18n routing keeps
+// them language-aware. Normalize them to their canonical production URL for
+// the cache lookup; render the href as passed (relative) either way.
+const canonicalUrl = url.startsWith("/") ? `${SITE}${url}` : url;
+const preview = (previewIndex as Record<string, LinkPreview>)[canonicalUrl];
 
 // Resolve the downloaded thumbnail through Astro's asset pipeline so it is
 // fingerprinted and served from our own origin (CSP img-src 'self').
@@ -31,7 +36,7 @@ const imageSrc = preview?.image
     )?.[1].default.src
   : undefined;
 
-const host = preview?.host ?? new URL(url).hostname;
+const host = preview?.host ?? (url.startsWith("/") ? "thenewoil.org" : new URL(url).hostname);
 const title = preview?.title ?? url;
 ---
 

@@ -51,6 +51,9 @@ async function collectUrls(): Promise<string[]> {
   for (const file of files) {
     const content = await fs.readFile(file, "utf8");
     for (const match of content.matchAll(LINK_CARD_PATTERN)) {
+      // Skip relative URLs: internal links, cached/hand-written in the JSON and
+      // resolved by LinkCard.astro against the canonical site origin.
+      if (!/^https?:\/\//i.test(match[1])) continue;
       urls.add(match[1]);
     }
   }

@@ -1,62 +1,67 @@
 ---
 layout: "@layouts/guides.astro"
-title: "Cybersecurity: The Internet of Things"
-topic: The Internet of Things (aka Smart Devices)
-weight: 7
+title: "Securing Smart Devices"
+topic: Securing Smart Devices
+weight: 5
 draft: false
 ---
 
 import Highlighting from "@components/common/Highlighting.astro";
 
-# The Internet of Things
+# Securing Smart Devices
 
-If you're reading this, you may have some kind of smart device in your possession. Maybe it's a smart TV, thermostat, doorbell, or speaker. Once upon a time, I would've said that you should simply avoid these devices. However I think that we're moving into an age where that advice is antiquated. It's becoming harder and harder to escape the "Internet of Things," so this section will provide some overall advice on basic privacy and security for IoT devices.
+If you're reading this, you probably have some kind of smart device. Maybe it's a smart TV, thermostat, doorbell, or speaker.
+
+Once upon a time, I would've said that you should simply avoid these devices. These days, I think that advice is less possible. It's becoming harder to escape the "Internet of Things" (IoT). This section will instead provide some overall advice on basic privacy and security for IoT devices.
 
 ## Avoidance
 
-Having said that, I still encourage everyone to pass on these devices if you can. None of us really **needs** any of the modern "creature comforts" to survive, and that includes things like HVAC, cars, sodas, and video games - all things I happily make generous use of. Therefore I'm not going to be the hypocritical curmudgeonly old man decrying kids these days and their newfangled gadgets.
+Despite what I just said, I still think avoiding a smart device if you can is the way to go. None of us really **needs** any of the modern "creature comforts" to survive. That includes things like HVAC, cars, sodas, and video games - all things I happily use. Therefore I'm not going to be the hypocritical curmudgeonly old man decrying kids these days and their newfangled gadgets.
 
 <div class="flex justify-center">
 <img
-  src="/images/graphics/OldManClouds.png"
+  src="/images/graphics/OldManClouds.jpg"
   alt="Old Man Yells At Cloud meme"
   class="mx-6 w-[500px]"
 />
 </div>
 
-Still, it is important that we realize that each one of these devices we bring into our lives puts our privacy and security at risk. The smart TV you purchase not only reports invasive [network information](https://www.theverge.com/2019/10/11/20908128/smart-tv-surveillence-data-collection-home-roku-amazon-fire-princeton-study), but these devices also offer attackers a way into your home with their microphones and cameras. Believe it or not, an attacker could even use [a light bulb](https://www.trendmicro.com/vinfo/in/security/news/cybercrime-and-digital-threats/researchers-use-smart-light-bulbs-to-infiltrate-networks) to access all the other devices on the network.
+Still, it's important to realize that each one of these devices is a privacy and security risk. A smart TV not only reports invasive [network information](https://www.theverge.com/2019/10/11/20908128/smart-tv-surveillence-data-collection-home-roku-amazon-fire-princeton-study), but also offers attackers a way into your home. An attacker could even use [a light bulb](https://www.trendmicro.com/vinfo/in/security/news/cybercrime-and-digital-threats/researchers-use-smart-light-bulbs-to-infiltrate-networks) to access all the other devices on the network.
 
-Is it worth the risk? Do you really need to know the second a package arrives at your doorstep? (I argue that you should be using a [PO Box](/guides/less-important/disinformation) anyways). Do you really need a fridge that tells you the milk has gone bad? These answers vary from person to person. I can live just fine without TV, so a smart TV is definitely something I don't need. Someone else may be a film buff and may find a lot of value in a high-quality TV that can stream from dozens of services easily. There are no wrong answers here, but I do encourage you to first ask yourself if the value a smart device brings you is worth the privacy invasion and security risk that comes with it.
+**Is it worth the risk?** Do you really need to know the second a package arrives at your doorstep? (I argue that you should be using a [PO Box](/guides/less-important/misc/#disinformation) anyway.) Do you really need a fridge that tells you the milk has gone bad? Only you can answer these questions. I can live just fine without TV, so a smart TV is definitely something I don't need. Someone else may be a film buff and may find a lot of value in a high-quality TV that can stream from dozens of services easily.
+
+There are no wrong answers, just make sure you're being honest and intentional. Is the value a smart device worth the privacy invasion and security risk that comes with it?
 
 ## If You Must
 
-If you decide that a smart device is for you there's several key pieces of conventional wisdom that will help to dramatically increase your privacy and security while using said devices.
+If you decide that a smart device is for you there are a few "best practices" that will help improve your privacy and security while using it.
 
-<Highlighting>
+- **Change the default login information.** Most devices come with a default username and password that can be easily found online. This is the first thing criminals will try.
+- **Change the settings.** Go through and enable [two-factor authentication](/guides/most-important/mfa) and other security features. Disable any optional analytics or data sharing. On TVs, disable "[Automatic Content Recognition](https://themarkup.org/privacy/2023/12/12/your-smart-tv-knows-what-youre-watching)."
+- **Pick devices that get updates.** Many IoT devices still get sold "as is" without software updates from the manufacturer. Try to pick ones that get updates. Set your devices to auto-update. If there is no auto-update option, set a reminder to check for updates at least once a month.
+- **See my [Wi-Fi Quickstart Guide](/guides/quick-start/wifi-guide)** for additional tips on how to make your network safer and more secure.
+- **Use the other advice on this site,** such as using an [alias email](/guides/moderately-important/email-aliasing) to set up your accounts and using [password managers](/guides/most-important/passwords).
 
-- Make sure to change all default passwords and login information. Most devices come with a default username and password that can be discovered for free online by looking up the manual. Criminals can use this information to access the administrator privileges of those devices and abuse the device or access the rest of your network. (This is especially true of [routers](/guides/quick-start/wifi-guide).)
-- Go through every setting on your device and make sure that you have disabled all settings that share data and analytics. (On TVs in particular, beware "[Automatic Content Recognition](https://themarkup.org/privacy/2023/12/12/your-smart-tv-knows-what-youre-watching).")
-- Make sure to do your research and buy devices that get updated by the manufacturer regularly. Set your devices are to auto-update if the option exists. If there is no auto-update option, set a reminder to periodically check for updates and install them when they become available.
-- Buy a router that supports "VLANs," which are virtual segmented networks. Putting two devices on separate VLANs makes the devices act and think as if they are in completely separate networks. If one gets compromised, the other is safe. Ideally you'll want to have all your IoT devices on one VLAN, then all your main devices (phones, laptops, etc) on another. IoT devices requiring network connectivity (such as smart TVs) can still be given network access.
-- Make sure to couple all this advice with other advice on this site, such using an [alias email](/guides/moderately-important/email-aliasing) to set up your accounts and using [strong passwords](/guides/most-important/passwords).
+### Solutions
 
-</Highlighting>
-
-There are several valuable resources you can use to vet the privacy of a product or service, usually in combination with each other:
+There are several great resources you can use to check the privacy of a product or service:
 
 * Mozilla's _[Nothing Personal](https://www.mozillafoundation.org/en/topics/prroduct-review/)_
 * [Consumer Reports](https://www.consumerreports.org/)
 * Harvard's [Transparency Hub Project](https://asml.cyber.harvard.edu/transparency-hub/)
 * [Terms of Service; Didn't Read (tos;dr)](https://tosdr.org/en/)
 
-You can also try using a privacy-respecting [search engine](/guides/less-important/misc/#search-engines) or [AI](/guides/less-important/misc/#ai) to research the product, but always remember that some reviews online are paid for and AI can "hallucinate" or be easily [manipulated by companies](https://www.404media.co/it-is-trivially-easy-to-use-reddit-to-manipulate-ai-search-research-suggests/).
+You can also use a [search engine](/guides/less-important/misc/#search-engines) to research the product, but remember that some reviews online are paid for and/or designed to look organic when they're not (called "astroturfing"). You can also try [AI](/guides/less-important/misc/#ai), but AI can "hallucinate" or be easily [manipulated by companies](https://www.404media.co/it-is-trivially-easy-to-use-reddit-to-manipulate-ai-search-research-suggests/).
 
 ## Vehicles
 
-Modern vehicles are an absolute [privacy nightmare](https://arstechnica.com/cars/2026/09/connected-car-data-privacy-is-still-abysmal-study-finds/). They collect far more data than necessary, then sell it to a variety of buyers (including insurance companies), and none of them are transparent about these practices. To make matters worse, there is very little owners can do to control this data or its sale.
+Modern vehicles are an absolute [privacy nightmare](https://arstechnica.com/cars/2026/09/connected-car-data-privacy-is-still-abysmal-study-finds/). They collect far more data than necessary, then sell it to a variety of buyers (including insurance companies). None of them are transparent about these practices. There is very little owners can do at this time, but **avoiding the companion app** is a good start.
 
-One common suggestion is to buy older cars that don't come with modems or connectivity. This may be a good solution for people who are mechanically inclined, but for the rest of us it's already getting hard to source even simple, inexpensive parts for such older cars and it will only get harder and more expensive as time goes on.
+One common suggestion is to buy older cars that don't come with modems or connectivity. This may be a good solution for people who are mechanically inclined, but it's already getting hard to find even simple, inexpensive parts for popular cars. This will only get worse as time goes on.
 
-In some cases you may be able to get the modem removed by the dealership or through a skilled mechanic, but your success with this may vary. Doing so may also void warranties or have other knock-on effects.
+You might be able to get the modem removed by the dealership or through a skilled mechanic, but your success with this may vary. Doing so may also void warranties or have other secondary effects.
 
-At this time, the best solution available to the average person is to submit opt-out requests to your vehicle's manufacturer and hope that they respect it. The two best resources I currently know of for this are [Privacy4Cars](https://privacy4cars.com/) and [Vehicle Privacy Report](https://vehicleprivacyreport.com/). You should also be shure to avoid using the companion app. If you have the time, I would also write your politicians about this situation and demand better privacy laws that will force companies to be transparent and offer simple, meaningful data controls.
+For now, **the best solution available to the average person is to submit opt-out requests to your vehicle's manufacturer** and hope that they respect it. The two best resources I currently know of for this are [Privacy4Cars](https://privacy4cars.com/) and [Vehicle Privacy Report](https://vehicleprivacyreport.com/).
+
+---
+If you have time, I suggest writing your politicians about this situation. Tell them we need better privacy laws that will force companies to be transparent and offer simple, meaningful data controls. **You can find your representatives [here](https://www.commoncause.org/find-your-representative/) and see a list of currently proposed privacy laws [here](https://iapp.org/resources/article/us-state-privacy-legislation-tracker).**

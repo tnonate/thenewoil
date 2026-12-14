@@ -10,8 +10,10 @@
       "Best for users who are comfortable using a phone number for sign up"
     ],
     "pros": [
+      "[Perfect forward secrecy](https://signal.org/blog/asynchronous-security/) enabled by default",
+      "[Post-quantum cryptography](https://signal.org/blog/pqxdh/) enabled by default",
+      "Supports group audio/video calls",
       "Usernames can be changed at any time an unlimited number of times",
-      "[World-renowned security](https://en.wikipedia.org/wiki/Signal_(messaging_app)#Security)",
       "Has lots of mainstream 'quality-of-life' features like GIFs, stickers, voice notes, message reactions, and more."
     ],
     "cons": [
@@ -30,12 +32,13 @@
       "Best for users who want a balance between decentralized, anonymous messaging and quality-of-life features"
     ],
     "pros": [
+      "Supports [anonymous sign up](/criteria#anonymous-sign-up)",
       "Available on [F-Droid](https://fdroid.getsession.org/)",
-      "Decentralized",
-      "Supports [anonymous sign up](/criteria#anonymous-sign-up)"
+      "Decentralized"
     ],
     "cons": [
-      "Lacks [perfect forward secrecy](https://csrc.nist.gov/glossary/term/perfect_forward_secrecy)",
+      "Lacks [perfect forward secrecy](https://csrc.nist.gov/glossary/term/perfect_forward_secrecy) (coming in V2)",
+      "Not post-quantum safe (coming in V2)",
       "Criticisms regarding their reliance on cryptocurrency (the cryptocurrency aspect is invisible to the end-user)",
       "Group voice/video calls not supported"
     ]
@@ -49,9 +52,11 @@
       "Best for early-adopters who want the cutting edge in security and anonymity innovation"
     ],
     "pros": [
+      "[Perfect forward secrecy](https://github.com/simplex-chat/simplex-chat/blob/stable/docs/GLOSSARY.md#defense-in-depth) enabled by default",
+      "[Post-quantum cryptography](https://simplex.chat/blog/20240314-simplex-chat-v5-6-quantum-resistance-signal-double-ratchet-algorithm.html) enabled by default",
+      "Supports [anonymous sign up](/criteria#anonymous-sign-up)",
       "Available on [F-Droid](https://f-droid.org/packages/chat.simplex.app/)",
       "Decentralized",
-      "Supports [anonymous sign up](/criteria#anonymous-sign-up)",
       "No user IDs",
       "Supports bots and Telegram-style channels"
     ],

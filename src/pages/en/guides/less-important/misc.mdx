@@ -11,6 +11,7 @@ import chart1Data from "@assets/data/pages/en/guides/less-important/SearchEngine
 import chart2Data from "@assets/data/pages/en/guides/less-important/SocialMedia.json";
 import chart3Data from "@assets/data/pages/en/guides/less-important/AI.json";
 import chart4Data from "@assets/data/pages/en/guides/less-important/FrontEnds.json";
+import LinkCard from "@components/LinkCard.astro";
 
 # Miscellaneous Online Habits
 
@@ -19,9 +20,10 @@ This section is a collection of general advice and miscellaneous tips that don't
 ### Table of Contents
 
 - [Automatic Updates](#automatic-updates)
-- [Phishing & Clicking Links](#phishing--clicking-links)
 - [Sharing Information](#sharing-information)
+- [Disinformation](#disinformation)
 - [Social Media](#social-media)
+  - [Minimalism](#minimalism)
   - [Front Ends](#front-ends)
   - [The Fediverse](#the-fediverse)
 - [Search Engines](#search-engines)
@@ -31,100 +33,136 @@ This section is a collection of general advice and miscellaneous tips that don't
 
 ## Automatic Updates
 
-Turn on automatic updates for all your devices and app stores. In the past, this was unpopular because updates were known to frequently break things. These days, most apps and updates are heavily tested before being pushed to the masses. That's not to say that there aren't still occassional issues, but they are rare and usually fixed quickly. For the vast majority of people, automatic updates will provide critical security updates in a timely and convenient fashion, and the benefits will outweigh the risks or occassional small breakage. (Perhaps the only exception would be for major releases - for example, going from Android 15 to 16. You may want to wait a week or two or wait for the first "X.01" for the first few bug fix releases to come out before updating in those cases.)
-
-## Phishing & Clicking Links
-
-**[Phishing](https://en.wikipedia.org/wiki/Phishing) has been and remains one of the top ways to gain unauthorized access to a specific device, account, or network.** Phishing occurs when an attacker attempts to trick a person into either handing over their credentials or to download a malicious program (called "malware") which allows an attacker to access the data on that device or the network the device is connected to (such as other computers or "smart" devices).
-
-A common form of phishing is via email, such as an email that appears to be coming from your bank asking you to confirm account details. The link may instead go to a fake website that looks exactly like your bank's website, but when you try to log in a copy of your username and password will be sent to the attackers. Another common example is that the email may contain an attachment - for example, "here's your receipt for an iPad Pro" - but when you open the attachment it actually downloads malware.
-
-Phishing could also come in the form of malicious, fake ads (called "malvertising") which has become so prevalent that even the FBI now [recommends](https://techcrunch.com/2022/12/22/fbi-ad-blocker/) that you use an ad-blocker. This is why [ad-blockers](/guides/most-important/browser/#extensions) are so important. Malvertising occurs most often on search engines - especially search engines that don't make it obvious which links are ads and which ones are legitimate search results. The malicious ads will attempt to [masquerade](https://www.darkreading.com/threat-intelligence/convincing-malicious-google-ads-password-managers) as a real product you may be searching for - such as a [password manager](/guides/most-important/passwords/) - but secretly leads to a fake site that delivers a malicious, compromised version of said software (aka malware).
-
-Another common phishing technique is when an attacker contacts you - typically via phone - claiming to be in a position of authority or expertise and asks you for sensitive information about yourself (for example, a phone call from someone claiming to be an IRS agent who needs to verify your information for tax purposes or the IT guy who needs to remote into your work device for some reason).
-
-**The best way to avoid phishing is to be overly cautious.** If something seems out of character, contact the person through a different channel and ask about it. For example, if your bank sends an email requiring confirmation of something, ignore the email and go straight to their website. If it's legitimate, the same warning will pop up when you log in or be waiting in your messages. If you're still not sure, contact their support team and ask. In the case of a phone call, hang up and call back through the official main phone number and get back in touch with the person who called you.
+**Turn on automatic updates for all your devices and app stores.** Software updates often include security fixes, including for things that are being actively exploited. Automatic updates can help ensure you get updates as quickly as possible without having to micromanage all your apps. The only exception would be for major releases - for example, going from Android 15 to 16. In those cases, you can wait a week or two to avoid any major issues.
 
 ## Sharing Information
 
-**Think carefully about what information you share and what it reveals.** Back in the early days of social media, it was common that people would publicly share that they were going on vacation for a week, so criminals in the area would find the house and [rob it](https://www.zdnet.com/article/infographic-80-of-robbers-check-twitter-facebook-google-street-view/) while they were gone. That exact crime may or may not live on, but the principle still does. One woman had a stalker [find her](https://www.bbc.com/news/world-asia-50000234) because she took a selfie where the street sign was visible. I'm not saying to never share anything online, simply to be mindful of what information is visible in the photo, such as a company logo on your shirt or financial information in your screenshot.
+**Think carefully about what you share and what it reveals.** Back in the early days of social media, people would publicly post that they were going on vacation. Criminals in the area would find these posts, figure out where the person lived, and [rob them](https://www.zdnet.com/article/infographic-80-of-robbers-check-twitter-facebook-google-street-view/) while they were gone. One woman in 2019 had a stalker [find her](https://www.bbc.com/news/world-asia-50000234) because she took a selfie where the street sign was visible. I'm not trying to scare you. Just saying to be mindful of what a bad actor could do with the information you post. Avoid things like major landmarks, company logos, or other things that might share more than you meant to.
 
-Additionally, this extends into non-public internet spaces. For example, next time you sign up for a website or pay for something online, try submitting no information at all. It will likely relaod the page and mark the mandatory fields, but you might be surprised what information is optional. **You should view every website as a data breach waiting to happen,** and anything that isn't a password or card number is probably not encrypted (and sometimes [even those aren't](https://techcrunch.com/2024/09/27/meta-fined-101-5m-for-2019-breach-that-exposed-hundreds-of-millions-of-facebook-passwords/)), so the less personal information you hand over the better. If you are required to hand over information but the requesting site or service doesn't actually need it, consider using [disinformation](/guides/less-important/disinformation).
+This also applies to things like online ordering. For example, next time you sign up for an app or buy something online, try submitting no information at all. It will tell you try again and highlight which fields are mandatory. You might be surprised what information is optional. **You should view every website as a data breach waiting to happen.** If a service demands information that you know they don't actually need (like a shipping address for a digital download), consider using [disinformation](#disinformation).
+
+## Disinformation
+
+Sometimes you can't avoid giving information, but that doesn't mean it has to be true. Disinformation is a powerful technique for protecting your privacy, but it's important to understand how to use it right so you don't land yourself in trouble.
+
+### What Not to Do
+
+The key to using disinformation right is to ask **"Does this person have need the information they're asking for?"**
+
+That means never knowingly give false information on a legal document, to a law enforcement officer, to a federal agency, to the IRS, to medical personnel, etc. Does an officer need your real name when detaining you? In most cases, yes. It's illegal to lie to the police when they are performing official duties. Does your doctor need to be able to contact you? Yes. Does the IRS need your real social security number? Absolutely. Does Facebook need your phone number? No.
+
+### What to Do
+
+**The best defense is to never put data out there in the first place.** Before providing false information, you should provide as little information as possible. When given a form to fill out, don't be afraid to ask "what information on this is required?" Privacy is becoming less stigmatized these days. As long as you're not difficult, most people will be willing to help you.
+
+**Once you know what information is unavoidable,** you now need to decide what information to provide and what to fake.** In online shopping, a name and address is needed. You could use a generic name and [PO Box](/guides/moderately-important/people-search). An email and a phone number are also usually required, but not as vital. For email, use an [email masking service](/guides/moderately-important/email-aliasing). You do want to get notifications if something's wrong. For phone number, use a fake number. Online stores almost never call you.
+
+It helps to use real information in some cases to avoid raising flags:
+- Instead of "123 Main St" use your local library or a hotel downtown.
+- Instead of "555-5555" use "867-5309."
+- Instead of "John Smith," use a baby naming website.
+
+I shared some more tips on my Removing Your Data From People Search Sites page.
+<LinkCard url="/guides/moderately-important/people-search" />
 
 ## Social Media
 
-I recommend three approaches to social media. The first is minimalism, using as few platforms as you're comfortable with. If you do feel the need for social media, I suggest exploring the [Fediverse](#the-fediverse) - a collection of decentralized, interopable, privacy-respecting social media services. Finally, if you must refer to mainstream social media but don't need to post, I recommend using a [front end](#front-ends).
+I recommend three approaches to social media.
+1. **Minimalism**: Don't sign up for every social media app. Only use the ones you actually get value from.
+2. **[Front ends](#front-ends)**: These let you view a website without any of the ads, tracking, or other distractions.
+3. **The [Fediverse](#the-fediverse)**: These are decentralized, ad-free, algorithm-free, privacy-respecting social media platforms.
 
-While I discourage mainstream social media services for a number of reasons, I understand that sometimes you have no choice in using them and a front-end may not always be feasible. My recommendation in those cases would be to not use the apps, post as little as possible, and make your profile as private as possible.
+I also have a few general tips across the board:
+- Don't reuse usernames unless you're trying to build a professional brand. Using the same username everywhere makes you easier to track.
+- Use [alias email addresses](/guides/moderately-important/email-aliasing).
+- Set your profile to be as private as possible.
 
-Whether you stick with mainstream social media or use a privacy-focused alternative, **I discourage using the same username or handle across all your social media accounts** unless you're building a professional brand. I suggest using your password manager to generate a two or three random word passphrases and then use that as your handle. ([Bitwarden](/guides/most-important/passwords/) also offers a free [username generator](https://bitwarden.com/username-generator/).) Also be sure to use a unique [alias email](/guides/moderately-important/email-aliasing) for each account. Repeat as needed for every site and account. If somebody decides to cyberstalk you, this can make it harder for them to find all of your accounts. This also protects against [credential stuffing](https://owasp.org/www-community/attacks/Credential_stuffing).
+### Minimalism
+I think everyone should avoid using mainstream social media platforms as much as possible.
+- Research has consistently shown that social media is bad for the [mental health](https://www.mga.edu/news/2022/06/is-social-media-bad-for-your-mental-health.php) of adults (not just teens).
+- Many Big Tech CEOs are objectively [awful people](https://www.techpolicy.press/the-icj-has-ruled-on-myanmars-genocide-what-about-facebook/) who have no basic human regard for their [workers](https://www.forbes.com/sites/jackkelly/2021/10/25/a-hard-hitting-investigative-report-into-amazon-shows-that-workers-needs-were-neglected-in-favor-of-getting-goods-delivered-quickly/) or [society at large](https://medium.com/@paul.douglass73/freedom-democracy-and-the-rise-of-techno-feudalism-f176220833f6).
+- Mainstream social media is a [privacy nightmare](https://en.wikipedia.org/wiki/Facebook%E2%80%93Cambridge_Analytica_data_scandal).
+
+Despite all that, I understand that sometimes you have no choice but to use them. When in that situation, try to use them _mindfully_:
+- Use a [privacy-respecting browser](/guides/most-important/browser) instead of the app.
+- Interact only as much as you need to - no liking, commenting, or sharing if you don't have to.
+- Log in only as often as you need to and log out as soon as you've done what you need to do. Don't linger.
 
 ### Front Ends
 
-If you are strictly a "lurker," - someone who likes to view content but not comment - there are a number of front-ends available for various mainstream social media platforms that allow you to view content while reducing or eliminating the number of trackers on a website, much like a proxy.
+If you are strictly a "lurker" (someone who likes to view content but not comment) there are a number of front-ends available for various mainstream social media platforms. These allow you to view content while reducing or eliminating the number of ads, trackers, and other distractions.
+
+<p class="text-center my-2 text-sm text-primary-contrast/60 dark:text-primary-dark-contrast/60"> Listed alphabetically, not by recommendation · Read about <a href="/criteria#front-ends">how these were selected</a></p>
 
 <Criterias data={chart4Data} />
 
-**[Click here to see my criteria for selecting these services](/criteria#social-media--front-ends)**
+The extension [LibRedirect](https://github.com/libredirect/LibRedirect) can automatically redirect any links you click to the front-end of your choice if you find it tedious to always convert links.
 
-There's an extension called [LibRedirect](https://github.com/libredirect/LibRedirect) that you can use to automatically redirect any links you click to the front-end of your choice. (Note that with the rise of AI, many companies are now requiring a login or "rate-limiting" the number of posts you can see without an account in an effort to combat content scraping. This may affect front-ends and make them unreliable in some cases.)
+Many platforms are now requiring an account in order to fight content scraping by AI. This may affect front-ends sometimes. It's a constant cat-and-mouse game.
 
 ### The Fediverse
 
-If you feel the need to have social media, try checking out the so-called "Fediverse," which has recently come to more mainstream attention with the rise of Mastodon as an X alternative. The Fediverse is a volunteer run, decentralized social networking system, which tends to be more privacy respecting. Imagine if you had an Instagram account but wanted to follow someone on YouTube or X. In mainstream social media, you have to sign up for one of those platforms. On the Fediverse, however, you can follow them from your one account without signing up on a second platform and all their content will be delivered to you like normal. Below are some of the more popular federated platforms and some recommended servers. Please note this is not a comprehensive list. You can get more information about the different platforms and instances that make up the Fediverse [here](https://fediverse.party/).
+If you feel the need to have social media, try checking out the "Fediverse." The Fediverse is a volunteer run, decentralized social networking system. It has no ads, no algorithm, and respects your privacy.
 
-_Listed in alphabetical order, not order of recommendation_
+Imagine if you had an Instagram account but wanted to follow someone on YouTube. Normally you'd have to sign up for YouTube. On the Fediverse, however, you can follow them directly from your one account. All their content will be delivered to you like normal. This is because most apps are powered by "Activity Pub." It's like they all speak the same language, even if they present it in different ways.
+
+Below are some of the more popular federated platforms and some recommended servers. This is not a comprehensive list. You can get more information about the different platforms and instances that make up the Fediverse [here](https://fediverse.party/).
+
+<p class="text-center my-2 text-sm text-primary-contrast/60 dark:text-primary-dark-contrast/60"> Listed alphabetically, not by recommendation · Read about <a href="/criteria#social-media-platforms">how these were selected</a></p>
 
 <Criterias data={chart2Data} />
 
-**[Click here to see my criteria for selecting these services](/criteria#social-media--front-ends)**
-
 _Notes:_
 
-- _Ghost, WordPress, and WriteFreely are all distinct blogging platforms with unique features, use cases, and usability. However, all can be federated, either natively, in beta, or through additional plug-ins. Be sure to explore each to see which is right for your needs._
-- _Matrix is not part of the "Fediverse," it does not communicate directly with the other platforms listed on this chart. However, I do still recommend it as an alternative social media platform as it is considerably more privacy-respecting than services like Discord and Slack._
+- _Ghost, WordPress, and WriteFreely are all distinct blogging platforms with unique features, use cases, and usability. However, all of them can be federated with Activity Pub._
+- _Matrix is not part of the "Fediverse." It doesn't use Activity Pub. However, I still recommend it because it's much more privacy-respecting than services like Discord and Slack._
 
 ## Search Engines
 
-Google tracks all of your searches and records them, and these are all added to a profile of you to create a more complete picture of you as a person. There are no perfect solutions in this space, but there are many options. Most privacy respecting search engines are actually "metasearch" engines, meaning that they don't actually pull their own results but rather proxy the results of other search engines like Google, Bing, or Yandex. This can present problems if the engine these services pull from decide to [censor](https://www.theguardian.com/technology/2021/jun/04/microsoft-bing-tiananmen-tank-man-results) content. Below I have listed some of the options out there along with what service they pull results from. Again, there are no perfect solutions here. Each service has drawbacks or controversies. Please do your research and select the one that best fits your [threat model](/guides/prologue/threat-model) and priorities.
+Google, Bing, and other popular search engines track all of your search activity. Your search activity can be very personal and revealing.
 
-_Listed in alphabetical order, not order of recommendation_
+Most privacy respecting search engines are actually "metasearch" engines. That means that they don't actually have their own results, but instead proxy the results of other search engines like Google, Bing, or Yandex. This can cause problems, like if the engine decides to [censor](https://www.theguardian.com/technology/2021/jun/04/microsoft-bing-tiananmen-tank-man-results) content. But some do run their own indexes.
+
+<p class="text-center my-2 text-sm text-primary-contrast/60 dark:text-primary-dark-contrast/60"> Listed alphabetically, not by recommendation · Read about <a href="/criteria#search-engines">how these were selected</a></p>
 
 <Criterias data={chart1Data} />
-
-**[Click here to see my criteria for selecting these services](criteria#search-engines)**
 
 \* _Note: Kagi requires a paid account, but offers free trials_
 
 ## AI
 
-The rise of Large Language Models (LLMs) has been revolutionary, but is not without significant concerns. Chief among them are things like [copyright infringment](https://arstechnica.com/features/2025/06/study-metas-llama-3-1-can-recall-42-percent-of-the-first-harry-potter-book/), [compensation](https://www.wired.com/story/ai-needs-data-you-should-get-paid/) for training data, and the [environmental impact](https://arstechnica.com/ai/2025/07/mistrals-new-environmental-audit-shows-how-much-ai-is-hurting-the-planet/). Those concerns fall outside the scope of this website and therefore I will not be discussing them, but I encourage readers to read up on these topics and make educated choices.
+The rise of Large Language Models (LLMs) has been revolutionary, but also came with serious concerns. These include:
+- [Copyright infringement](https://arstechnica.com/features/2025/06/study-metas-llama-3-1-can-recall-42-percent-of-the-first-harry-potter-book/).
+- [Compensation](https://www.wired.com/story/ai-needs-data-you-should-get-paid/) for training data.
+- The [social](https://www.bloomberg.com/graphics/2025-ai-data-centers-electricity-prices/) and [environmental](https://arstechnica.com/ai/2025/07/mistrals-new-environmental-audit-shows-how-much-ai-is-hurting-the-planet/) impacts of data centers.
 
-From a privacy perspective, mainstream offerings like ChatGPT and Claude are a [nightmare](https://medium.com/@NiceMachine/how-safe-is-your-data-chatgpt-bard-and-claude-c535312bb8c8). Thankfully there a significant number of offerings that have sprung up in recent months to help users take advantage of LLMs in a more privacy-friendly way.
+These are vital issues, but they fall outside the scope of this. I encourage readers to do their research and make educated choices.
 
-Please note that I am not encouraging the use of AI. If you don't think you need an AI tool, feel free not to use it. However if you do need an LLM - or you're simply curious to experiment and see if AI can help you - I would recommend exploring these tools first.
+From a privacy perspective, mainstream offerings like ChatGPT and Claude are a [nightmare](https://openai.com/index/response-to-nyt-data-demands/). [OpenAI is under court order to retain user chats](https://thehill.com/opinion/judiciary/5413932-chatgpt-promised-to-forget-user-conversations-a-federal-court-ended-that), and [Anthropic opted everyone into chat training](https://www.macrumors.com/2025/08/28/anthropic-claude-chat-training/) unless they opted out. Thankfully there are a significant number of offerings that have sprung up in recent months to help users take advantage of LLMs in a more privacy-friendly way.
 
-_Listed in alphabetical order, not order of recommendation_
+_Note: I'm not encouraging the use of AI. If you don't need to use AI, then don't. If you do, I would recommend exploring these options first._
+
+<p class="text-center my-2 text-sm text-primary-contrast/60 dark:text-primary-dark-contrast/60"> Listed alphabetically, not by recommendation · Read about <a href="/criteria#artificial-intelligence-ai">how these were selected</a></p>
 
 <Criterias data={chart3Data} />
 
-**[Click here to see my criteria for selecting these services](criteria#artificial-intelligence-ai)**
-
 ## Account Hygiene
 
-Delete any and all unused accounts. This includes old social media accounts, library accounts, work accounts, services you signed up for once and never used again, etc. You may find the websites [JustDeleteMe](https://justdeleteme.xyz/) and [Just Delete Account](https://www.justdeleteaccount.com/) helpful as many websites make it difficult to delete your account. Many privacy experts recommend requesting your data from the service prior to deleting your account.
+**Delete all accounts you don't need or use often.** This includes old social media accounts, library accounts, work accounts, things you signed up for once and never used again, etc. Many websites make it difficult to delete your account, so [JustDeleteMe](https://justdeleteme.xyz/) and [Just Delete Account](https://www.justdeleteaccount.com/) are helpful resources. Many privacy experts recommend downloading a copy of your data before deletion.
 
-If you can't delete an account for any reason, be sure to set a [secure password](/guides/most-important/passwords) and hold onto it somewhere safe (such as a dedicated folder in your password manager). Try to remove any data you can from the site or change any data you can't leave blank. You may be able to request deletion at a future date as laws and policies change, but at least you can reduce the odds of the data being abused until then.
+If there's no option to delete the account, turn it into junk. Remove any information you can (display names, posts, etc). Anything mandatory should be filled with fake information or gibberish. Set a [secure password](/guides/most-important/passwords) and hold onto it somewhere safe, like a dedicated folder in your password manager. You might be able to request deletion in the future when laws change.
 
 There are two exceptions to this account minimalism suggestion:
 
-- First, hold on to old email accounts because you may have forgotten something important that will require access to it one day.
+1. Hold on to old email accounts you've used for a long time. You may have forgotten something important that will require access to it later.
 
-- Second, "[plant your flag](https://krebsonsecurity.com/2020/08/why-where-you-should-you-plant-your-flag/)" on important services, such as services that are often abused for fraud or any platform where you worry you might be impersonated in a way that could result in serious harm to your health, finances, or reputation. I recommend - at a minimum - the [Social Security Administration](https://www.ssa.gov/myaccount/), the [IRS](https://www.irs.gov/payments/your-online-account), utility companies you use (including <dfn title="Internet Service Provider">ISP</dfn> & cell phone carrier), and any banks or investment companies you use. You could also do unemployment, any healthcare portals.
+2. "[Plant your flag](https://krebsonsecurity.com/2020/08/why-where-you-should-you-plant-your-flag/)" on important services. This means creating an account so that impersonators can't abuse it. At a minimum, that includes the [Social Security Administration](https://www.ssa.gov/myaccount/), the [IRS](https://www.irs.gov/payments/your-online-account), utility companies you use (including _[ISP](/glossary#isp)_ & cell phone carrier), and any banks or investment companies you use. You could also do unemployment, healthcare portals, and other similar services.
+
+**Audit your connected apps once or twice a year.** Whenever you use "sign in with Google/Apple/Facebook," you share your name and email with that site. Some sites ask for more, like access to your contacts, calendar, photos, or files. Permissions like those keep working until you revoke them, even years after you stop using the site. Periodically review the list and remove anything you don't recognize or no longer use: [Google](https://myaccount.google.com/permissions), [Apple](https://account.apple.com/account/manage), and [Facebook](https://www.facebook.com/settings?tab=applications) all have a page for this. It's the same logic as deleting old accounts: fewer standing permissions means less data flowing to services you've forgotten about.
 
 ## Vetting Tools
 
-There are a number of services you can use to vet apps and websites to check for any potential privacy concerns. Note that these tools aren't comprehensive, but they can be helpful starting points.
+There are a number of services you can use to vet apps and websites to check for any potential privacy concerns. These tools aren't comprehensive, but they can be helpful starting points.
 
 - [Blacklight from The Markup](https://themarkup.org/blacklight): Check websites for known trackers
 - [Exodus Privacy](https://reports.exodus-privacy.eu.org/en/): Check Android apps for known trackers
