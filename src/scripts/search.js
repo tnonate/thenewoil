@@ -40,7 +40,7 @@ const enhance = async () => {
 
       const results = document.createElement("div");
       results.className =
-        "fixed right-4 top-16 z-50 max-h-[70vh] w-96 overflow-auto rounded-lg border-2 border-black/20 bg-primary p-4 shadow-lg text-primary-contrast";
+        "fixed right-4 top-16 z-50 max-h-[70vh] w-96 overflow-auto rounded-lg border-2 border-black/20 dark:border-white/10 bg-primary dark:bg-primary-dark p-4 shadow-lg text-primary-contrast dark:text-primary-dark-contrast";
 
       const renderResults = async (query) => {
         if (query.trim().length === 0) {
@@ -65,7 +65,8 @@ const enhance = async () => {
         for (const r of rendered) {
           const item = document.createElement("a");
           item.href = r.url;
-          item.className = "block rounded-md p-2 hover:bg-secondary";
+          item.className =
+            "block rounded-md p-2 hover:bg-secondary hover:text-secondary-contrast dark:hover:bg-secondary-dark dark:hover:text-secondary-dark-contrast";
           const title = document.createElement("p");
           title.textContent = r.meta.title;
           title.className = "font-bold";

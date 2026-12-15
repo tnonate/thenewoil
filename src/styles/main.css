@@ -45,6 +45,10 @@
 
 @layer base {
   :root {
+    /* Declare both schemes so browsers don't apply heuristic auto-darkening
+       to pages/elements that already handle dark mode themselves (e.g. the
+       JS-rendered search popup). */
+    color-scheme: light dark;
     @apply bg-primary font-roboto text-primary-contrast dark:bg-primary-dark dark:text-primary-dark-contrast;
   }
 
@@ -156,9 +160,17 @@
 
   /* Pagefind wraps matched terms in <mark> elements. The browser-default
      styling (yellow background, near-black text) is unreadable in dark mode
-     and garish in light mode, so restyle matches with a subtle brand tint
-     that keeps the surrounding text color in both modes. */
+     and garish in light mode, so restyle matches with a subtle tint that
+     keeps the surrounding text color in both modes. Light mode gets a faint
+     brand-purple wash; dark mode gets a light wash instead, because any
+     translucent purple over the dark background can only darken it further. */
   #pagefind-search mark {
     @apply rounded-sm bg-gradient-primary-center/10 px-0.5 text-inherit;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    #pagefind-search mark {
+      @apply bg-zinc-100/10;
+    }
   }
 }

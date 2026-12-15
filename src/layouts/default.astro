@@ -34,6 +34,7 @@ const language = getLanguageFromUrl(Astro.url);
         class={`flex flex-1 flex-col gap-8 w-full max-w-(--breakpoint-2xl) px-6 md:px-20 ${
           frontmatter.center_content && "items-center"
         }`}
+        data-pagefind-body
       >
         <slot />
       </main>

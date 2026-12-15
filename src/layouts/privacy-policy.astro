@@ -33,7 +33,7 @@ const language = getLanguageFromUrl(Astro.url);
     <div class="flex flex-col overflow-hidden lg:flex-row">
       <TableOfContents headings={headings} />
       <div class="flex w-full flex-col items-center justify-between overflow-auto">
-        <main id="main-content" class="flex w-full max-w-(--breakpoint-2xl) flex-col gap-8">
+        <main id="main-content" class="flex w-full max-w-(--breakpoint-2xl) flex-col gap-8" data-pagefind-body>
           <slot />
         </main>
         <Footer transparent={true} />
