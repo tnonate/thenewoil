@@ -153,4 +153,12 @@
   .highlighting > :first-child {
     margin-top: 0;
   }
+
+  /* Pagefind wraps matched terms in <mark> elements. The browser-default
+     styling (yellow background, near-black text) is unreadable in dark mode
+     and garish in light mode, so restyle matches with a subtle brand tint
+     that keeps the surrounding text color in both modes. */
+  #pagefind-search mark {
+    @apply rounded-sm bg-gradient-primary-center/25 px-0.5 text-inherit;
+  }
 }
