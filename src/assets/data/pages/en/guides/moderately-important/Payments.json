@@ -4,11 +4,11 @@
     "halocard": {
       "name": "Halocard",
       "logo": "/images/logos/halocard.png",
-      "link": "https://halocard.co/",
+      "link": "https://halocard.co/?code=EKUSH",
       "values": {
         "Funding Method": "Prepaid balance",
         "Digital Wallets": "Yes",
-        "Countries": "Available in most countries. See full list [here](https://support.halocard.co/en/article/is-halocard-available-in-my-country-4y4wy1/)"
+        "Countries": "Available in most countries. See full list [here](https://halocard.co/supported-countries)"
       }
     },
     "monzo": {

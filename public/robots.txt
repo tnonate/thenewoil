@@ -1,3 +1,4 @@
+# AI training bots - blocked at the owner's discretion.
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: Google-Extended
@@ -9,3 +10,17 @@ User-agent: Bytespider
 User-agent: MistralAI-Training
 User-agent: ia_archiver
 Disallow: /
+
+# AI search/answer crawlers - allowed so answers can cite this site.
+User-agent: PerplexityBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-Web
+User-agent: Applebot
+Disallow:
+
+# Everything else (search engines etc.) - crawl freely.
+User-agent: *
+Disallow:
+
+Sitemap: https://thenewoil.org/sitemap-index.xml

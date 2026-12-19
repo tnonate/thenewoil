@@ -10,6 +10,8 @@ import { getLanguageFromUrl } from "@/utils/i18n";
 interface Props {
   frontmatter: {
     title: string;
+    description?: string;
+    updated?: string;
   };
   headings: MarkdownHeading[];
 }
@@ -22,7 +24,7 @@ const language = getLanguageFromUrl(Astro.url);
 <!doctype html>
 <html lang={language.code}>
   <head>
-    <DefaultHead pageTitle={frontmatter.title} />
+    <DefaultHead pageTitle={frontmatter.title} description={frontmatter.description} updated={frontmatter.updated} />
   </head>
 
   <body>

@@ -18,28 +18,72 @@ import config from "../../../config.json";
 
 interface Props {
   pageTitle: string;
+  description?: string;
+  updated?: string;
+  pageType?: "article" | "website";
 }
 
-const { pageTitle } = Astro.props;
+const { pageTitle, description, updated, pageType = "website" } = Astro.props;
 const title = `${config.title}${pageTitle && ` | ${pageTitle}`}`;
+
+const FALLBACK_DESCRIPTION = config.metatags.find((m) => m.name === "description")?.content ?? "";
+const pageDescription = description?.trim() || FALLBACK_DESCRIPTION;
+const canonical = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString().replace(/\/$/, "/")
+  : Astro.url.toString();
+const ogImage = Astro.site ? new URL("/images/logos/TheNewOil.png", Astro.site).toString() : "/images/logos/TheNewOil.png";
+
+// JSON-LD structured data so search engines and AI answer engines can cite
+// pages with author and date confidence instead of guessing.
+const AUTHOR_NAME = "Nathan Bartram";
+const AUTHOR_URL = "https://thenewoil.org/en/nate/";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": pageType === "article" ? "TechArticle" : "WebSite",
+  ...(pageType === "article"
+    ? {
+        headline: pageTitle,
+        description: pageDescription,
+        author: { "@type": "Person", name: AUTHOR_NAME, url: AUTHOR_URL },
+        publisher: { "@type": "Organization", name: config.title, url: Astro.site?.toString() },
+        ...(updated ? { dateModified: updated } : {}),
+      }
+    : {
+        name: config.title,
+        description: pageDescription,
+        url: Astro.site?.toString(),
+        author: { "@type": "Person", name: AUTHOR_NAME, url: AUTHOR_URL },
+      }),
+};
 ---
 
 <!-- Title -->
 <title>{title}</title>
 <meta property="og:title" content={title} />
-<meta property="og:type" content="website" />
-<meta property="og:image" content="/images/logos/TheNewOil.png" />
-<meta property="og:url" content={Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.toString()} />
+<meta property="og:type" content={pageType === "article" ? "article" : "website"} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:url" content={canonical} />
 
 <!-- Favicon -->
 <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 
 <!-- Metadata headers -->
 {
-  config.metatags.map((metatag) => {
-    return <meta name={metatag.name} content={metatag.content} />;
-  })
+  config.metatags
+    .filter((metatag) => !(metatag.name === "description" && description))
+    .map((metatag) => {
+      return <meta name={metatag.name} content={metatag.content} />;
+    })
 }
+<meta name="description" content={pageDescription} />
+<link rel="canonical" href={canonical} />
+<meta property="og:site_name" content={config.title} />
+<meta property="og:description" content={pageDescription} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={pageDescription} />
+<meta name="twitter:image" content={ogImage} />
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
 <script src="https://keepandroidopen.org/banner.js"></script>
 

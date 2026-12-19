@@ -6,6 +6,12 @@
     "subtext": "Recommended books about privacy and security"
   },
   {
+    "name": "Cape",
+    "link": "https://cape.co/get-cape?referral=6H6AVP1Q",
+    "img": "/images/logos/cape.png",
+    "subtext": "Privacy-focused SIM card provider"
+  },
+  {
     "name": "Ente",
     "link": "https://ente.io",
     "img": "/images/logos/ente.png",
@@ -16,6 +22,12 @@
     "link": "https://filen.io/r/834a3bd235bca0caa53141f2ebc30438",
     "img": "/images/logos/filen.png",
     "subtext": "Encrypted Cloud storage"
+  },
+  {
+    "name": "Halocard",
+    "link": "https://halocard.co/?code=EKUSH",
+    "img": "/images/logos/halocard.png",
+    "subtext": "Digital payment card masking"
   },
   {
     "name": "Mega",

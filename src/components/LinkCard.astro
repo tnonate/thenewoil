@@ -38,12 +38,16 @@ const imageSrc = preview?.image
 
 const host = preview?.host ?? (url.startsWith("/") ? "thenewoil.org" : new URL(url).hostname);
 const title = preview?.title ?? url;
+// Describe the thumbnail for screen readers and image search. The link card's
+// visible text already names the link target, so the alt stays generic per
+// WCAG (no duplicated link text) but no longer empty.
+const imageAlt = preview?.title ? `Preview thumbnail for ${title} (${host})` : "";
 ---
 
 <a class="link-card" href={url} rel="noopener noreferrer">
   {
     imageSrc && (
-      <img src={imageSrc} alt="" loading="lazy" decoding="async" />
+      <img src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" />
     )
   }
   <span class="link-card-body">

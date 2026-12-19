@@ -11,6 +11,8 @@ import { Icon } from "astro-icon/components";
 interface Props {
   frontmatter: {
     title: string;
+    description?: string;
+    updated?: string;
   };
 }
 
@@ -22,7 +24,7 @@ const language = getLanguageFromUrl(Astro.url);
 <!doctype html>
 <html lang={language.code}>
   <head>
-    <DefaultHead pageTitle={frontmatter.title} />
+    <DefaultHead pageTitle={frontmatter.title} description={frontmatter.description} updated={frontmatter.updated} pageType="article" />
   </head>
 
   <body>
@@ -50,6 +52,34 @@ const language = getLanguageFromUrl(Astro.url);
       <Sidebar class="hidden lg:block" />
       <div class="flex w-full flex-col items-center justify-between overflow-auto">
         <main class="w-full max-w-(--breakpoint-2xl) space-y-8 px-8 md:px-20" data-pagefind-body>
+          {
+            frontmatter.updated && (
+              <p class="text-sm opacity-70" aria-label="Last updated date">
+                {(() => {
+                  // Astro's YAML parser may deliver this as a Date, an ISO
+                  // string, or a plain YYYY-MM-DD string depending on how the
+                  // frontmatter is written. Normalize all three.
+                  const raw = frontmatter.updated as unknown;
+                  let d: Date;
+                  if (raw instanceof Date) {
+                    d = new Date(raw.getTime() + 12 * 60 * 60 * 1000); // noon UTC, safe from TZ drift
+                  } else {
+                    const s = String(raw).trim();
+                    d = /^\d{4}-\d{2}-\d{2}$/.test(s)
+                      ? new Date(s + "T12:00:00Z")
+                      : new Date(s);
+                  }
+                  if (isNaN(d.getTime())) return null;
+                  return `Last updated: ${d.toLocaleDateString(language.code, {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                    timeZone: "UTC",
+                  })}`;
+                })()}
+              </p>
+            )
+          }
           <slot />
           <Actions />
         </main>

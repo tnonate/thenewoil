@@ -9,6 +9,8 @@ import { Icon } from "astro-icon/components";
 interface Props {
   frontmatter: {
     title: string;
+    description?: string;
+    updated?: string;
   };
 }
 
@@ -20,7 +22,7 @@ const language = getLanguageFromUrl(Astro.url);
 <!doctype html>
 <html lang={language.code}>
   <head>
-    <DefaultHead pageTitle={frontmatter.title} />
+    <DefaultHead pageTitle={frontmatter.title} description={frontmatter.description} updated={frontmatter.updated} pageType="article" />
   </head>
 
   <body>
