@@ -61,6 +61,8 @@ I recommend creating three network/VLANs:
 
 This setup ensures that if one IoT or guest device is compromised, the damage will be contained. It also limits the privacy invasions of IoT devices that are notoriously hard to protect against, such as [TVs that scan for other devices on the network](https://www.theverge.com/2019/10/11/20908128/smart-tv-surveillence-data-collection-home-roku-amazon-fire-princeton-study). If your router only offers two Wi-Fi networks, I recommend combining *[IoT](/glossary#internet-of-things-iot)* and guest networks.
 
+Most routers offer "AP isolation" for each network you create. It's also sometimes called "client isolation" or "wireless isolation." This prevents devices on the same Wi-Fi network from communicating with each other, while still allowing each device to access the internet. This can be very useful on IoT or Guest networks to stop privacy invasions like scanning for other devices on the network, but it also breaks things like wireless screen sharing.
+
 If your router doesn't offer a Guest Wi-Fi setting and you can't upgrade, a common workaround is to buy a cheap router, plug it into your main router, and use that for guest/IoT networks.
 
 For an additional level of privacy, you can end your SSID with `_nomap` (ex: `NSASurveillanceVan_nomap`) to ensure that Apple, Google, and Mozilla won't add your SSID to their [databases](https://krebsonsecurity.com/2024/05/why-your-wi-fi-router-doubles-as-an-apple-airtag/comment-page-1/) of networks that includes physical location. Realistically this probably isn't a threat most people need to worry about, but the solution is free, quick, and simple.
