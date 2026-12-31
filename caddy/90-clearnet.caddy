@@ -38,5 +38,8 @@ thenewoil.org {
 
 # Redirects other domains to main domain
 www.thenewoil.org, thenewoil.xyz, www.thenewoil.xyz, thenewoil.com, www.thenewoil.com {
+	tls {
+		key_type p384
+	}
 	redir https://thenewoil.org{uri}
 }
